@@ -32,6 +32,8 @@ The project ID can also come from `SIMPLY_VCS_PROJECT_ID` or `vcs.projectId` in 
 
 Running the command again for a release that already exists checks the branch out (fast-forwarding a local copy that's only behind) and opens the merge request if it's missing, so a run that failed at that step can simply be repeated.
 
+You don't have to merge the merge request by hand. Once the release pipeline has closed out production, [`deploy happy-soup merge-release`](/cicd/reference/deploy-happy-soup/) marks it ready and merges it, but only if it holds nothing beyond what was deployed. See [Merging the release after production](/cicd/guides/gitlab-ci-pipeline/#merging-the-release-after-production) for the job.
+
 ## Staging work for a release
 
 ```bash

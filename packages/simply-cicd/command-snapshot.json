@@ -275,6 +275,30 @@
   },
   {
     "alias": [],
+    "command": "simply:cicd:deploy:happy-soup:merge-release",
+    "flagAliases": [],
+    "flagChars": [],
+    "flags": [
+      "ci-commit-ref-name",
+      "ci-commit-sha",
+      "ci-project-path",
+      "debug",
+      "dry-run",
+      "flags-dir",
+      "json",
+      "merge-request-iid",
+      "project-access-token",
+      "remove-source-branch",
+      "squash",
+      "target-branch",
+      "vcs-host",
+      "vcs-provider",
+      "wait"
+    ],
+    "plugin": "@simplysf/simply-cicd"
+  },
+  {
+    "alias": [],
     "command": "simply:cicd:deploy:happy-soup:post-deploy",
     "flagAliases": [],
     "flagChars": [],

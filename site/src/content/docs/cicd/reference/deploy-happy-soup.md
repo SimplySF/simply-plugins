@@ -168,6 +168,87 @@ FLAG DESCRIPTIONS
 
 _See code: [lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js)_
 
+## `sf simply cicd deploy happy-soup merge-release`
+
+Merge the release branch's merge request into production after the production close-out.
+
+```
+USAGE
+  $ sf simply cicd deploy happy-soup merge-release --ci-commit-ref-name <value> --ci-commit-sha <value> --ci-project-path <value>
+    --project-access-token <value> [--json] [--flags-dir <value>] [--target-branch <value>] [--merge-request-iid
+    <value>] [--squash] [--remove-source-branch] [--wait <value>] [--dry-run] [--debug] [--vcs-host <value>]
+    [--vcs-provider github|gitlab]
+
+FLAGS
+  --ci-commit-ref-name=<value>    (required) [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The release branch, which is the
+                                  merge request's source.
+  --ci-commit-sha=<value>         (required) [env: SIMPLY_CICD_CI_COMMIT_SHA] The commit this pipeline deployed. The
+                                  merge request may hold only this commit and the close-out commits on top of it.
+  --ci-project-path=<value>       (required) [env: SIMPLY_CICD_CI_PROJECT_PATH] The project path (group/project on
+                                  GitLab, owner/repo on GitHub), used to address the project in the API.
+  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+  --dry-run                       [env: SIMPLY_CICD_DRY_RUN] Find and check the merge request, then report what would be
+                                  merged, without marking it ready or merging it.
+  --merge-request-iid=<value>     [env: SIMPLY_CICD_MERGE_REQUEST_IID] Merge this merge request instead of looking one
+                                  up by source and target branch. It must still be from --ci-commit-ref-name into
+                                  --target-branch.
+  --project-access-token=<value>  (required) [env: SIMPLY_CICD_PROJECT_ACCESS_TOKEN] A token that can merge: `api` scope
+                                  on GitLab, or pull request and contents write access on GitHub. A CI job token can't
+                                  merge.
+  --remove-source-branch          [env: SIMPLY_CICD_REMOVE_SOURCE_BRANCH] Delete the release branch after merging.
+                                  GitLab only; GitHub follows the repository's "Automatically delete head branches"
+                                  setting.
+  --squash                        [env: SIMPLY_CICD_SQUASH] Squash the commits into one on merge.
+  --target-branch=<value>         [env: SIMPLY_CICD_TARGET_BRANCH] The merge request's target. Defaults to
+                                  `productionBranch` from config/release.json (environment/production if it isn't set).
+  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
+                                  to talk to.
+                                  <options: github|gitlab>
+  --wait=<value>                  [default: 10, env: SIMPLY_CICD_MERGE_WAIT] Minutes to wait for the platform to decide
+                                  whether the merge request can merge.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Merge the release branch's merge request into production after the production close-out.
+
+  Run this after the production `deployment-close-out` job, for example with `needs: [prod-deployment-close-out]`. It
+  does the following, in order:
+
+  1. Finds the open merge request from --ci-commit-ref-name into --target-branch, or uses the one given by
+  --merge-request-iid.
+  2. Checks that the merge request holds only the deployed commit (--ci-commit-sha) and the `[skip ci]` commits
+  `deployment-close-out` adds. If anything else was pushed to the release branch after the deploy, it stops without
+  merging.
+  3. Marks the merge request ready if it's a draft.
+  4. Waits for the platform to decide whether it can merge.
+  5. Merges it, guarded by the checked head commit. If the branch moves in between, the platform refuses the merge.
+
+  A merge request that has already merged is reported as such, so retrying the job is safe. Missing approvals, required
+  checks, conflicts, and unresolved threads each fail with a message saying what to fix. This command never approves its
+  own merge request.
+
+  The close-out commit is `[skip ci]`, so it never runs a pipeline. On GitLab, "Pipelines must succeed" then also needs
+  "Skipped pipelines are considered successful". On GitHub, required status checks on the target branch block the merge
+  the same way.
+
+EXAMPLES
+  Merge the release after the production close-out:
+
+    $ sf simply cicd deploy happy-soup merge-release --ci-commit-ref-name release/2026-10-19 --ci-commit-sha \
+      $CI_COMMIT_SHA --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN
+
+  Check what would be merged, without merging:
+
+    $ sf simply cicd deploy happy-soup merge-release --ci-commit-ref-name release/2026-10-19 --ci-commit-sha \
+      $CI_COMMIT_SHA --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --dry-run
+```
+
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/merge-release.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/merge-release.js)_
+
 ## `sf simply cicd deploy happy-soup post-deploy`
 
 Run the post-deploy stage of a happy-soup deployment.
