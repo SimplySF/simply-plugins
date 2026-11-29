@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.9.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-project%401.9.1...%40simplysf%2Fsimply-project%401.9.2) (2026-11-29)
+
+### Bug Fixes
+
+- **deps:** bump glob from 13.0.6 to 13.0.7 ([#165](https://github.com/SimplySF/simply-plugins/issues/165)) ([bb0e626](https://github.com/SimplySF/simply-plugins/commit/bb0e626450ce16103392cb32e6d4eb428a6b9f6a))
+
 ## [1.9.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-project%401.9.0...%40simplysf%2Fsimply-project%401.9.1) (2026-11-29)
 
 **Note:** Version bump only for package @simplysf/simply-project
