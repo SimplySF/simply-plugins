@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.29.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.2...%40simplysf%2Fsimply-cicd%400.29.3) (2026-11-29)
+
+**Note:** Version bump only for package @simplysf/simply-cicd
+
 ## [0.29.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.1...%40simplysf%2Fsimply-cicd%400.29.2) (2026-11-18)
 
 **Note:** Version bump only for package @simplysf/simply-cicd

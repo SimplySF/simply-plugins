@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-plugin-kit%401.4.0...%40simplysf%2Fsimply-plugin-kit%401.4.1) (2026-11-29)
+
+### Bug Fixes
+
+- **deps:** bump @clack/prompts from 1.8.1 to 1.9.0 ([#166](https://github.com/SimplySF/simply-plugins/issues/166)) ([0c2b325](https://github.com/SimplySF/simply-plugins/commit/0c2b32581b52e91241c4e169467ad031ff36d45d))
+
 # [1.4.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-plugin-kit%401.3.1...%40simplysf%2Fsimply-plugin-kit%401.4.0) (2026-11-18)
 
 ### Features

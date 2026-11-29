@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.17.11](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-aep%400.17.10...%40simplysf%2Fsimply-aep%400.17.11) (2026-11-29)
+
+**Note:** Version bump only for package @simplysf/simply-aep
+
 ## [0.17.10](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-aep%400.17.9...%40simplysf%2Fsimply-aep%400.17.10) (2026-11-18)
 
 **Note:** Version bump only for package @simplysf/simply-aep
