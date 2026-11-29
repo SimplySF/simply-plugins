@@ -1,7 +1,7 @@
 {
   "name": "@simplysf/simply-community",
   "description": "Utilities for working with Salesforce Communities (Experience Cloud sites)",
-  "version": "0.7.10",
+  "version": "0.7.11",
   "author": "@ClayChipps",
   "homepage": "https://github.com/SimplySF/simply-plugins",
   "bugs": "https://github.com/SimplySF/simply-plugins/issues",
@@ -67,7 +67,7 @@
     "@salesforce/sf-plugins-core": "^12.2.16",
     "@simplysf/simply-community-core": "^0.2.21",
     "@simplysf/simply-core": "^1.7.0",
-    "@simplysf/simply-plugin-kit": "workspace:^1.4.0"
+    "@simplysf/simply-plugin-kit": "workspace:^1.4.1"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",

@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.12](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-flow%400.5.11...%40simplysf%2Fsimply-flow%400.5.12) (2026-11-29)
+
+**Note:** Version bump only for package @simplysf/simply-flow
+
 ## [0.5.11](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-flow%400.5.10...%40simplysf%2Fsimply-flow%400.5.11) (2026-11-26)
 
 ### Bug Fixes
