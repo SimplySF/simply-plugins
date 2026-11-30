@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.29.4](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.3...%40simplysf%2Fsimply-cicd%400.29.4) (2026-11-30)
+
+### Bug Fixes
+
+- **simply-cicd:** use simply-cicd-core 0.18 for the new GitLab provider ([#170](https://github.com/SimplySF/simply-plugins/issues/170)) ([6d9b6db](https://github.com/SimplySF/simply-plugins/commit/6d9b6dbb9b4214c454a520da4ed4ee83182388ae))
+
 ## [0.29.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.2...%40simplysf%2Fsimply-cicd%400.29.3) (2026-11-29)
 
 **Note:** Version bump only for package @simplysf/simply-cicd
