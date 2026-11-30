@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.29.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.4...%40simplysf%2Fsimply-cicd%400.29.5) (2026-11-30)
+
+### Bug Fixes
+
+- **simply-cicd:** use simply-cicd-core 0.18.4 for notify story fallback ([#172](https://github.com/SimplySF/simply-plugins/issues/172)) ([0615e7a](https://github.com/SimplySF/simply-plugins/commit/0615e7abd93ce9bc9a3fe2a3d96a020d7f058086)), closes [SimplySF/simply-plugins-core#316](https://github.com/SimplySF/simply-plugins-core/issues/316)
+
 ## [0.29.4](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.3...%40simplysf%2Fsimply-cicd%400.29.4) (2026-11-30)
 
 ### Bug Fixes
