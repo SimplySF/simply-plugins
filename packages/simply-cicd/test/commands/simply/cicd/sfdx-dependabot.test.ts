@@ -77,7 +77,8 @@ describe('sfdx-dependabot', () => {
     beforeEach(() => {
       vi.mocked(resolvePackageDetails).mockResolvedValue({ packageName: 'lwc-utilities', packageVersion: '2.41.0-1' });
       fetchMock = vi.fn<(url: string, options?: RequestInit) => Promise<Response>>();
-      vi.stubGlobal('fetch', fetchMock);
+      // simply-gitlab-core's transport passes a URL object; the cases below match on the string.
+      vi.stubGlobal('fetch', (input: string | URL, options?: RequestInit) => fetchMock(String(input), options));
     });
 
     it('fails globally if a critical variable is missing', async () => {
