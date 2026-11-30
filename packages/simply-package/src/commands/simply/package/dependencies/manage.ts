@@ -14,19 +14,16 @@
  * limitations under the License.
  */
 
-/* eslint-disable no-await-in-loop */
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 import { select } from '@simplysf/simply-plugin-kit';
 import {
-  buildProjectService,
-  buildVersionService,
-  isSubscriberPackageVersionId,
-  type DependencyChange,
+  updatePackageDependencies,
+  type DependencyUpdateEvent,
+  type DependencyUpdateMode,
+  type DependencyUpdateStage,
   type PackageDependenciesManageResult,
-  type ParsedDependency,
   type VersionChoice,
-  type VersionServiceFilterIds,
 } from '@simplysf/simply-package-core';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
@@ -34,10 +31,19 @@ const messages = Messages.loadMessages('@simplysf/simply-package', 'simply.packa
 
 export type { PackageDependenciesManageResult };
 
+/** The spinner text for each of the engine's two slow stages. */
+const STAGE_MESSAGES: Record<DependencyUpdateStage, string> = {
+  'analyzing-project': 'info.analyzingDependencies',
+  'loading-dev-hub': 'info.loadingDevHubData',
+};
+
 /**
  * Interactively updates package dependency versions in sfdx-project.json by querying the Dev
  * Hub for available versions. Supports interactive selection or automatic update to the latest
  * released or latest build version.
+ *
+ * The work is simply-package-core's `updatePackageDependencies`; this command supplies the
+ * messages, the spinner, and the prompt.
  */
 export default class PackageDependenciesManage extends SfCommand<PackageDependenciesManageResult[]> {
   public static readonly summary = messages.getMessage('summary');
@@ -69,142 +75,28 @@ export default class PackageDependenciesManage extends SfCommand<PackageDependen
   };
 
   /** @returns A per-package-directory summary of the changes made (or proposed and applied). */
-  // eslint-disable-next-line complexity
   public async run(): Promise<PackageDependenciesManageResult[]> {
     const { flags } = await this.parse(PackageDependenciesManage);
 
-    const isInteractive = !flags['update-to-released'] && !flags['update-to-latest'];
-    const connection = flags['target-dev-hub'].getConnection(flags['api-version']);
+    const mode: DependencyUpdateMode = flags['update-to-released']
+      ? 'released'
+      : flags['update-to-latest']
+        ? 'latest'
+        : 'interactive';
 
-    this.spinner.start(messages.getMessage('info.analyzingDependencies'));
-    const projectService = await buildProjectService(this.project!);
-    const dependenciesByDirectory = projectService.getDependenciesByDirectory();
-    const dependenciesToIgnore = projectService.getDependenciesToIgnore();
-    const branchesWithReleased = projectService.getBranchesWithReleasedVersions();
-    this.spinner.stop();
-
-    const allDependencies = [...dependenciesByDirectory.values()].flat();
-    const filterIds: VersionServiceFilterIds = {
-      package2Ids: allDependencies.flatMap((d) => (d.package2Id ? [d.package2Id] : [])),
-      subscriberVersionIds: allDependencies.flatMap((d) =>
-        d.subscriberPackageVersionId ? [d.subscriberPackageVersionId] : [],
-      ),
-    };
-
-    this.spinner.start(messages.getMessage('info.loadingDevHubData'));
-    const versionService = await buildVersionService(connection, this.project!, filterIds);
-    this.spinner.stop();
-
-    const changesByDirectory = new Map<string, DependencyChange[]>();
-    const results: PackageDependenciesManageResult[] = [];
-
-    for (const [dirPath, dependencies] of dependenciesByDirectory) {
-      changesByDirectory.set(dirPath, []);
-      const dirResults: PackageDependenciesManageResult = { packageDirectory: dirPath, changes: [] };
-
-      for (const rawDependency of dependencies) {
-        const dependency = versionService.enrichDependency(rawDependency);
-        const package2Id = dependency.package2Id;
-
-        const dependencyDisplayName = buildDisplayName(dependency, projectService.findAlias.bind(projectService));
-
-        this.info('');
-
-        if (
-          !package2Id ||
-          (!versionService.knowsAboutPackage(package2Id) &&
-            !versionService.knowsAboutVersion(dependency.subscriberPackageVersionId ?? ''))
-        ) {
-          this.info(messages.getMessage('info.dependencyNotManagedByDevHub', [dependencyDisplayName]));
-          const oldAlias =
-            projectService.findAlias(dependency.subscriberPackageVersionId ?? dependency.package2Id ?? '') ??
-            dependencyDisplayName;
-          changesByDirectory.get(dirPath)!.push({
-            oldAlias,
-            oldDependency: dependency,
-            newAlias: oldAlias,
-            newSubscriberPackageVersionId: dependency.subscriberPackageVersionId,
-            newPackage2Id: dependency.package2Id,
-            newVersionNumber: dependency.versionNumber,
-            isSameAsOld: true,
-          });
-          dirResults.changes.push({ oldAlias, newAlias: oldAlias, changed: false });
-          continue;
-        }
-
-        this.info(messages.getMessage('info.reviewingDependency', [dependencyDisplayName]));
-
-        const oldAlias =
-          versionService.getVersionAlias(dependency.subscriberPackageVersionId ?? '') ??
-          projectService.findAlias(dependency.subscriberPackageVersionId ?? dependency.package2Id ?? '') ??
-          dependencyDisplayName;
-
-        const isIgnored =
-          dependenciesToIgnore.includes(package2Id) ||
-          dependenciesToIgnore.includes(versionService.getPackageAlias(package2Id) ?? '');
-
-        let choices: VersionChoice[];
-
-        if (isIgnored) {
-          choices =
-            dependency.subscriberPackageVersionId &&
-            versionService.knowsAboutVersion(dependency.subscriberPackageVersionId)
-              ? [{ name: 'Current version specified', value: dependency.subscriberPackageVersionId, short: oldAlias }]
-              : [];
-        } else if (isInteractive) {
-          choices = versionService.buildInteractiveChoices(dependency, flags.branch ?? '', branchesWithReleased);
-        } else if (flags['update-to-released']) {
-          choices = versionService.buildReleasedChoices(dependency, branchesWithReleased);
-        } else {
-          choices = versionService.buildLatestChoices(dependency);
-        }
-
-        this.info('');
-
-        if (choices.length === 0) {
-          this.info(messages.getMessage('info.noAlternatesFound', [dependencyDisplayName]));
-          dirResults.changes.push({ oldAlias, newAlias: oldAlias, changed: false });
-          continue;
-        }
-
-        let selectedValue: string;
-
-        if (isInteractive && !isIgnored) {
-          const packageDisplayName = versionService.getPackageAlias(package2Id) ?? package2Id;
-          selectedValue = await this.promptForVersion(
-            messages.getMessage('prompt.selectVersion', [packageDisplayName]),
-            choices,
-          );
-        } else {
-          selectedValue = choices[0].value;
-        }
-
-        const change = buildChange(
-          oldAlias,
-          dependency,
-          selectedValue,
-          versionService.getVersionAlias.bind(versionService),
-          versionService.getPackage2IdForVersion.bind(versionService),
-        );
-        changesByDirectory.get(dirPath)!.push(change);
-
-        if (isIgnored) {
-          this.info(messages.getMessage('info.versionIgnored', [dependencyDisplayName]));
-        } else {
-          this.info(messages.getMessage('info.versionSelected', [dependencyDisplayName, change.newAlias]));
-        }
-
-        dirResults.changes.push({ oldAlias, newAlias: change.newAlias, changed: !change.isSameAsOld });
-        this.info('');
-        this.info('*'.repeat(88));
-        this.info('');
-      }
-
-      results.push(dirResults);
-    }
-
-    await projectService.applyChanges(changesByDirectory);
-    return results;
+    return updatePackageDependencies({
+      connection: flags['target-dev-hub'].getConnection(flags['api-version']),
+      project: this.project!,
+      mode,
+      branch: flags.branch,
+      selectVersion: ({ packageDisplayName, choices }) =>
+        this.promptForVersion(messages.getMessage('prompt.selectVersion', [packageDisplayName]), choices),
+      onStage: (stage, status) => {
+        if (status === 'started') this.spinner.start(messages.getMessage(STAGE_MESSAGES[stage]));
+        else this.spinner.stop();
+      },
+      onDependency: (event) => this.report(event),
+    });
   }
 
   /**
@@ -217,68 +109,32 @@ export default class PackageDependenciesManage extends SfCommand<PackageDependen
   protected async promptForVersion(message: string, choices: VersionChoice[]): Promise<string> {
     return select({ message, options: choices.map(({ value, name }) => ({ value, label: name })), maxItems: 8 });
   }
-}
 
-/**
- * @param dependency - The dependency to build a display name for.
- * @param findAlias - Looks up a known alias for an ID, if any.
- * @returns A human-readable label for the dependency, preferring its alias when known.
- */
-function buildDisplayName(dependency: ParsedDependency, findAlias: (id: string) => string | undefined): string {
-  if (dependency.subscriberPackageVersionId) {
-    const alias = findAlias(dependency.subscriberPackageVersionId);
-    return alias ? `${alias} (${dependency.subscriberPackageVersionId})` : dependency.subscriberPackageVersionId;
+  /** Prints what happened to one dependency, exactly as the command always has. */
+  private report(event: DependencyUpdateEvent): void {
+    const name = event.dependencyDisplayName;
+    switch (event.kind) {
+      case 'not-managed':
+        this.info('');
+        this.info(messages.getMessage('info.dependencyNotManagedByDevHub', [name]));
+        return;
+      case 'reviewing':
+        this.info('');
+        this.info(messages.getMessage('info.reviewingDependency', [name]));
+        this.info('');
+        return;
+      case 'no-alternatives':
+        this.info(messages.getMessage('info.noAlternatesFound', [name]));
+        return;
+      case 'ignored':
+        this.info(messages.getMessage('info.versionIgnored', [name]));
+        break;
+      case 'selected':
+        this.info(messages.getMessage('info.versionSelected', [name, event.newAlias]));
+        break;
+    }
+    this.info('');
+    this.info('*'.repeat(88));
+    this.info('');
   }
-  if (dependency.package2Id && dependency.versionNumber) {
-    const alias = findAlias(dependency.package2Id);
-    const base = alias ? `${alias} (${dependency.package2Id})` : dependency.package2Id;
-    return `${base} version ${dependency.versionNumber}`;
-  }
-  return '<unknown dependency>';
-}
-
-/**
- * Build a {@link DependencyChange} from the user's (or automatic) version selection.
- *
- * @param oldAlias - The dependency's current alias/display name, before this change.
- * @param oldDependency - The dependency's current parsed state, before this change.
- * @param selectedValue - The selected {@link VersionChoice}'s value: either a pinned
- * `SubscriberPackageVersionId` (04t) or a non-pinned `package2Id|major.minor.patch.LATEST` spec.
- * @param getVersionAlias - Resolves a `SubscriberPackageVersionId` to its computed alias.
- * @param getPackage2Id - Resolves a `SubscriberPackageVersionId` to its owning `Package2Id`.
- * @returns The resulting change, with `isSameAsOld` set based on whether the selection matches
- * the dependency's current version.
- */
-function buildChange(
-  oldAlias: string,
-  oldDependency: ParsedDependency,
-  selectedValue: string,
-  getVersionAlias: (id: string) => string | undefined,
-  getPackage2Id: (id: string) => string | undefined,
-): DependencyChange {
-  // Pinned selection: value is a SubscriberPackageVersionId (04t)
-  if (isSubscriberPackageVersionId(selectedValue)) {
-    const newAlias = getVersionAlias(selectedValue) ?? selectedValue;
-    const newPackage2Id = getPackage2Id(selectedValue);
-    return {
-      oldAlias,
-      oldDependency,
-      newAlias,
-      newSubscriberPackageVersionId: selectedValue,
-      newPackage2Id,
-      isSameAsOld: selectedValue === oldDependency.subscriberPackageVersionId,
-    };
-  }
-
-  // Non-pinned selection: value is "package2Id|major.minor.patch.LATEST"
-  const [package2Id, versionNumber] = selectedValue.split('|');
-  const newAlias = (getVersionAlias(package2Id) ?? package2Id) + '@' + versionNumber;
-  return {
-    oldAlias,
-    oldDependency,
-    newAlias,
-    newPackage2Id: package2Id,
-    newVersionNumber: versionNumber,
-    isSameAsOld: package2Id === oldDependency.package2Id && versionNumber === oldDependency.versionNumber,
-  };
 }
