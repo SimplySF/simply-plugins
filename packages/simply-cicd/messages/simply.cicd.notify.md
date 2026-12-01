@@ -16,7 +16,7 @@ Project (group/project) whose issues GitLab Issues references link to. Defaults 
 
 # flags.alm-project-key.summary
 
-Fallback project key(s) used to search commit messages for issue references, if none are configured in .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
+Project key used to search commit messages for issue references. Overrides alm.projectKeys in .sfdevrc.json (or SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed trackers such as Jira.
 
 # flags.alm-base-url.summary
 

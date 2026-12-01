@@ -20,9 +20,9 @@ FLAGS
                                            issue reference is appended to; overrides --alm-host when set.
   --alm-host=<value>                       [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
                                            jira.example.com. The ALM provider builds each issue's link from it.
-  --alm-project-key=<value>                [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search
-                                           commit messages for issue references, if none are configured in
-                                           .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
+  --alm-project-key=<value>                [env: SIMPLY_CICD_ALM_PROJECT_KEY] Project key used to search commit messages
+                                           for issue references. Overrides alm.projectKeys in .sfdevrc.json (or
+                                           SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed trackers such as Jira.
   --alm-project-path=<value>               [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
                                            GitLab Issues references link to. Defaults to the repository the commits came
                                            from: CI_PROJECT_PATH, or each upgraded package's own project for happy-soup.
@@ -114,9 +114,9 @@ FLAGS
                                   reference is appended to; overrides --alm-host when set.
   --alm-host=<value>              [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g. jira.example.com. The
                                   ALM provider builds each issue's link from it.
-  --alm-project-key=<value>       [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search commit
-                                  messages for issue references, if none are configured in .sfdevrc.json. Only used by
-                                  prefix-keyed trackers such as Jira.
+  --alm-project-key=<value>       [env: SIMPLY_CICD_ALM_PROJECT_KEY] Project key used to search commit messages for
+                                  issue references. Overrides alm.projectKeys in .sfdevrc.json (or
+                                  SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed trackers such as Jira.
   --alm-project-path=<value>      [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues GitLab Issues
                                   references link to. Defaults to the repository the commits came from: CI_PROJECT_PATH,
                                   or each upgraded package's own project for happy-soup. Ignored by Jira.
@@ -204,9 +204,10 @@ FLAGS
                                             issue reference is appended to; overrides --alm-host when set.
   --alm-host=<value>                        [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
                                             jira.example.com. The ALM provider builds each issue's link from it.
-  --alm-project-key=<value>                 [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search
-                                            commit messages for issue references, if none are configured in
-                                            .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
+  --alm-project-key=<value>                 [env: SIMPLY_CICD_ALM_PROJECT_KEY] Project key used to search commit
+                                            messages for issue references. Overrides alm.projectKeys in .sfdevrc.json
+                                            (or SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed trackers such as
+                                            Jira.
   --alm-project-path=<value>                [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
                                             GitLab Issues references link to. Defaults to the repository the commits
                                             came from: CI_PROJECT_PATH, or each upgraded package's own project for

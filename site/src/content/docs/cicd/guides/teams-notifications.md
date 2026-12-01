@@ -59,24 +59,39 @@ By default every stage posts its own card for `notify happy-soup`. To collapse t
 `--alm-base-url` (`SIMPLY_CICD_ALM_BASE_URL`) still works and wins over `--alm-host`, but prints a deprecation warning and **will be removed in a future major release**. Replace `--alm-base-url https://your-org.atlassian.net/browse` with `--alm-host your-org.atlassian.net`.
 :::
 
-`.sfdevrc.json`, at your repo root, takes priority over `--alm-project-key` when present:
+### Configuring the tracker in `.sfdevrc.json`
+
+Instead of passing flags on every job, describe the tracker once in the `alm` section of `.sfdevrc.json` at your repo root:
 
 ```json
 {
-  "almProjectKey": "PROJ",
-  "almProjectKeys": ["PROJ", "PLAT"]
+  "alm": {
+    "provider": "jira",
+    "host": "your-org.atlassian.net",
+    "projectKeys": ["PROJ", "PLAT"]
+  }
 }
 ```
 
-Both fields are optional and additive — a single `almProjectKey` and an array `almProjectKeys` are merged and de-duplicated, so use whichever is more convenient (a lone key vs. several projects sharing one pipeline).
+Each field can also come from a plugin-neutral environment variable: `SIMPLY_ALM_HOST` for `alm.host`, and `SIMPLY_ALM_PROJECT_KEYS` (comma-separated) for `alm.projectKeys`. Precedence is flag (or its `SIMPLY_CICD_*` variable) > `SIMPLY_ALM_*` variable > file. So `--alm-project-key` replaces the configured keys rather than adding to them, and `--alm-host` overrides `alm.host`.
 
-:::caution[Deprecated: `jiraProjectKey` / `jiraProjectKeys`]
-The original `.sfdevrc.json` field names were `jiraProjectKey` and `jiraProjectKeys`. They still work, so existing repositories keep running without an edit, but they log a deprecation warning and **will be removed in a future release**. Rename them to `almProjectKey` and `almProjectKeys`.
-
-If both spellings are present, the `alm*` fields win outright — the two sets are not merged, so a repository migrating one key at a time gets the new value rather than a blend of old and new.
+:::caution[`--alm-provider` and `alm.provider`]
+`--alm-provider` defaults to `jira`, so the notify commands don't read `alm.provider` from `.sfdevrc.json`. For GitLab Issues, pass `--alm-provider gitlab-issues` (or set `SIMPLY_CICD_ALM_PROVIDER`).
 :::
 
-The corresponding flags and environment variables were renamed at the same time, with **no aliases kept**: `--jira-base-url` and `--jira-project-key` are now `--alm-base-url` and `--alm-project-key`, and `SIMPLY_CICD_JIRA_BASE_URL` / `SIMPLY_CICD_JIRA_PROJECT_KEY` are now `SIMPLY_CICD_ALM_BASE_URL` / `SIMPLY_CICD_ALM_PROJECT_KEY`. Unlike the config-file fields, these have no fallback — a pipeline still passing the old flag names will fail until it is updated.
+:::caution[Deprecated `.sfdevrc.json` fields]
+These older top-level fields still work, but each logs a deprecation warning and **will be removed in a future release**:
+
+| Old field                             | Replacement                                 |
+| ------------------------------------- | ------------------------------------------- |
+| `almProjectKey` / `almProjectKeys`    | `alm.projectKeys`                           |
+| `jiraProjectKey` / `jiraProjectKeys`  | `alm.projectKeys` with `"provider": "jira"` |
+| `alm.baseUrl` (`SIMPLY_ALM_BASE_URL`) | `alm.host` (`SIMPLY_ALM_HOST`)              |
+
+An `alm` section always wins over the legacy key fields. If both legacy spellings are present, the `alm*` fields win over the `jira*` ones, and the two sets aren't merged.
+:::
+
+The flags and environment variables were renamed from `jira*` to `alm*` earlier, with **no aliases kept**: `--jira-base-url` and `--jira-project-key` became `--alm-base-url` and `--alm-project-key`, and `SIMPLY_CICD_JIRA_BASE_URL` / `SIMPLY_CICD_JIRA_PROJECT_KEY` became `SIMPLY_CICD_ALM_BASE_URL` / `SIMPLY_CICD_ALM_PROJECT_KEY`. A pipeline still passing the old `jira*` names fails until it is updated.
 
 ## Custom payloads with `notify teams`
 

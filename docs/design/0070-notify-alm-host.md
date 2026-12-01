@@ -1,6 +1,6 @@
 # 0070 — `--alm-host` for the notify commands
 
-**Status:** In progress
+**Status:** Implemented (PR #173)
 **Package:** `packages/simply-cicd`
 **Date:** 2026-12-01
 
