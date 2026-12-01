@@ -46,13 +46,18 @@ If `--after-script` runs in a job that never ran `--before-script` (e.g. a stand
 
 By default every stage posts its own card for `notify happy-soup`. To collapse that into a single end-of-pipeline notification instead, pass `--notify-on-completion` on every `--after-script` call, and `--is-final-job` only on the last one — that combination is what actually triggers the send; every other `--after-script` call becomes a silent no-op.
 
-## Issue linking (`notify project` only)
+## Issue linking
 
-`notify project` searches commit messages for issue references between the previously-installed and target package versions, and includes them in the Teams card. Three flags control this:
+`notify project`, `notify build`, and `notify happy-soup` search commit messages for issue references (for `notify project`, between the previously-installed and target package versions) and include them in the Teams card. These flags control it:
 
 - `--alm-provider` — which tracker's reference format to look for. `jira` (the default) matches `PROJ-123` style keys; `gitlab-issues` matches bare `#123` references.
 - `--alm-project-key` — fallback project key(s) to search for, if none are configured in your repo's `.sfdevrc.json`. Only meaningful for prefix-keyed trackers like Jira; `gitlab-issues` ignores it, since GitLab numbers issues per project.
-- `--alm-base-url` — the URL an issue reference is appended to. For Jira, `https://your-org.atlassian.net/browse`; for GitLab Issues, `https://gitlab.com/group/project/-/issues`. Without it, references are shown as plain text instead of links.
+- `--alm-host` — the issue tracker's hostname, e.g. `your-org.atlassian.net`. The provider builds each link from it: Jira links to `https://<host>/browse/PROJ-123`, GitLab Issues to `https://<host>/<project-path>/-/issues/123`. For GitLab Issues the host defaults to the pipeline's own GitLab instance (`CI_SERVER_HOST`), then `gitlab.com`. A host with a scheme or a context path (`jira.example.com/jira`) is used as given. Falls back to `alm.host` in `.sfdevrc.json` (or `SIMPLY_ALM_HOST`). Without a host, references are shown as plain text instead of links.
+- `--alm-project-path` — GitLab Issues only: the `group/project` whose issues are linked. Defaults to the pipeline's own project (`CI_PROJECT_PATH`); for `notify happy-soup`, each upgraded package links to its own project.
+
+:::caution[Deprecated: `--alm-base-url`]
+`--alm-base-url` (`SIMPLY_CICD_ALM_BASE_URL`) still works and wins over `--alm-host`, but prints a deprecation warning and **will be removed in a future major release**. Replace `--alm-base-url https://your-org.atlassian.net/browse` with `--alm-host your-org.atlassian.net`.
+:::
 
 `.sfdevrc.json`, at your repo root, takes priority over `--alm-project-key` when present:
 
@@ -88,7 +93,7 @@ See [Teams' incoming webhook payload format](https://learn.microsoft.com/en-us/m
 
 ## Setting the webhook and issue-tracker config once
 
-`--webhook-url` (`notify teams`), `--enabled`, `--alm-base-url`, and `--alm-project-key` are all backed by `SIMPLY_CICD_*` CI/CD variables (`SIMPLY_CICD_WEBHOOK_URL`, `SIMPLY_CICD_ENABLED`, `SIMPLY_CICD_ALM_BASE_URL`, `SIMPLY_CICD_ALM_PROJECT_KEY` — see [Environment variables](/cicd/concepts/environment-variables/)). Setting these once at the pipeline or group level means every `notify *` job across every stage can drop the corresponding flag entirely, rather than repeating `--enabled` on every `--before-script`/`--after-script` call shown above. `--teams-webhook-url` (`notify project`/`notify happy-soup`) accepts multiple values, so it isn't backed by an environment variable and still needs to be passed explicitly.
+`--webhook-url` (`notify teams`), `--enabled`, `--alm-host`, and `--alm-project-key` are all backed by `SIMPLY_CICD_*` CI/CD variables (`SIMPLY_CICD_WEBHOOK_URL`, `SIMPLY_CICD_ENABLED`, `SIMPLY_CICD_ALM_HOST`, `SIMPLY_CICD_ALM_PROJECT_KEY` — see [Environment variables](/cicd/concepts/environment-variables/)). Setting these once at the pipeline or group level means every `notify *` job across every stage can drop the corresponding flag entirely, rather than repeating `--enabled` on every `--before-script`/`--after-script` call shown above. `--teams-webhook-url` (`notify project`/`notify happy-soup`) accepts multiple values, so it isn't backed by an environment variable and still needs to be passed explicitly.
 
 ## Getting a webhook URL
 
