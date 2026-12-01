@@ -17,14 +17,13 @@
 import { Messages } from '@salesforce/core';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import {
-  type AlmProviderKind,
-  listAlmProviderKinds,
   logger,
   type NotifyProjectOptions,
   type NotifyProjectResult,
   projectNotifyAfterScript,
   projectNotifyBeforeScript,
 } from '@simplysf/simply-cicd-core';
+import { almBaseUrlDeprecationWarning, almFlags, almOptions } from '../../../../common/notify/flags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.notify.project');
@@ -81,19 +80,7 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
       default: false,
       env: 'SIMPLY_CICD_ENABLED',
     }),
-    'alm-base-url': Flags.string({
-      summary: messages.getMessage('flags.alm-base-url.summary'),
-      env: 'SIMPLY_CICD_ALM_BASE_URL',
-    }),
-    'alm-project-key': Flags.string({
-      summary: messages.getMessage('flags.alm-project-key.summary'),
-      env: 'SIMPLY_CICD_ALM_PROJECT_KEY',
-    }),
-    'alm-provider': Flags.custom<AlmProviderKind>({ options: listAlmProviderKinds() })({
-      summary: messages.getMessage('flags.alm-provider.summary'),
-      default: 'jira',
-      env: 'SIMPLY_CICD_ALM_PROVIDER',
-    }),
+    ...almFlags,
     'prev-installed-package-version': Flags.string({
       summary: messages.getMessage('flags.prev-installed-package-version.summary'),
     }),
@@ -114,6 +101,10 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
 
   public async run(): Promise<NotifyProjectResult> {
     const { flags } = await this.parse(NotifyProject);
+    const almBaseUrlWarning = almBaseUrlDeprecationWarning(flags);
+    if (almBaseUrlWarning) {
+      this.warn(almBaseUrlWarning);
+    }
 
     logger.raw('\n' + '='.repeat(80));
     logger.info('>>> Sending Teams Notification <<<');
@@ -143,9 +134,7 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectTitle: flags['ci-project-title'],
       packagingDevhub: flags['packaging-devhub'],
-      almBaseUrl: flags['alm-base-url'],
-      almProjectKey: flags['alm-project-key'],
-      almProvider: flags['alm-provider'],
+      ...almOptions(flags),
       prevInstalledPackageVersion: flags['prev-installed-package-version'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
       targetPackageVersion: flags['target-package-version'],

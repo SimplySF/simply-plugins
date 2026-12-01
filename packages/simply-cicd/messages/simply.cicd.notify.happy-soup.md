@@ -56,18 +56,6 @@ Path to the deployment progress file to read upgraded package information from.
 
 Whether the notification is actually sent. Defaults to false so pipelines can gate this behind their own condition.
 
-# flags.alm-base-url.summary
-
-Base URL that an issue reference is appended to, e.g. https://jira.example.com/browse for Jira or https://gitlab.com/group/project/-/issues for GitLab Issues. References are shown without links if not provided.
-
-# flags.alm-project-key.summary
-
-Fallback project key(s) used to search commit messages for issue references, if none are configured in .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
-
-# flags.alm-provider.summary
-
-The issue tracker whose reference format to look for in commit messages.
-
 # flags.project-access-token.summary
 
 A personal or project access token, used to look up an upgraded package's origin commit history when --ci-job-token isn't provided or can't read that repository.

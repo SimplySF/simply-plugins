@@ -17,13 +17,12 @@
 import { Messages } from '@salesforce/core';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import {
-  type AlmProviderKind,
-  listAlmProviderKinds,
   logger,
   type NotifyBuildOptions,
   type NotifyBuildResult,
   sendBuildNotification,
 } from '@simplysf/simply-cicd-core';
+import { almBaseUrlDeprecationWarning, almFlags, almOptions } from '../../../../common/notify/flags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.notify.build');
@@ -75,19 +74,7 @@ export default class NotifyBuild extends SfCommand<NotifyBuildResult> {
       default: false,
       env: 'SIMPLY_CICD_ENABLED',
     }),
-    'alm-base-url': Flags.string({
-      summary: messages.getMessage('flags.alm-base-url.summary'),
-      env: 'SIMPLY_CICD_ALM_BASE_URL',
-    }),
-    'alm-project-key': Flags.string({
-      summary: messages.getMessage('flags.alm-project-key.summary'),
-      env: 'SIMPLY_CICD_ALM_PROJECT_KEY',
-    }),
-    'alm-provider': Flags.custom<AlmProviderKind>({ options: listAlmProviderKinds() })({
-      summary: messages.getMessage('flags.alm-provider.summary'),
-      default: 'jira',
-      env: 'SIMPLY_CICD_ALM_PROVIDER',
-    }),
+    ...almFlags,
     'teams-webhook-url': Flags.string({
       summary: messages.getMessage('flags.teams-webhook-url.summary'),
       multiple: true,
@@ -101,6 +88,10 @@ export default class NotifyBuild extends SfCommand<NotifyBuildResult> {
 
   public async run(): Promise<NotifyBuildResult> {
     const { flags } = await this.parse(NotifyBuild);
+    const almBaseUrlWarning = almBaseUrlDeprecationWarning(flags);
+    if (almBaseUrlWarning) {
+      this.warn(almBaseUrlWarning);
+    }
 
     logger.raw('\n' + '='.repeat(80));
     logger.info('>>> Sending Teams Notification <<<');
@@ -128,9 +119,7 @@ export default class NotifyBuild extends SfCommand<NotifyBuildResult> {
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectTitle: flags['ci-project-title'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
-      almBaseUrl: flags['alm-base-url'],
-      almProjectKey: flags['alm-project-key'],
-      almProvider: flags['alm-provider'],
+      ...almOptions(flags),
       teamsWebhookUrl: flags['teams-webhook-url'],
       debug: flags.debug,
     };

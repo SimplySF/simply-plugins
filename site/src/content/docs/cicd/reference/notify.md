@@ -11,19 +11,25 @@ Send a build job's failure, or the package version it created, to Microsoft Team
 USAGE
   $ sf simply cicd notify build [--json] [--flags-dir <value>] [--ci-commit-ref-name <value>] [--ci-job-name <value>]
     [--ci-job-stage <value>] [--ci-job-status <value>] [--ci-pipeline-id <value>] [--ci-pipeline-url <value>]
-    [--ci-project-title <value>] [--subscriber-package-version-id <value>] [--enabled] [--alm-base-url <value>]
-    [--alm-project-key <value>] [--alm-provider gitlab-issues|jira] [--teams-webhook-url <value>...] [--debug]
+    [--ci-project-title <value>] [--subscriber-package-version-id <value>] [--enabled] [--alm-provider
+    gitlab-issues|jira] [--alm-host <value>] [--alm-project-path <value>] [--alm-project-key <value>] [--alm-base-url
+    <value>] [--teams-webhook-url <value>...] [--debug]
 
 FLAGS
-  --alm-base-url=<value>                   [env: SIMPLY_CICD_ALM_BASE_URL] Base URL that an issue reference is appended
-                                           to, e.g. https://jira.example.com/browse for Jira or
-                                           https://gitlab.com/group/project/-/issues for GitLab Issues. References are
-                                           shown without links if not provided.
+  --alm-base-url=<value>                   [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL that an
+                                           issue reference is appended to; overrides --alm-host when set.
+  --alm-host=<value>                       [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
+                                           jira.example.com. The ALM provider builds each issue's link from it.
   --alm-project-key=<value>                [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search
                                            commit messages for issue references, if none are configured in
                                            .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
+  --alm-project-path=<value>               [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
+                                           GitLab Issues references link to. Defaults to the repository the commits came
+                                           from: CI_PROJECT_PATH, or each upgraded package's own project for happy-soup.
+                                           Ignored by Jira.
   --alm-provider=<option>                  [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose
-                                           reference format to look for in commit messages.
+                                           reference format to look for in commit messages, and whose link format to
+                                           use.
                                            <options: gitlab-issues|jira>
   --ci-commit-ref-name=<value>             [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this
                                            pipeline run.
@@ -73,11 +79,21 @@ EXAMPLES
 
   Announce a package version with linked Jira stories:
 
-    $ sf simply cicd notify build --ci-job-status success --alm-base-url https://jira.example.com/browse \
-      --teams-webhook-url https://outlook.office.com/webhook/... --enabled
+    $ sf simply cicd notify build --ci-job-status success --alm-host jira.example.com --teams-webhook-url \
+      https://outlook.office.com/webhook/... --enabled
+
+FLAG DESCRIPTIONS
+  --alm-host=<value>
+
+    Hostname of the issue tracker, e.g. jira.example.com. The ALM provider builds each issue's link from it.
+
+    Jira links to https://<host>/browse/<KEY>. GitLab Issues links to https://<host>/<project-path>/-/issues/<number>,
+    with the host defaulting to the repository's host (CI_SERVER_HOST) and then gitlab.com. Falls back to alm.host in
+    .sfdevrc.json (or SIMPLY_ALM_HOST). A value with an http:// or https:// scheme, or a context path such as
+    jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
+_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.5/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
 
 ## `sf simply cicd notify happy-soup`
 
@@ -88,20 +104,24 @@ USAGE
   $ sf simply cicd notify happy-soup [--json] [--flags-dir <value>] [--after-script] [--before-script] [--ci-commit-ref-name
     <value>] [--ci-environment-name <value>] [--ci-job-name <value>] [--ci-job-stage <value>] [--ci-job-status <value>]
     [--ci-job-token <value>] [--ci-pipeline-id <value>] [--ci-pipeline-url <value>] [--deploy-progress-file <value>]
-    [--enabled] [--alm-base-url <value>] [--alm-project-key <value>] [--alm-provider gitlab-issues|jira]
-    [--project-access-token <value>] [--teams-webhook-url <value>...] [--notify-on-completion] [--is-final-job]
-    [--debug]
+    [--enabled] [--alm-provider gitlab-issues|jira] [--alm-host <value>] [--alm-project-path <value>] [--alm-project-key
+    <value>] [--alm-base-url <value>] [--project-access-token <value>] [--teams-webhook-url <value>...]
+    [--notify-on-completion] [--is-final-job] [--debug]
 
 FLAGS
   --after-script                  Run the after-stage notification logic.
-  --alm-base-url=<value>          [env: SIMPLY_CICD_ALM_BASE_URL] Base URL that an issue reference is appended to, e.g.
-                                  https://jira.example.com/browse for Jira or https://gitlab.com/group/project/-/issues
-                                  for GitLab Issues. References are shown without links if not provided.
+  --alm-base-url=<value>          [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL that an issue
+                                  reference is appended to; overrides --alm-host when set.
+  --alm-host=<value>              [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g. jira.example.com. The
+                                  ALM provider builds each issue's link from it.
   --alm-project-key=<value>       [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search commit
                                   messages for issue references, if none are configured in .sfdevrc.json. Only used by
                                   prefix-keyed trackers such as Jira.
+  --alm-project-path=<value>      [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues GitLab Issues
+                                  references link to. Defaults to the repository the commits came from: CI_PROJECT_PATH,
+                                  or each upgraded package's own project for happy-soup. Ignored by Jira.
   --alm-provider=<option>         [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference
-                                  format to look for in commit messages.
+                                  format to look for in commit messages, and whose link format to use.
                                   <options: gitlab-issues|jira>
   --before-script                 Run the before-stage (starting) notification logic.
   --ci-commit-ref-name=<value>    [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this pipeline run.
@@ -148,9 +168,19 @@ EXAMPLES
   $ sf simply cicd notify happy-soup --before-script --ci-job-stage pre-destructive --teams-webhook-url https://outlook.office.com/webhook/... --enabled
 
   $ sf simply cicd notify happy-soup --after-script --is-final-job --notify-on-completion --ci-job-status success --teams-webhook-url https://outlook.office.com/webhook/... --enabled
+
+FLAG DESCRIPTIONS
+  --alm-host=<value>
+
+    Hostname of the issue tracker, e.g. jira.example.com. The ALM provider builds each issue's link from it.
+
+    Jira links to https://<host>/browse/<KEY>. GitLab Issues links to https://<host>/<project-path>/-/issues/<number>,
+    with the host defaulting to the repository's host (CI_SERVER_HOST) and then gitlab.com. Falls back to alm.host in
+    .sfdevrc.json (or SIMPLY_ALM_HOST). A value with an http:// or https:// scheme, or a context path such as
+    jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
+_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.5/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
 
 ## `sf simply cicd notify project`
 
@@ -161,23 +191,29 @@ USAGE
   $ sf simply cicd notify project [--json] [--flags-dir <value>] [--after-script] [--alias <value>] [--before-script]
     [--ci-commit-ref-name <value>] [--ci-environment-name <value>] [--ci-job-name <value>] [--ci-job-stage <value>]
     [--ci-job-status <value>] [--ci-pipeline-id <value>] [--ci-pipeline-url <value>] [--ci-project-title <value>]
-    [--packaging-devhub <value>] [--enabled] [--alm-base-url <value>] [--alm-project-key <value>] [--alm-provider
-    gitlab-issues|jira] [--prev-installed-package-version <value>] [--subscriber-package-version-id <value>]
-    [--target-package-version <value>] [--teams-webhook-url <value>...] [--debug]
+    [--packaging-devhub <value>] [--enabled] [--alm-provider gitlab-issues|jira] [--alm-host <value>]
+    [--alm-project-path <value>] [--alm-project-key <value>] [--alm-base-url <value>] [--prev-installed-package-version
+    <value>] [--subscriber-package-version-id <value>] [--target-package-version <value>] [--teams-webhook-url
+    <value>...] [--debug]
 
 FLAGS
   --after-script                            Run the after-deployment notification logic.
   --alias=<value>                           [env: SIMPLY_CICD_ALIAS] Alias of the target Salesforce org to query for the
                                             previously installed package version. Must already be authenticated.
-  --alm-base-url=<value>                    [env: SIMPLY_CICD_ALM_BASE_URL] Base URL that an issue reference is appended
-                                            to, e.g. https://jira.example.com/browse for Jira or
-                                            https://gitlab.com/group/project/-/issues for GitLab Issues. References are
-                                            shown without links if not provided.
+  --alm-base-url=<value>                    [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL that an
+                                            issue reference is appended to; overrides --alm-host when set.
+  --alm-host=<value>                        [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
+                                            jira.example.com. The ALM provider builds each issue's link from it.
   --alm-project-key=<value>                 [env: SIMPLY_CICD_ALM_PROJECT_KEY] Fallback project key(s) used to search
                                             commit messages for issue references, if none are configured in
                                             .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
+  --alm-project-path=<value>                [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
+                                            GitLab Issues references link to. Defaults to the repository the commits
+                                            came from: CI_PROJECT_PATH, or each upgraded package's own project for
+                                            happy-soup. Ignored by Jira.
   --alm-provider=<option>                   [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose
-                                            reference format to look for in commit messages.
+                                            reference format to look for in commit messages, and whose link format to
+                                            use.
                                             <options: gitlab-issues|jira>
   --before-script                           Run the before-deployment setup logic (resolves and records package
                                             versions).
@@ -222,9 +258,19 @@ EXAMPLES
   $ sf simply cicd notify project --before-script --ci-job-stage pre-destructive --alias my-org --enabled
 
   $ sf simply cicd notify project --after-script --ci-job-stage post-destructive --ci-job-status success --teams-webhook-url https://outlook.office.com/webhook/... --enabled
+
+FLAG DESCRIPTIONS
+  --alm-host=<value>
+
+    Hostname of the issue tracker, e.g. jira.example.com. The ALM provider builds each issue's link from it.
+
+    Jira links to https://<host>/browse/<KEY>. GitLab Issues links to https://<host>/<project-path>/-/issues/<number>,
+    with the host defaulting to the repository's host (CI_SERVER_HOST) and then gitlab.com. Falls back to alm.host in
+    .sfdevrc.json (or SIMPLY_ALM_HOST). A value with an http:// or https:// scheme, or a context path such as
+    jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
+_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.5/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
 
 ## `sf simply cicd notify teams`
 
@@ -256,4 +302,4 @@ EXAMPLES
   $ sf simply cicd notify teams --payload '{"text":"Deployment complete"}' --webhook-url https://outlook.office.com/webhook/... --enabled
 ```
 
-_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_
+_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.5/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_
