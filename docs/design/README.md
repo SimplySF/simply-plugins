@@ -106,6 +106,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0066](0066-clack-spinner.md)                                        | Spinner for work that follows a clack prompt                                          | Implemented; pending manual terminal check          |
 | [0068](0068-release-create-vcs-prompts.md)                           | Prompt for the release and default branch in `simply project release create`          | Implemented; pending manual terminal check          |
 | [0069](0069-release-create-output.md)                                | Plain step lines instead of a table in `simply project release create`                | Implemented; pending manual terminal check          |
+| [0070](0070-notify-alm-host.md)                                      | `--alm-host` for the notify commands                                                  | Implemented                                         |
 
 ## Template
 

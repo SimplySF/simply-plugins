@@ -17,14 +17,13 @@
 import { Messages } from '@salesforce/core';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import {
-  type AlmProviderKind,
   happySoupNotifyAfterScript,
   happySoupNotifyBeforeScript,
-  listAlmProviderKinds,
   logger,
   type NotifyHappySoupOptions,
   type NotifyHappySoupResult,
 } from '@simplysf/simply-cicd-core';
+import { almBaseUrlDeprecationWarning, almFlags, almOptions } from '../../../../common/notify/flags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.notify.happy-soup');
@@ -83,19 +82,7 @@ export default class NotifyHappySoup extends SfCommand<NotifyHappySoupResult> {
       default: false,
       env: 'SIMPLY_CICD_ENABLED',
     }),
-    'alm-base-url': Flags.string({
-      summary: messages.getMessage('flags.alm-base-url.summary'),
-      env: 'SIMPLY_CICD_ALM_BASE_URL',
-    }),
-    'alm-project-key': Flags.string({
-      summary: messages.getMessage('flags.alm-project-key.summary'),
-      env: 'SIMPLY_CICD_ALM_PROJECT_KEY',
-    }),
-    'alm-provider': Flags.custom<AlmProviderKind>({ options: listAlmProviderKinds() })({
-      summary: messages.getMessage('flags.alm-provider.summary'),
-      default: 'jira',
-      env: 'SIMPLY_CICD_ALM_PROVIDER',
-    }),
+    ...almFlags,
     'project-access-token': Flags.string({
       summary: messages.getMessage('flags.project-access-token.summary'),
       env: 'SIMPLY_CICD_PROJECT_ACCESS_TOKEN',
@@ -118,6 +105,10 @@ export default class NotifyHappySoup extends SfCommand<NotifyHappySoupResult> {
 
   public async run(): Promise<NotifyHappySoupResult> {
     const { flags } = await this.parse(NotifyHappySoup);
+    const almBaseUrlWarning = almBaseUrlDeprecationWarning(flags);
+    if (almBaseUrlWarning) {
+      this.warn(almBaseUrlWarning);
+    }
 
     logger.raw('\n' + '='.repeat(80));
     logger.info('>>> Sending Teams Notification <<<');
@@ -143,9 +134,7 @@ export default class NotifyHappySoup extends SfCommand<NotifyHappySoupResult> {
       teamsWebhookUrl: flags['teams-webhook-url'],
       notifyOnCompletion: flags['notify-on-completion'],
       deployProgressFile: flags['deploy-progress-file'],
-      almBaseUrl: flags['alm-base-url'],
-      almProjectKey: flags['alm-project-key'],
-      almProvider: flags['alm-provider'],
+      ...almOptions(flags),
       ciJobToken: flags['ci-job-token'],
       projectAccessToken: flags['project-access-token'],
       debug: flags.debug,

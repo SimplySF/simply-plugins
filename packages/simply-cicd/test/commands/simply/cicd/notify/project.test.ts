@@ -102,6 +102,49 @@ describe('notify project', () => {
     );
   });
 
+  it('maps the ALM host and project path flags', async () => {
+    await NotifyProject.run([
+      '--enabled',
+      '--after-script',
+      '--teams-webhook-url',
+      'http://mock-webhook',
+      '--alm-provider',
+      'gitlab-issues',
+      '--alm-host',
+      'gitlab.example.com',
+      '--alm-project-path',
+      'group/app',
+    ]);
+
+    expect(projectNotifyAfterScript).toHaveBeenCalledWith(
+      expect.objectContaining({
+        almProvider: 'gitlab-issues',
+        almHost: 'gitlab.example.com',
+        almProjectPath: 'group/app',
+        almBaseUrl: undefined,
+      }),
+    );
+  });
+
+  it('warns that --alm-base-url is deprecated but still passes it through', async () => {
+    const warn = vi.spyOn(NotifyProject.prototype, 'warn');
+
+    await NotifyProject.run([
+      '--enabled',
+      '--after-script',
+      '--teams-webhook-url',
+      'http://mock-webhook',
+      '--alm-base-url',
+      'https://jira.example.com/browse',
+    ]);
+
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/--alm-base-url.*deprecated.*--alm-host/s));
+    expect(projectNotifyAfterScript).toHaveBeenCalledWith(
+      expect.objectContaining({ almBaseUrl: 'https://jira.example.com/browse' }),
+    );
+    warn.mockRestore();
+  });
+
   it('rethrows a failure from the after-script', async () => {
     vi.mocked(projectNotifyAfterScript).mockRejectedValue(new Error('webhook down'));
 

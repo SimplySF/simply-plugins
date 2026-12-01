@@ -58,18 +58,6 @@ Alias of the Dev Hub used to look up target package version information. Must al
 
 Whether the notification is actually sent. Defaults to false so pipelines can gate this behind their own condition.
 
-# flags.alm-base-url.summary
-
-Base URL that an issue reference is appended to, e.g. https://jira.example.com/browse for Jira or https://gitlab.com/group/project/-/issues for GitLab Issues. References are shown without links if not provided.
-
-# flags.alm-project-key.summary
-
-Fallback project key(s) used to search commit messages for issue references, if none are configured in .sfdevrc.json. Only used by prefix-keyed trackers such as Jira.
-
-# flags.alm-provider.summary
-
-The issue tracker whose reference format to look for in commit messages.
-
 # flags.prev-installed-package-version.summary
 
 The previously installed package version. Only needed if re-running --after-script without having run --before-script first in the same job.

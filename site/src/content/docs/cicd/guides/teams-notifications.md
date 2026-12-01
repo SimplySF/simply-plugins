@@ -46,32 +46,52 @@ If `--after-script` runs in a job that never ran `--before-script` (e.g. a stand
 
 By default every stage posts its own card for `notify happy-soup`. To collapse that into a single end-of-pipeline notification instead, pass `--notify-on-completion` on every `--after-script` call, and `--is-final-job` only on the last one — that combination is what actually triggers the send; every other `--after-script` call becomes a silent no-op.
 
-## Issue linking (`notify project` only)
+## Issue linking
 
-`notify project` searches commit messages for issue references between the previously-installed and target package versions, and includes them in the Teams card. Three flags control this:
+`notify project`, `notify build`, and `notify happy-soup` search commit messages for issue references (for `notify project`, between the previously-installed and target package versions) and include them in the Teams card. These flags control it:
 
 - `--alm-provider` — which tracker's reference format to look for. `jira` (the default) matches `PROJ-123` style keys; `gitlab-issues` matches bare `#123` references.
 - `--alm-project-key` — fallback project key(s) to search for, if none are configured in your repo's `.sfdevrc.json`. Only meaningful for prefix-keyed trackers like Jira; `gitlab-issues` ignores it, since GitLab numbers issues per project.
-- `--alm-base-url` — the URL an issue reference is appended to. For Jira, `https://your-org.atlassian.net/browse`; for GitLab Issues, `https://gitlab.com/group/project/-/issues`. Without it, references are shown as plain text instead of links.
+- `--alm-host` — the issue tracker's hostname, e.g. `your-org.atlassian.net`. The provider builds each link from it: Jira links to `https://<host>/browse/PROJ-123`, GitLab Issues to `https://<host>/<project-path>/-/issues/123`. For GitLab Issues the host defaults to the pipeline's own GitLab instance (`CI_SERVER_HOST`), then `gitlab.com`. A host with a scheme or a context path (`jira.example.com/jira`) is used as given. Falls back to `alm.host` in `.sfdevrc.json` (or `SIMPLY_ALM_HOST`). Without a host, references are shown as plain text instead of links.
+- `--alm-project-path` — GitLab Issues only: the `group/project` whose issues are linked. Defaults to the pipeline's own project (`CI_PROJECT_PATH`); for `notify happy-soup`, each upgraded package links to its own project.
 
-`.sfdevrc.json`, at your repo root, takes priority over `--alm-project-key` when present:
+:::caution[Deprecated: `--alm-base-url`]
+`--alm-base-url` (`SIMPLY_CICD_ALM_BASE_URL`) still works and wins over `--alm-host`, but prints a deprecation warning and **will be removed in a future major release**. Replace `--alm-base-url https://your-org.atlassian.net/browse` with `--alm-host your-org.atlassian.net`.
+:::
+
+### Configuring the tracker in `.sfdevrc.json`
+
+Instead of passing flags on every job, describe the tracker once in the `alm` section of `.sfdevrc.json` at your repo root:
 
 ```json
 {
-  "almProjectKey": "PROJ",
-  "almProjectKeys": ["PROJ", "PLAT"]
+  "alm": {
+    "provider": "jira",
+    "host": "your-org.atlassian.net",
+    "projectKeys": ["PROJ", "PLAT"]
+  }
 }
 ```
 
-Both fields are optional and additive — a single `almProjectKey` and an array `almProjectKeys` are merged and de-duplicated, so use whichever is more convenient (a lone key vs. several projects sharing one pipeline).
+Each field can also come from a plugin-neutral environment variable: `SIMPLY_ALM_HOST` for `alm.host`, and `SIMPLY_ALM_PROJECT_KEYS` (comma-separated) for `alm.projectKeys`. Precedence is flag (or its `SIMPLY_CICD_*` variable) > `SIMPLY_ALM_*` variable > file. So `--alm-project-key` replaces the configured keys rather than adding to them, and `--alm-host` overrides `alm.host`.
 
-:::caution[Deprecated: `jiraProjectKey` / `jiraProjectKeys`]
-The original `.sfdevrc.json` field names were `jiraProjectKey` and `jiraProjectKeys`. They still work, so existing repositories keep running without an edit, but they log a deprecation warning and **will be removed in a future release**. Rename them to `almProjectKey` and `almProjectKeys`.
-
-If both spellings are present, the `alm*` fields win outright — the two sets are not merged, so a repository migrating one key at a time gets the new value rather than a blend of old and new.
+:::caution[`--alm-provider` and `alm.provider`]
+`--alm-provider` defaults to `jira`, so the notify commands don't read `alm.provider` from `.sfdevrc.json`. For GitLab Issues, pass `--alm-provider gitlab-issues` (or set `SIMPLY_CICD_ALM_PROVIDER`).
 :::
 
-The corresponding flags and environment variables were renamed at the same time, with **no aliases kept**: `--jira-base-url` and `--jira-project-key` are now `--alm-base-url` and `--alm-project-key`, and `SIMPLY_CICD_JIRA_BASE_URL` / `SIMPLY_CICD_JIRA_PROJECT_KEY` are now `SIMPLY_CICD_ALM_BASE_URL` / `SIMPLY_CICD_ALM_PROJECT_KEY`. Unlike the config-file fields, these have no fallback — a pipeline still passing the old flag names will fail until it is updated.
+:::caution[Deprecated `.sfdevrc.json` fields]
+These older top-level fields still work, but each logs a deprecation warning and **will be removed in a future release**:
+
+| Old field                             | Replacement                                 |
+| ------------------------------------- | ------------------------------------------- |
+| `almProjectKey` / `almProjectKeys`    | `alm.projectKeys`                           |
+| `jiraProjectKey` / `jiraProjectKeys`  | `alm.projectKeys` with `"provider": "jira"` |
+| `alm.baseUrl` (`SIMPLY_ALM_BASE_URL`) | `alm.host` (`SIMPLY_ALM_HOST`)              |
+
+An `alm` section always wins over the legacy key fields. If both legacy spellings are present, the `alm*` fields win over the `jira*` ones, and the two sets aren't merged.
+:::
+
+The flags and environment variables were renamed from `jira*` to `alm*` earlier, with **no aliases kept**: `--jira-base-url` and `--jira-project-key` became `--alm-base-url` and `--alm-project-key`, and `SIMPLY_CICD_JIRA_BASE_URL` / `SIMPLY_CICD_JIRA_PROJECT_KEY` became `SIMPLY_CICD_ALM_BASE_URL` / `SIMPLY_CICD_ALM_PROJECT_KEY`. A pipeline still passing the old `jira*` names fails until it is updated.
 
 ## Custom payloads with `notify teams`
 
@@ -88,7 +108,7 @@ See [Teams' incoming webhook payload format](https://learn.microsoft.com/en-us/m
 
 ## Setting the webhook and issue-tracker config once
 
-`--webhook-url` (`notify teams`), `--enabled`, `--alm-base-url`, and `--alm-project-key` are all backed by `SIMPLY_CICD_*` CI/CD variables (`SIMPLY_CICD_WEBHOOK_URL`, `SIMPLY_CICD_ENABLED`, `SIMPLY_CICD_ALM_BASE_URL`, `SIMPLY_CICD_ALM_PROJECT_KEY` — see [Environment variables](/cicd/concepts/environment-variables/)). Setting these once at the pipeline or group level means every `notify *` job across every stage can drop the corresponding flag entirely, rather than repeating `--enabled` on every `--before-script`/`--after-script` call shown above. `--teams-webhook-url` (`notify project`/`notify happy-soup`) accepts multiple values, so it isn't backed by an environment variable and still needs to be passed explicitly.
+`--webhook-url` (`notify teams`), `--enabled`, `--alm-host`, and `--alm-project-key` are all backed by `SIMPLY_CICD_*` CI/CD variables (`SIMPLY_CICD_WEBHOOK_URL`, `SIMPLY_CICD_ENABLED`, `SIMPLY_CICD_ALM_HOST`, `SIMPLY_CICD_ALM_PROJECT_KEY` — see [Environment variables](/cicd/concepts/environment-variables/)). Setting these once at the pipeline or group level means every `notify *` job across every stage can drop the corresponding flag entirely, rather than repeating `--enabled` on every `--before-script`/`--after-script` call shown above. `--teams-webhook-url` (`notify project`/`notify happy-soup`) accepts multiple values, so it isn't backed by an environment variable and still needs to be passed explicitly.
 
 ## Getting a webhook URL
 
