@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.30.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.5...%40simplysf%2Fsimply-cicd%400.30.0) (2026-12-01)
+
+### Features
+
+- **simply-cicd:** add --alm-host and --alm-project-path to the notify commands ([#173](https://github.com/SimplySF/simply-plugins/issues/173)) ([09cd873](https://github.com/SimplySF/simply-plugins/commit/09cd8736eeca468feffffc795299024c2d29e473)), closes [SimplySF/simply-plugins-core#318](https://github.com/SimplySF/simply-plugins-core/issues/318)
+
 ## [0.29.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.4...%40simplysf%2Fsimply-cicd%400.29.5) (2026-11-30)
 
 ### Bug Fixes
