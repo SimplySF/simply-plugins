@@ -50,8 +50,8 @@ By default every stage posts its own card for `notify happy-soup`. To collapse t
 
 `notify project`, `notify build`, and `notify happy-soup` search commit messages for issue references (for `notify project`, between the previously-installed and target package versions) and include them in the Teams card. These flags control it:
 
-- `--alm-provider` — which tracker's reference format to look for. `jira` (the default) matches `PROJ-123` style keys; `gitlab-issues` matches bare `#123` references.
-- `--alm-project-key` — fallback project key(s) to search for, if none are configured in your repo's `.sfdevrc.json`. Only meaningful for prefix-keyed trackers like Jira; `gitlab-issues` ignores it, since GitLab numbers issues per project.
+- `--alm-provider` — which tracker's reference format to look for. `jira` matches `PROJ-123` style keys; `gitlab-issues` matches bare `#123` references. Without the flag, the notify commands use `alm.provider` from `.sfdevrc.json` (or `SIMPLY_ALM_PROVIDER`), then `jira`. If `.sfdevrc.json` is malformed, they warn and use `jira` rather than failing the job.
+- `--alm-project-key` — the project key to search for. Overrides `alm.projectKeys` in your repo's `.sfdevrc.json`. Only meaningful for prefix-keyed trackers like Jira; `gitlab-issues` ignores it, since GitLab numbers issues per project.
 - `--alm-host` — the issue tracker's hostname, e.g. `your-org.atlassian.net`. The provider builds each link from it: Jira links to `https://<host>/browse/PROJ-123`, GitLab Issues to `https://<host>/<project-path>/-/issues/123`. For GitLab Issues the host defaults to the pipeline's own GitLab instance (`CI_SERVER_HOST`), then `gitlab.com`. A host with a scheme or a context path (`jira.example.com/jira`) is used as given. Falls back to `alm.host` in `.sfdevrc.json` (or `SIMPLY_ALM_HOST`). Without a host, references are shown as plain text instead of links.
 - `--alm-project-path` — GitLab Issues only: the `group/project` whose issues are linked. Defaults to the pipeline's own project (`CI_PROJECT_PATH`); for `notify happy-soup`, each upgraded package links to its own project.
 
@@ -73,11 +73,7 @@ Instead of passing flags on every job, describe the tracker once in the `alm` se
 }
 ```
 
-Each field can also come from a plugin-neutral environment variable: `SIMPLY_ALM_HOST` for `alm.host`, and `SIMPLY_ALM_PROJECT_KEYS` (comma-separated) for `alm.projectKeys`. Precedence is flag (or its `SIMPLY_CICD_*` variable) > `SIMPLY_ALM_*` variable > file. So `--alm-project-key` replaces the configured keys rather than adding to them, and `--alm-host` overrides `alm.host`.
-
-:::caution[`--alm-provider` and `alm.provider`]
-`--alm-provider` defaults to `jira`, so the notify commands don't read `alm.provider` from `.sfdevrc.json`. For GitLab Issues, pass `--alm-provider gitlab-issues` (or set `SIMPLY_CICD_ALM_PROVIDER`).
-:::
+Each field can also come from a plugin-neutral environment variable: `SIMPLY_ALM_PROVIDER` for `alm.provider`, `SIMPLY_ALM_HOST` for `alm.host`, and `SIMPLY_ALM_PROJECT_KEYS` (comma-separated) for `alm.projectKeys`. Precedence is flag (or its `SIMPLY_CICD_*` variable) > `SIMPLY_ALM_*` variable > file. So `--alm-project-key` replaces the configured keys rather than adding to them, and `--alm-provider` / `--alm-host` override `alm.provider` / `alm.host`.
 
 :::caution[Deprecated `.sfdevrc.json` fields]
 These older top-level fields still work, but each logs a deprecation warning and **will be removed in a future release**:

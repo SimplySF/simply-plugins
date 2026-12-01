@@ -119,7 +119,7 @@ export default class NotifyBuild extends SfCommand<NotifyBuildResult> {
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectTitle: flags['ci-project-title'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
-      ...almOptions(flags),
+      ...almOptions(flags, { warn: (message) => this.warn(message) }),
       teamsWebhookUrl: flags['teams-webhook-url'],
       debug: flags.debug,
     };
