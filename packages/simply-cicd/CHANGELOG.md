@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.31.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.30.0...%40simplysf%2Fsimply-cicd%400.31.0) (2026-12-01)
+
+### Features
+
+- **simply-cicd:** read the notify ALM provider from .sfdevrc.json ([#174](https://github.com/SimplySF/simply-plugins/issues/174)) ([9bc397f](https://github.com/SimplySF/simply-plugins/commit/9bc397fa7a68ec01ba2b3a3725b9c61a6e3fb066))
+
 # [0.30.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.29.5...%40simplysf%2Fsimply-cicd%400.30.0) (2026-12-01)
 
 ### Features
