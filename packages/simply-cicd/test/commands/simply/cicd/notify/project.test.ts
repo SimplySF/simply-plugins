@@ -126,6 +126,35 @@ describe('notify project', () => {
     );
   });
 
+  it('takes the provider from SIMPLY_ALM_PROVIDER when --alm-provider is not set', async () => {
+    vi.stubEnv('SIMPLY_ALM_PROVIDER', 'gitlab-issues');
+    try {
+      await NotifyProject.run(['--enabled', '--after-script', '--teams-webhook-url', 'http://mock-webhook']);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+
+    expect(projectNotifyAfterScript).toHaveBeenCalledWith(expect.objectContaining({ almProvider: 'gitlab-issues' }));
+  });
+
+  it('lets --alm-provider override SIMPLY_ALM_PROVIDER', async () => {
+    vi.stubEnv('SIMPLY_ALM_PROVIDER', 'gitlab-issues');
+    try {
+      await NotifyProject.run([
+        '--enabled',
+        '--after-script',
+        '--teams-webhook-url',
+        'http://mock-webhook',
+        '--alm-provider',
+        'jira',
+      ]);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+
+    expect(projectNotifyAfterScript).toHaveBeenCalledWith(expect.objectContaining({ almProvider: 'jira' }));
+  });
+
   it('warns that --alm-base-url is deprecated but still passes it through', async () => {
     const warn = vi.spyOn(NotifyProject.prototype, 'warn');
 

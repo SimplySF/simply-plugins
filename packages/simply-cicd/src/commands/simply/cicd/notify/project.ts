@@ -134,7 +134,7 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectTitle: flags['ci-project-title'],
       packagingDevhub: flags['packaging-devhub'],
-      ...almOptions(flags),
+      ...almOptions(flags, { warn: (message) => this.warn(message) }),
       prevInstalledPackageVersion: flags['prev-installed-package-version'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
       targetPackageVersion: flags['target-package-version'],

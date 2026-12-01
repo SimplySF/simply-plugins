@@ -27,9 +27,9 @@ FLAGS
                                            GitLab Issues references link to. Defaults to the repository the commits came
                                            from: CI_PROJECT_PATH, or each upgraded package's own project for happy-soup.
                                            Ignored by Jira.
-  --alm-provider=<option>                  [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose
-                                           reference format to look for in commit messages, and whose link format to
-                                           use.
+  --alm-provider=<option>                  [env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference format to
+                                           look for in commit messages, and whose link format to use. Defaults to
+                                           alm.provider in .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
                                            <options: gitlab-issues|jira>
   --ci-commit-ref-name=<value>             [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this
                                            pipeline run.
@@ -120,8 +120,9 @@ FLAGS
   --alm-project-path=<value>      [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues GitLab Issues
                                   references link to. Defaults to the repository the commits came from: CI_PROJECT_PATH,
                                   or each upgraded package's own project for happy-soup. Ignored by Jira.
-  --alm-provider=<option>         [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference
-                                  format to look for in commit messages, and whose link format to use.
+  --alm-provider=<option>         [env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference format to look for
+                                  in commit messages, and whose link format to use. Defaults to alm.provider in
+                                  .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
                                   <options: gitlab-issues|jira>
   --before-script                 Run the before-stage (starting) notification logic.
   --ci-commit-ref-name=<value>    [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this pipeline run.
@@ -212,9 +213,9 @@ FLAGS
                                             GitLab Issues references link to. Defaults to the repository the commits
                                             came from: CI_PROJECT_PATH, or each upgraded package's own project for
                                             happy-soup. Ignored by Jira.
-  --alm-provider=<option>                   [default: jira, env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose
-                                            reference format to look for in commit messages, and whose link format to
-                                            use.
+  --alm-provider=<option>                   [env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference format to
+                                            look for in commit messages, and whose link format to use. Defaults to
+                                            alm.provider in .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
                                             <options: gitlab-issues|jira>
   --before-script                           Run the before-deployment setup logic (resolves and records package
                                             versions).

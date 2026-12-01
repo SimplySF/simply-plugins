@@ -134,7 +134,7 @@ export default class NotifyHappySoup extends SfCommand<NotifyHappySoupResult> {
       teamsWebhookUrl: flags['teams-webhook-url'],
       notifyOnCompletion: flags['notify-on-completion'],
       deployProgressFile: flags['deploy-progress-file'],
-      ...almOptions(flags),
+      ...almOptions(flags, { warn: (message) => this.warn(message) }),
       ciJobToken: flags['ci-job-token'],
       projectAccessToken: flags['project-access-token'],
       debug: flags.debug,

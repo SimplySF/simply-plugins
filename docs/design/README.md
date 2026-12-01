@@ -107,6 +107,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0068](0068-release-create-vcs-prompts.md)                           | Prompt for the release and default branch in `simply project release create`          | Implemented; pending manual terminal check          |
 | [0069](0069-release-create-output.md)                                | Plain step lines instead of a table in `simply project release create`                | Implemented; pending manual terminal check          |
 | [0070](0070-notify-alm-host.md)                                      | `--alm-host` for the notify commands                                                  | Implemented                                         |
+| [0071](0071-notify-alm-provider-config.md)                           | Notify commands read `alm.provider` from `.sfdevrc.json`                              | In progress                                         |
 
 ## Template
 

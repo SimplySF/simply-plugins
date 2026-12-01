@@ -16,7 +16,12 @@
 
 import { Messages } from '@salesforce/core';
 import { Flags } from '@salesforce/sf-plugins-core';
-import { type AlmProviderKind, listAlmProviderKinds } from '@simplysf/simply-cicd-core';
+import {
+  type AlmProviderKind,
+  type CicdSfDevRc,
+  listAlmProviderKinds,
+  loadCicdSfDevRc,
+} from '@simplysf/simply-cicd-core';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.notify');
@@ -29,7 +34,6 @@ const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.not
 export const almFlags = {
   'alm-provider': Flags.custom<AlmProviderKind>({ options: listAlmProviderKinds() })({
     summary: messages.getMessage('flags.alm-provider.summary'),
-    default: 'jira',
     env: 'SIMPLY_CICD_ALM_PROVIDER',
   }),
   'alm-host': Flags.string({
@@ -59,16 +63,57 @@ type AlmFlagValues = {
   'alm-base-url'?: string;
 };
 
-/** Maps the parsed {@link almFlags} onto the notify functions' ALM options. */
-export function almOptions(flags: AlmFlagValues): {
-  almProvider?: AlmProviderKind;
+/** The issue tracker used when neither the flag nor `.sfdevrc.json` names one. */
+export const DEFAULT_ALM_PROVIDER: AlmProviderKind = 'jira';
+
+export type ResolveAlmProviderOptions = {
+  /** Reads `.sfdevrc.json` with the `SIMPLY_*` variables overlaid. Defaults to `loadCicdSfDevRc`. */
+  loadConfig?: () => CicdSfDevRc;
+  /** Receives the warning when `.sfdevrc.json` or a `SIMPLY_*` variable is malformed. */
+  warn?: (message: string) => void;
+};
+
+/**
+ * Picks the issue tracker: `--alm-provider` (`SIMPLY_CICD_ALM_PROVIDER`) > `alm.provider` in
+ * `.sfdevrc.json` (or `SIMPLY_ALM_PROVIDER`) > `jira`. A malformed config is reported through
+ * `warn` and treated as unset, because a notification shouldn't be what fails a pipeline.
+ */
+export function resolveAlmProvider(
+  explicit: AlmProviderKind | undefined,
+  { loadConfig = (): CicdSfDevRc => loadCicdSfDevRc().config, warn }: ResolveAlmProviderOptions = {},
+): AlmProviderKind {
+  if (explicit) {
+    return explicit;
+  }
+  try {
+    return loadConfig().alm?.provider ?? DEFAULT_ALM_PROVIDER;
+  } catch (error) {
+    warn?.(
+      messages.getMessage('warning.almConfigUnreadable', [
+        DEFAULT_ALM_PROVIDER,
+        error instanceof Error ? error.message : String(error),
+      ]),
+    );
+    return DEFAULT_ALM_PROVIDER;
+  }
+}
+
+/**
+ * Maps the parsed {@link almFlags} onto the notify functions' ALM options, resolving the provider
+ * with {@link resolveAlmProvider}.
+ */
+export function almOptions(
+  flags: AlmFlagValues,
+  options: ResolveAlmProviderOptions = {},
+): {
+  almProvider: AlmProviderKind;
   almHost?: string;
   almProjectPath?: string;
   almProjectKey?: string;
   almBaseUrl?: string;
 } {
   return {
-    almProvider: flags['alm-provider'],
+    almProvider: resolveAlmProvider(flags['alm-provider'], options),
     almHost: flags['alm-host'],
     almProjectPath: flags['alm-project-path'],
     almProjectKey: flags['alm-project-key'],

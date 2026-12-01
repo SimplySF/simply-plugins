@@ -1,6 +1,6 @@
 # flags.alm-provider.summary
 
-The issue tracker whose reference format to look for in commit messages, and whose link format to use.
+The issue tracker whose reference format to look for in commit messages, and whose link format to use. Defaults to alm.provider in .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
 
 # flags.alm-host.summary
 
@@ -25,3 +25,7 @@ Deprecated: use --alm-host. Full URL that an issue reference is appended to; ove
 # warning.almBaseUrlDeprecated
 
 --alm-base-url (SIMPLY_CICD_ALM_BASE_URL) is deprecated and will be removed in a future major release. Set --alm-host (SIMPLY_CICD_ALM_HOST) instead; the ALM provider builds the link URL from it.
+
+# warning.almConfigUnreadable
+
+Could not read the issue tracker from .sfdevrc.json, so %s is used: %s
