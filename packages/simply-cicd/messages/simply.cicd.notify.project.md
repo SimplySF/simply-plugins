@@ -4,7 +4,9 @@ Send a project deployment notification to Microsoft Teams, with issue-tracker in
 
 # description
 
-Run once with `--before-script` at the start of a deployment pipeline (to record the previously installed and target package versions), and once with `--after-script` at the end (to post a success or failure card to Teams, including the tracked issues that shipped between those two versions).
+Run once with `--before-script` at the start of a deployment pipeline (to record the previously installed and target package versions), and once with `--after-script` at the end (to post a card to Teams for the job's `--ci-job-status`).
+
+The after-script posts a success card, with the tracked issues that shipped between those two versions, when the `post-destructive` job succeeded; a failure card when the job failed; and a canceled card when it was canceled, at any stage. Anything else, including no status, sends nothing. The before-script does nothing for a canceled job. The status is matched without regard to case, and GitHub Actions' `failure` and `cancelled` count as `failed` and `canceled`.
 
 # flags.after-script.summary
 
@@ -36,7 +38,7 @@ The stage of the current CI job (e.g. pre-destructive, post-destructive).
 
 # flags.ci-job-status.summary
 
-The status of the current CI job (e.g. success, failed, canceled).
+The status of the current CI job: success, failed, or canceled. GitHub Actions' failure and cancelled also work.
 
 # flags.ci-pipeline-id.summary
 

@@ -7,8 +7,11 @@ Send a build job's failure, or the package version it created, to Microsoft Team
 Run in every build job's `after_script`. Which card it posts depends on `--ci-job-status`:
 
 - `failed`: a failure card with the job, stage, branch, and pipeline, whichever build job failed.
+- `canceled`: a canceled card with the same details, whichever build job was canceled.
 - `success`: a package version card, but only when the job created a package version. The card shows the new version tag, its `04t` ID, and the issue references in the commits since the previous version tag. Every other successful job sends nothing.
-- Anything else (e.g. `canceled`): nothing.
+- Anything else (e.g. `running`), or no status: nothing.
+
+The status is matched without regard to case, and GitHub Actions' `failure` and `cancelled` count as `failed` and `canceled`.
 
 The `04t` ID comes from `--subscriber-package-version-id`, or else from the `subscriberPackageVersionId.env` file that `build create-package-version` writes to the working directory. The new version's tag is the tag at `HEAD` annotated with that ID. The previous version's tag is the nearest earlier tag in the project's version tag format (`plugins.simply.versionTagFormat` or `SIMPLY_CICD_VERSION_TAG_FORMAT`). The command fetches tags, and the full history when the clone is shallow. If a tag or the history can't be found, the card shows `N/A` instead of failing the job.
 
@@ -26,7 +29,7 @@ The stage of the current CI job.
 
 # flags.ci-job-status.summary
 
-The status of the current CI job (e.g. success, failed, canceled).
+The status of the current CI job: success, failed, or canceled. GitHub Actions' failure and cancelled also work.
 
 # flags.ci-pipeline-id.summary
 

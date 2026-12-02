@@ -109,6 +109,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0070](0070-notify-alm-host.md)                                      | `--alm-host` for the notify commands                                                  | Implemented                                         |
 | [0071](0071-notify-alm-provider-config.md)                           | Notify commands read `alm.provider` from `.sfdevrc.json`                              | In progress                                         |
 | [0072](0072-package-component-list-remove.md)                        | `simply package component list` and `remove`                                          | In progress                                         |
+| [0073](0073-notify-canceled-cards.md)                                | Canceled cards for the notify commands                                                | Implemented                                         |
 
 ## Template
 

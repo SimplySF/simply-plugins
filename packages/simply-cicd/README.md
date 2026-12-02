@@ -1760,8 +1760,8 @@ FLAGS
                                            pipeline run.
   --ci-job-name=<value>                    [env: SIMPLY_CICD_CI_JOB_NAME] The name of the current CI job.
   --ci-job-stage=<value>                   [env: SIMPLY_CICD_CI_JOB_STAGE] The stage of the current CI job.
-  --ci-job-status=<value>                  [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job (e.g.
-                                           success, failed, canceled).
+  --ci-job-status=<value>                  [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job: success,
+                                           failed, or canceled. GitHub Actions' failure and cancelled also work.
   --ci-pipeline-id=<value>                 [env: SIMPLY_CICD_CI_PIPELINE_ID] The ID of the current CI pipeline.
   --ci-pipeline-url=<value>                [env: SIMPLY_CICD_CI_PIPELINE_URL] The URL of the current CI pipeline.
   --ci-project-title=<value>               [env: SIMPLY_CICD_CI_PROJECT_TITLE] The project title shown in the
@@ -1784,10 +1784,14 @@ DESCRIPTION
   Run in every build job's `after_script`. Which card it posts depends on `--ci-job-status`:
 
   - `failed`: a failure card with the job, stage, branch, and pipeline, whichever build job failed.
+  - `canceled`: a canceled card with the same details, whichever build job was canceled.
   - `success`: a package version card, but only when the job created a package version. The card shows the new version
   tag, its `04t` ID, and the issue references in the commits since the previous version tag. Every other successful job
   sends nothing.
-  - Anything else (e.g. `canceled`): nothing.
+  - Anything else (e.g. `running`), or no status: nothing.
+
+  The status is matched without regard to case, and GitHub Actions' `failure` and `cancelled` count as `failed` and
+  `canceled`.
 
   The `04t` ID comes from `--subscriber-package-version-id`, or else from the `subscriberPackageVersionId.env` file that
   `build create-package-version` writes to the working directory. The new version's tag is the tag at `HEAD` annotated
@@ -1854,8 +1858,8 @@ FLAGS
   --ci-environment-name=<value>   [env: SIMPLY_CICD_CI_ENVIRONMENT_NAME] The name of the target CI environment.
   --ci-job-name=<value>           [env: SIMPLY_CICD_CI_JOB_NAME] The name of the current CI job.
   --ci-job-stage=<value>          [env: SIMPLY_CICD_CI_JOB_STAGE] The stage of the current CI job.
-  --ci-job-status=<value>         [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job (e.g. success,
-                                  failed).
+  --ci-job-status=<value>         [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job: success, failed, or
+                                  canceled. GitHub Actions' failure and cancelled also work.
   --ci-job-token=<value>          [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token to try first when looking up an
                                   upgraded package's origin commit history. Falls back to --project-access-token if the
                                   job token can't read that repository.
@@ -1883,8 +1887,11 @@ DESCRIPTION
   Send a happy-soup deployment stage notification to Microsoft Teams, with ALM story integration for upgraded packages.
 
   Run with `--before-script` at the start of a stage to post a "starting" card, and with `--after-script` at the end to
-  post a success or failure card. With `--notify-on-completion`, intermediate stage notifications are suppressed and
-  only the final job (`--is-final-job` combined with `--after-script`) posts a card.
+  post a card for the job's `--ci-job-status`: a success, failure, or canceled card. A status that is set but not
+  recognized (e.g. `running`) sends nothing. Without `--ci-job-status`, the job counts as successful, since GitLab only
+  sets `CI_JOB_STATUS` in `after_script`. The status is matched without regard to case, and GitHub Actions' `failure`
+  and `cancelled` count as `failed` and `canceled`. With `--notify-on-completion`, intermediate stage notifications are
+  suppressed and only the final job (`--is-final-job` combined with `--after-script`) posts a card.
 
   On a successful `--after-script`, reads the packages upgraded by `deploy happy-soup install-packaged` from the deploy
   progress file, looks up the commit history between each package's previous and target version in its own origin
@@ -1951,8 +1958,8 @@ FLAGS
   --ci-job-name=<value>                     [env: SIMPLY_CICD_CI_JOB_NAME] The name of the current CI job.
   --ci-job-stage=<value>                    [env: SIMPLY_CICD_CI_JOB_STAGE] The stage of the current CI job (e.g.
                                             pre-destructive, post-destructive).
-  --ci-job-status=<value>                   [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job (e.g.
-                                            success, failed, canceled).
+  --ci-job-status=<value>                   [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job: success,
+                                            failed, or canceled. GitHub Actions' failure and cancelled also work.
   --ci-pipeline-id=<value>                  [env: SIMPLY_CICD_CI_PIPELINE_ID] The ID of the current CI pipeline.
   --ci-pipeline-url=<value>                 [env: SIMPLY_CICD_CI_PIPELINE_URL] The URL of the current CI pipeline.
   --ci-project-title=<value>                [env: SIMPLY_CICD_CI_PROJECT_TITLE] The project title shown in the
@@ -1978,8 +1985,14 @@ DESCRIPTION
   Send a project deployment notification to Microsoft Teams, with issue-tracker integration.
 
   Run once with `--before-script` at the start of a deployment pipeline (to record the previously installed and target
-  package versions), and once with `--after-script` at the end (to post a success or failure card to Teams, including
-  the tracked issues that shipped between those two versions).
+  package versions), and once with `--after-script` at the end (to post a card to Teams for the job's
+  `--ci-job-status`).
+
+  The after-script posts a success card, with the tracked issues that shipped between those two versions, when the
+  `post-destructive` job succeeded; a failure card when the job failed; and a canceled card when it was canceled, at any
+  stage. Anything else, including no status, sends nothing. The before-script does nothing for a canceled job. The
+  status is matched without regard to case, and GitHub Actions' `failure` and `cancelled` count as `failed` and
+  `canceled`.
 
 EXAMPLES
   $ sf simply cicd notify project --before-script --ci-job-stage pre-destructive --alias my-org --enabled
