@@ -56,6 +56,9 @@
           "package": {
             "description": "Commands for working with packages",
             "subtopics": {
+              "component": {
+                "description": "Commands for removing components from an installed unlocked package"
+              },
               "dependencies": {
                 "description": "Commands for working with package dependencies"
               },
@@ -76,8 +79,9 @@
     "@salesforce/packaging": "^4.22.16",
     "@salesforce/sf-plugins-core": "^12.2.16",
     "@simplysf/simply-core": "^1.7.0",
-    "@simplysf/simply-package-core": "^0.6.0",
-    "@simplysf/simply-plugin-kit": "workspace:^1.4.1"
+    "@simplysf/simply-package-core": "^0.7.0",
+    "@simplysf/simply-plugin-kit": "workspace:^1.4.1",
+    "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",

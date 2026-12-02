@@ -1,0 +1,183 @@
+/*
+ * Copyright (c) 2026, SimplySF.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import fs from 'node:fs/promises';
+import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
+import { Messages } from '@salesforce/core';
+import { confirm, requireConnection, targetOrgFlags } from '@simplysf/simply-plugin-kit';
+import {
+  removeInstalledPackageComponents,
+  type RemoveComponentResult,
+  type RemoveInstalledPackageComponentsResult,
+} from '@simplysf/simply-package-core';
+import { manifestSelectors } from '../../../../common/manifestSelectors.js';
+
+Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
+const messages = Messages.loadMessages('@simplysf/simply-package', 'simply.package.component.remove');
+
+export type { RemoveComponentResult, RemoveInstalledPackageComponentsResult };
+
+const STATUS_LABELS: Record<RemoveComponentResult['status'], string> = {
+  removed: 'Removed',
+  'would-remove': 'Would remove',
+  'not-in-package': 'Not in package',
+  failed: 'Failed',
+};
+
+/**
+ * Removes components from an installed no-namespace unlocked package without deleting them from
+ * the org: what Setup's Remove link on the package's View Components page does. A dry run resolves
+ * everything and shows the plan before the prompt; the work is simply-package-core's
+ * `removeInstalledPackageComponents` (see design 0072).
+ */
+export default class PackageComponentRemove extends SfCommand<RemoveInstalledPackageComponentsResult> {
+  public static readonly summary = messages.getMessage('summary');
+  public static readonly description = messages.getMessage('description');
+  public static readonly examples = messages.getMessages('examples');
+
+  public static readonly flags = {
+    ...SfCommand.baseFlags,
+    ...targetOrgFlags,
+    package: Flags.string({
+      summary: messages.getMessage('flags.package.summary'),
+      description: messages.getMessage('flags.package.description'),
+      char: 'p',
+      required: true,
+    }),
+    component: Flags.string({
+      summary: messages.getMessage('flags.component.summary'),
+      description: messages.getMessage('flags.component.description'),
+      char: 'c',
+      multiple: true,
+      exactlyOne: ['component', 'manifest'],
+    }),
+    manifest: Flags.file({
+      summary: messages.getMessage('flags.manifest.summary'),
+      description: messages.getMessage('flags.manifest.description'),
+      char: 'x',
+      exists: true,
+      exactlyOne: ['component', 'manifest'],
+    }),
+    'dry-run': Flags.boolean({
+      summary: messages.getMessage('flags.dry-run.summary'),
+      default: false,
+    }),
+    'no-prompt': Flags.boolean({
+      summary: messages.getMessage('flags.no-prompt.summary'),
+      default: false,
+    }),
+  };
+
+  /**
+   * @returns The resolved package and one result per distinct component. With `--dry-run`, or when
+   * the prompt is declined, the results are the plan. Sets `process.exitCode = 1` when any removal
+   * failed.
+   */
+  public async run(): Promise<RemoveInstalledPackageComponentsResult> {
+    const { flags } = await this.parse(PackageComponentRemove);
+    const dryRun = flags['dry-run'];
+
+    const canPrompt = !flags['no-prompt'] && !this.jsonEnabled() && Boolean(process.stdin.isTTY);
+    if (!dryRun && !flags['no-prompt'] && !canPrompt) {
+      throw messages.createError('errors.cannotPrompt');
+    }
+
+    const components = flags.manifest
+      ? manifestSelectors(await fs.readFile(flags.manifest, 'utf-8'))
+      : (flags.component ?? []);
+    const connection = requireConnection(flags);
+    const org = flags['target-org'].getUsername() ?? connection.getUsername() ?? '';
+
+    // Resolve everything first, so a bad selector fails before anyone is asked anything, and the
+    // prompt can say exactly what will be removed.
+    this.spinner.start(messages.getMessage('info.resolving'));
+    const plan = await removeInstalledPackageComponents({
+      connection,
+      package: flags.package,
+      components,
+      dryRun: true,
+    });
+    this.spinner.stop();
+
+    this.styledHeader(messages.getMessage('info.header', [plan.package.name, plan.package.id]));
+    this.showResults(plan.results);
+
+    const toRemove = plan.results.filter((result) => result.status === 'would-remove').length;
+    if (dryRun) {
+      this.info(messages.getMessage('info.dryRunSummary', [toRemove, plan.results.length - toRemove]));
+      return plan;
+    }
+    if (toRemove === 0) {
+      this.info(messages.getMessage('info.nothingToRemove'));
+      return plan;
+    }
+    if (canPrompt && !(await this.confirmRemoval(toRemove, plan.package.name, org))) {
+      this.info(messages.getMessage('info.cancelled'));
+      return plan;
+    }
+
+    this.spinner.start(messages.getMessage('info.removing', [toRemove]));
+    const result = await removeInstalledPackageComponents({
+      connection,
+      package: plan.package.id,
+      components,
+      onProgress: (_result, index, total) => {
+        this.spinner.status = messages.getMessage('info.progress', [index + 1, total]);
+      },
+    });
+    this.spinner.stop();
+
+    this.showResults(result.results);
+    const count = (status: RemoveComponentResult['status']): number =>
+      result.results.filter((entry) => entry.status === status).length;
+    const failed = count('failed');
+    this.info(messages.getMessage('info.summary', [count('removed'), count('not-in-package'), failed]));
+    if (failed > 0) {
+      process.exitCode = 1;
+    }
+    return result;
+  }
+
+  /**
+   * Asks before removing. Overridable (protected, not `private`) so tests can stub it instead of
+   * driving the real terminal prompt.
+   */
+  // eslint-disable-next-line class-methods-use-this
+  protected async confirmRemoval(count: number, packageName: string, org: string): Promise<boolean> {
+    return confirm({ message: messages.getMessage('prompt.confirm', [count, packageName, org]), ms: 60_000 });
+  }
+
+  private showResults(results: RemoveComponentResult[]): void {
+    this.table({
+      data: results.map((result) => ({
+        selector: result.selector,
+        name: result.component?.label ?? '',
+        type: result.component?.typeLabel ?? '',
+        id: result.id,
+        status: STATUS_LABELS[result.status],
+        error: result.error ?? '',
+      })),
+      columns: [
+        { key: 'selector', name: 'COMPONENT' },
+        { key: 'name', name: 'NAME' },
+        { key: 'type', name: 'TYPE' },
+        { key: 'id', name: 'ID' },
+        { key: 'status', name: 'STATUS' },
+        ...(results.some((result) => result.error) ? [{ key: 'error' as const, name: 'ERROR' }] : []),
+      ],
+    });
+  }
+}

@@ -555,6 +555,32 @@
   },
   {
     "alias": [],
+    "command": "simply:package:component:list",
+    "flagAliases": [],
+    "flagChars": ["o", "p"],
+    "flags": ["api-version", "flags-dir", "json", "package", "target-org"],
+    "plugin": "@simplysf/simply-package"
+  },
+  {
+    "alias": [],
+    "command": "simply:package:component:remove",
+    "flagAliases": [],
+    "flagChars": ["c", "o", "p", "x"],
+    "flags": [
+      "api-version",
+      "component",
+      "dry-run",
+      "flags-dir",
+      "json",
+      "manifest",
+      "no-prompt",
+      "package",
+      "target-org"
+    ],
+    "plugin": "@simplysf/simply-package"
+  },
+  {
+    "alias": [],
     "command": "simply:package:dependencies:clone",
     "flagAliases": [],
     "flagChars": ["d", "r", "u"],

@@ -3,7 +3,7 @@ title: Plugins
 description: The Simply CLI plugins for Apex, communities, data, documentation, Flows, package management, permissions, project metadata, schema, settings, and SObjects.
 ---
 
-`@simplysf/simply` is a monorepo of independently-installable Salesforce CLI plugins that handle the day-to-day work of building and maintaining a Salesforce org: working with Apex, publishing communities, moving data and files, generating documentation, cleaning up Flows, managing package dependencies, building permission sets, updating project metadata, visualizing schema, and backing up or deduplicating SObject data.
+`@simplysf/simply` is a monorepo of independently-installable Salesforce CLI plugins that handle the day-to-day work of building and maintaining a Salesforce org: working with Apex, publishing communities, moving data and files, generating documentation, cleaning up Flows, managing package dependencies and installed package components, building permission sets, updating project metadata, visualizing schema, and backing up or deduplicating SObject data.
 
 ## Install
 
@@ -40,7 +40,7 @@ sf plugins install @simplysf/simply-sobject
 | [`simply-data`](/plugins/simply-data/)               | Uploading and downloading files in a Salesforce org                       |
 | [`simply-document`](/plugins/simply-document/)       | Generating project documentation and change reports                       |
 | [`simply-flow`](/plugins/simply-flow/)               | Deleting Flows and pruning obsolete Flow versions for destructive deploys |
-| [`simply-package`](/plugins/simply-package/)         | Managing package dependencies and versions                                |
+| [`simply-package`](/plugins/simply-package/)         | Package dependencies and versions, and installed package components       |
 | [`simply-permissions`](/plugins/simply-permissions/) | Analyzing and building permission sets                                    |
 | [`simply-project`](/plugins/simply-project/)         | Working with Salesforce project metadata                                  |
 | [`simply-schema`](/plugins/simply-schema/)           | Generating and visualizing Salesforce schema                              |
