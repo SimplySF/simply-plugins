@@ -15,6 +15,7 @@
  */
 
 /* eslint-disable camelcase -- Salesforce API names (Widget__c, etc.) as override keys */
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -398,6 +399,149 @@ describe('simply permissions build', () => {
         (err: SfError) => err,
       );
       expect(error.message).to.include('Missing required flag(s): --directory, --output');
+    });
+  });
+
+  describe('--explain and the untracked-source warning', () => {
+    const accountObject = 'force-app/main/default/objects/Account/Account.object-meta.xml';
+    let originalCwd: string;
+    let root: string;
+    let warn: MockInstance;
+
+    const git = (...args: string[]): void => {
+      execFileSync('git', args, { stdio: 'ignore' });
+    };
+    /** Leaves `Account.object-meta.xml` in a git-ignored path, as `sf project retrieve start` would. */
+    const retrieveIgnoredAccountObject = (): void => {
+      fs.writeFileSync(
+        accountObject,
+        '<?xml version="1.0" encoding="UTF-8"?>\n<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">\n    <sharingModel>ReadWrite</sharingModel>\n</CustomObject>\n',
+      );
+      fs.writeFileSync('.gitignore', `${accountObject}\n`);
+    };
+    // Normalized to LF: on a Windows checkout the messages file, and so the warning's line breaks, can be CRLF.
+    const untrackedWarnings = (): string[] =>
+      warn.mock.calls
+        .map(([message]) => String(message).replaceAll('\r\n', '\n'))
+        .filter((message) => message.includes("aren't tracked by git"));
+
+    beforeEach(() => {
+      originalCwd = process.cwd();
+      root = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-permissions-build-explain-'));
+      process.chdir(root);
+      fs.writeFileSync(
+        'sfdx-project.json',
+        JSON.stringify({ packageDirectories: [{ path: 'force-app', default: true }] }),
+      );
+      writeFixtureProject('force-app');
+      writeBuildFile('config/admin.psbuild.json', 'App_Admin', 'modify-all');
+      writeBuildFile('config/read-only.psbuild.json', 'App_Read_Only', 'read-only');
+      git('init', '-q');
+      git('add', '.');
+      warn = vi.spyOn(PermissionsBuild.prototype, 'warn');
+    });
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      process.exitCode = undefined;
+      process.chdir(originalCwd);
+      fs.rmSync(root, { recursive: true, force: true });
+    });
+
+    it('should explain every permission set, writing nothing, with the same counts a build reports', async () => {
+      const result = (await PermissionsBuild.run(['--explain'])) as PermissionsBuildDiscoverResult;
+
+      expect(fs.existsSync('permissionsets')).to.be.false;
+      expect(result.map(({ file, name }) => ({ file, name }))).to.deep.equal([
+        { file: 'config/admin.psbuild.json', name: 'App_Admin' },
+        { file: 'config/read-only.psbuild.json', name: 'App_Read_Only' },
+      ]);
+      const readOnly = result[1];
+      expect(readOnly).to.include({ objectPermissionCount: 1, fieldPermissionCount: 1 });
+      expect(
+        readOnly.explanation?.objects.map(({ object, fieldAccess, reason }) => ({ object, fieldAccess, reason })),
+      ).to.deep.equal([
+        // Account has fields but no .object-meta.xml, so each field gets its own permission.
+        { object: 'Account', fieldAccess: 'field-permissions', reason: 'no-object-metadata' },
+        { object: 'Widget__c', fieldAccess: 'view-all-fields', reason: 'baseline' },
+      ]);
+      expect(readOnly.explanation?.objects[1].objectFile).to.deep.equal({
+        path: 'force-app/main/default/objects/Widget__c/Widget__c.object-meta.xml',
+        git: 'tracked',
+      });
+      expect(untrackedWarnings()).to.deep.equal([]);
+    });
+
+    it('should warn once per ignored deciding file during a plain build, naming every permission set it affects', async () => {
+      retrieveIgnoredAccountObject();
+
+      const result = (await PermissionsBuild.run([])) as PermissionsBuildDiscoverResult;
+
+      expect(result[0]).not.to.have.property('explanation');
+      // The stray file changes the output: Account now has an object permission in both.
+      expect(fs.readFileSync('permissionsets/App_Admin.permissionset-meta.xml', 'utf8')).to.match(
+        /<modifyAllRecords>true<\/modifyAllRecords>\s*<object>Account<\/object>/,
+      );
+      expect(untrackedWarnings()).to.deep.equal([
+        [
+          "1 source file(s) that decided permission set contents aren't tracked by git:",
+          `  ${accountObject} (ignored): Account in App_Admin, App_Read_Only`,
+          "These are often left behind by \"sf project retrieve start\". If one shouldn't be there, delete it or add it to .forceignore; .gitignore doesn't keep it out of the scan. Run with --explain to see how each object's access was decided.",
+        ].join('\n'),
+      ]);
+    });
+
+    it('should stop warning once the file is in .forceignore, which keeps it out of the scan', async () => {
+      retrieveIgnoredAccountObject();
+      fs.writeFileSync('.forceignore', '**/Account.object-meta.xml\n');
+
+      const result = (await PermissionsBuild.run(['--explain'])) as PermissionsBuildDiscoverResult;
+
+      expect(untrackedWarnings()).to.deep.equal([]);
+      expect(result[1].explanation?.objects[0]).to.include({ object: 'Account', reason: 'no-object-metadata' });
+    });
+
+    it('should check and explain in one run with --check --explain, keeping the exit code', async () => {
+      await PermissionsBuild.run([]);
+      retrieveIgnoredAccountObject();
+      warn.mockClear();
+
+      const result = (await PermissionsBuild.run(['--check', '--explain'])) as PermissionsBuildDiscoverResult;
+
+      expect(result.map(({ status }) => status)).to.deep.equal(['drifted', 'drifted']);
+      expect(process.exitCode).to.equal(1);
+      expect(result[1].explanation?.objects[0]).to.deep.include({
+        object: 'Account',
+        fieldAccess: 'view-all-fields',
+        reason: 'baseline',
+        objectFile: { path: accountObject, git: 'ignored' },
+      });
+      expect(untrackedWarnings()).to.have.length(1);
+    });
+
+    it('should name the --config file for an override in single-permission-set mode', async () => {
+      fs.writeFileSync(
+        'overrides.json',
+        JSON.stringify({ objectPermissions: { Widget__c: { viewAllFields: false } } }),
+      );
+
+      const result = (await PermissionsBuild.run([
+        '--type',
+        'read-only',
+        '--name',
+        'PS',
+        '--directory',
+        'force-app',
+        '--output',
+        'permissionsets',
+        '--config',
+        'overrides.json',
+        '--explain',
+      ])) as PermissionsBuildResult;
+
+      expect(result.explanation?.configFile).to.equal('overrides.json');
+      expect(result.explanation?.objects[1]).to.include({ object: 'Widget__c', reason: 'config-override' });
+      expect(fs.existsSync('permissionsets')).to.be.false;
     });
   });
 });

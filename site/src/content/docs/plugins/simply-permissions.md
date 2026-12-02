@@ -53,7 +53,7 @@ FLAG DESCRIPTIONS
     The path to write the generated HTML report to.
 ```
 
-_See code: [lib/commands/simply/permissions/analyze.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.6/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
+_See code: [lib/commands/simply/permissions/analyze.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
 
 ## `sf simply permissions assignment delete`
 
@@ -96,7 +96,7 @@ EXAMPLES
   $ sf simply permissions assignment delete --permission-set-group-name My_Permission_Set_Group --target-org myOrg
 ```
 
-_See code: [lib/commands/simply/permissions/assignment/delete.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.6/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
+_See code: [lib/commands/simply/permissions/assignment/delete.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
 
 ## `sf simply permissions build`
 
@@ -106,7 +106,7 @@ Generate permission sets from Salesforce source metadata.
 USAGE
   $ sf simply permissions build [--json] [--flags-dir <value>] [--type read-only|view-all|modify-all] [-n <value>] [-d
     <value>] [-c <value>] [--output <value>] [--include-record-types] [--label <value>] [--description <value>]
-    [--check]
+    [--check] [--explain]
 
 FLAGS
   -c, --config=<value>        Path to a permission set configuration file
@@ -114,6 +114,7 @@ FLAGS
   -n, --name=<value>          API name for the permission set
       --check                 Check that the generated permission sets are up to date, without writing them
       --description=<value>   Description for the permission set
+      --explain               Explain how each object's access was decided, without writing anything
       --include-record-types  Include record type visibilities
       --label=<value>         Label for the permission set
       --output=<value>        Output directory
@@ -161,6 +162,23 @@ DESCRIPTION
   code 1. Formatting differences, such as indentation, line endings, or comments, don't count as drift, so files
   reformatted by Prettier still pass. Any other difference does, including hand edits and reordered entries.
 
+  How each object's access is decided: an object gets an object permission only when its .object-meta.xml file is in the
+  source directory. For --type read-only and view-all, that object permission grants View All Fields, so its fields get
+  no field permissions of their own; for modify-all, it doesn't, and every field gets an editable field permission. An
+  object with fields but no .object-meta.xml file, typically a standard object such as Account, gets no object
+  permission, and each of its fields gets its own field permission. A "viewAllFields" setting in the overrides'
+  "objectPermissions" replaces the baseline. Required and master-detail fields never get field permissions.
+
+  The scan reads every file that "sf project deploy start" would deploy from the directory. It honors .forceignore but
+  not .gitignore. So an .object-meta.xml file that "sf project retrieve start" left in a git-ignored folder still
+  changes the generated permission set, for example granting View All Fields on Account, or with modify-all, Modify All
+  Records on Account. Whenever a file that decided an object's access is untracked or ignored by git, the command warns
+  and names the file. If it shouldn't be there, delete it or add it to .forceignore.
+
+  To see how each object's access was decided, add --explain. For each permission set it prints one row per object: its
+  field access (viewAllFields, a number of field permissions, or none), why, the file that decided it, and that file's
+  git status. --explain writes nothing. With --check, it also checks as usual, so a drift failure in CI explains itself.
+
 EXAMPLES
   $ sf simply permissions build --type read-only --name My_Read_Only_Access --directory force-app --output force-app/main/default/permissionsets
 
@@ -173,6 +191,15 @@ EXAMPLES
   In CI, fail if any permission set defined by a .psbuild.json file needs to be regenerated, without writing anything:
 
     $ sf simply permissions build --check
+
+  Explain how each object's access in every .psbuild.json file's permission set is decided, and from which files,
+  without writing anything:
+
+    $ sf simply permissions build --explain
+
+  In CI, fail on drift, explaining each permission set's access in the same run:
+
+    $ sf simply permissions build --check --explain
 
 FLAG DESCRIPTIONS
   -c, --config=<value>  Path to a permission set configuration file
@@ -196,6 +223,13 @@ FLAG DESCRIPTIONS
     Exits with code 1 if any permission set has drifted or is missing. Works with the single-permission-set flags, and
     without them, which checks the permission set defined by every .psbuild.json file under the current directory.
 
+  --explain  Explain how each object's access was decided, without writing anything
+
+    Print, for each permission set, one row per object: whether its fields are granted by View All Fields or by
+    individual field permissions, why (the --type baseline, no .object-meta.xml in the source, or an override), the file
+    that decided it, and whether git tracks that file. Writes nothing. Combine with --check to check as usual and
+    explain in the same run. Works with the single-permission-set flags, and without them.
+
   --include-record-types  Include record type visibilities
 
     Automatically include record type visibilities discovered from the source metadata, marked as visible by default.
@@ -211,4 +245,4 @@ FLAG DESCRIPTIONS
     Required to build a single permission set.
 ```
 
-_See code: [lib/commands/simply/permissions/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.6/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
+_See code: [lib/commands/simply/permissions/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/build.js)_

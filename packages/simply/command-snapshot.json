@@ -673,6 +673,7 @@
       "config",
       "description",
       "directory",
+      "explain",
       "flags-dir",
       "include-record-types",
       "json",
