@@ -46,6 +46,12 @@ If `--after-script` runs in a job that never ran `--before-script` (e.g. a stand
 
 By default every stage posts its own card for `notify happy-soup`. To collapse that into a single end-of-pipeline notification instead, pass `--notify-on-completion` on every `--after-script` call, and `--is-final-job` only on the last one — that combination is what actually triggers the send; every other `--after-script` call becomes a silent no-op.
 
+### Canceled jobs
+
+A canceled job gets its own card from `notify build`, `notify project`, and `notify happy-soup`, with an amber header, so it can't be mistaken for a success or a failure. GitLab runs `after_script` for a canceled job (GitLab 17.0 and later) with `CI_JOB_STATUS` set to `canceled`, so passing `--ci-job-status $CI_JOB_STATUS` as above is all it takes.
+
+Canceling a pipeline usually stops the jobs after the canceled one, so with `--notify-on-completion` the final job, and with it the only card, may never run. To get a card in that case, give the final job `when: always` so it runs even after an earlier job was canceled or failed.
+
 ## Issue linking
 
 `notify project`, `notify build`, and `notify happy-soup` search commit messages for issue references (for `notify project`, between the previously-installed and target package versions) and include them in the Teams card. These flags control it:
