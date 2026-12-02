@@ -419,9 +419,10 @@ describe('simply permissions build', () => {
       );
       fs.writeFileSync('.gitignore', `${accountObject}\n`);
     };
+    // Normalized to LF: on a Windows checkout the messages file, and so the warning's line breaks, can be CRLF.
     const untrackedWarnings = (): string[] =>
       warn.mock.calls
-        .map(([message]) => String(message))
+        .map(([message]) => String(message).replaceAll('\r\n', '\n'))
         .filter((message) => message.includes("aren't tracked by git"));
 
     beforeEach(() => {
