@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.3.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-package%404.2.6...%40simplysf%2Fsimply-package%404.3.0) (2026-12-02)
+
+### Features
+
+- **simply-package:** add `package component list` and `remove` ([#175](https://github.com/SimplySF/simply-plugins/issues/175)) ([b96f1b4](https://github.com/SimplySF/simply-plugins/commit/b96f1b44da7e5b11fe4c80cd98f8a6553e124ca6))
+
 ## [4.2.6](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-package%404.2.5...%40simplysf%2Fsimply-package%404.2.6) (2026-11-30)
 
 **Note:** Version bump only for package @simplysf/simply-package

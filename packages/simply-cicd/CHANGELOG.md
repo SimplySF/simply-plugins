@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.32.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.31.0...%40simplysf%2Fsimply-cicd%400.32.0) (2026-12-02)
+
+### Features
+
+- **simply-cicd:** post a canceled card for canceled notify jobs ([#176](https://github.com/SimplySF/simply-plugins/issues/176)) ([c364148](https://github.com/SimplySF/simply-plugins/commit/c3641486e89f29445794e2f96bff0174e3331e74))
+
 # [0.31.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.30.0...%40simplysf%2Fsimply-cicd%400.31.0) (2026-12-01)
 
 ### Features
