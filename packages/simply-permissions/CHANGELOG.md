@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.1.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.0.11...%40simplysf%2Fsimply-permissions%405.1.0) (2026-12-02)
+
+### Features
+
+- **simply-permissions:** add `build --explain` and warn on untracked deciding metadata ([#177](https://github.com/SimplySF/simply-plugins/issues/177)) ([a44fdcd](https://github.com/SimplySF/simply-plugins/commit/a44fdcdc04d649c924f47ab6dff9087c19c3adb9)), closes [SimplySF/simply-plugins-core#324](https://github.com/SimplySF/simply-plugins-core/issues/324) [SimplySF/simply-plugins-core#324](https://github.com/SimplySF/simply-plugins-core/issues/324)
+
 ## [5.0.11](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.0.10...%40simplysf%2Fsimply-permissions%405.0.11) (2026-11-29)
 
 **Note:** Version bump only for package @simplysf/simply-permissions

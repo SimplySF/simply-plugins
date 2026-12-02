@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.9.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.8.0...%40simplysf%2Fsimply%407.9.0) (2026-12-02)
+
+### Features
+
+- **simply-permissions:** add `build --explain` and warn on untracked deciding metadata ([#177](https://github.com/SimplySF/simply-plugins/issues/177)) ([a44fdcd](https://github.com/SimplySF/simply-plugins/commit/a44fdcdc04d649c924f47ab6dff9087c19c3adb9)), closes [SimplySF/simply-plugins-core#324](https://github.com/SimplySF/simply-plugins-core/issues/324) [SimplySF/simply-plugins-core#324](https://github.com/SimplySF/simply-plugins-core/issues/324)
+
 # [7.8.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.7.7...%40simplysf%2Fsimply%407.8.0) (2026-12-02)
 
 ### Features
