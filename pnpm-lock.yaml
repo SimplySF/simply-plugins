@@ -480,8 +480,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-permissions-core':
-        specifier: ^0.10.7
-        version: 0.10.7(supports-color@8.1.1)
+        specifier: ^0.11.0
+        version: 0.11.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2813,8 +2813,8 @@ packages:
     resolution: {integrity: sha512-vy/J9nrLWEfcH4ksYi//0gDaksZRn3GQ3JXx3U6J8x7cP3MEquILqJ2AVqyozzfqlVaijQpQuc+gFvMMn1hmQw==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-permissions-core@0.10.7':
-    resolution: {integrity: sha512-4YR4bd4g3MW3UvfHhY/mNgxwIT0sXx5MUB42lO5kKZewhs6Wk8aU0M9zazH2Ro7v9kTl/h+8NceMR6Dfuuuvng==}
+  '@simplysf/simply-permissions-core@0.11.0':
+    resolution: {integrity: sha512-HkaX2OIj7zFFZjLTkBKrlZkiLOvfYMwe5QeC05k4VHyRLuXX4UNt2WzKX3z1895Y7lsNIpjl/O1nqq9H9AxUTw==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-project-core@0.4.4':
@@ -10684,10 +10684,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-permissions-core@0.10.7(supports-color@8.1.1)':
+  '@simplysf/simply-permissions-core@0.11.0(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.7.0
+      '@simplysf/simply-core': 1.12.0
       '@simplysf/simply-report': 1.0.8
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.0.3
