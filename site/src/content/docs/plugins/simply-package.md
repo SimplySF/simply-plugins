@@ -11,6 +11,140 @@ sf plugins install @simplysf/simply-package
 
 ## Commands
 
+## `sf simply package component list`
+
+List the components of a package installed in an org.
+
+```
+USAGE
+  $ sf simply package component list -o <value> -p <value> [--json] [--flags-dir <value>] [--api-version <value>]
+
+FLAGS
+  -o, --target-org=<value>   (required) Username or alias of the target org. Not required if the `target-org`
+                             configuration variable is already set.
+  -p, --package=<value>      (required) The installed package: its name, its 0A3 installed-package ID, or its 033
+                             subscriber package ID.
+      --api-version=<value>  Override the api version used for api requests made by this command
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  List the components of a package installed in an org.
+
+  Lists every component of an installed package, as the package's View Components page in Setup shows it, with whether
+  Setup offers a Remove link for it.
+
+  Names, parents, and types are the labels Setup shows, not API names: a custom field is listed by its field label, with
+  its object's label as the parent. To remove a component with "sf simply package component remove", name it the way
+  package.xml does (Type:FullName, such as CustomField:Account.Region__c), or use the ID from this list.
+
+  Setup can only remove components from a no-namespace unlocked package, so a package with a namespace is refused.
+
+EXAMPLES
+  List the components of the "my-core" package installed in the org with alias "my-sandbox":
+
+    $ sf simply package component list --target-org my-sandbox --package my-core
+
+  List them as JSON, by subscriber package ID:
+
+    $ sf simply package component list --target-org my-sandbox --package 033xx00000000AAAAA --json
+
+FLAG DESCRIPTIONS
+  -p, --package=<value>  The installed package: its name, its 0A3 installed-package ID, or its 033 subscriber package ID.
+
+    A name is matched exactly first, then without regard to case. When nothing matches, the error lists the packages
+    installed in the org.
+```
+
+_See code: [lib/commands/simply/package/component/list.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/list.js)_
+
+## `sf simply package component remove`
+
+Remove components from a package installed in an org, without deleting them from the org.
+
+```
+USAGE
+  $ sf simply package component remove -o <value> -p <value> [--json] [--flags-dir <value>] [--api-version <value>] [-c <value>...]
+    [-x <value>] [--dry-run] [--no-prompt]
+
+FLAGS
+  -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
+  -o, --target-org=<value>    (required) Username or alias of the target org. Not required if the `target-org`
+                              configuration variable is already set.
+  -p, --package=<value>       (required) The installed package: its name, its 0A3 installed-package ID, or its 033
+                              subscriber package ID.
+  -x, --manifest=<value>      A package.xml that lists the components to remove.
+      --api-version=<value>   Override the api version used for api requests made by this command
+      --dry-run               Show what would be removed, without removing anything.
+      --no-prompt             Remove without asking for confirmation. Required with --json or without a terminal.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Remove components from a package installed in an org, without deleting them from the org.
+
+  Does what the Remove link on an installed package's View Components page in Setup does, for many components at once:
+  each component stops belonging to the package but stays in the org, as unmanaged metadata. Use it to move metadata
+  from one package to another, or to break up a package, before the package that will own the metadata next is
+  installed. Only no-namespace unlocked packages are supported, because Setup offers Remove only for those. Salesforce
+  has no API for this, so the command uses the Setup page with your org's access token.
+
+  Name each component the way package.xml does, as Type:FullName with a case-sensitive Metadata API type
+  (CustomField:Account.Region__c), or by its 15- or 18-character record ID. You can also pass a package.xml with
+  --manifest. Wildcard ("*") members aren't supported.
+
+  Every component is looked up before anything is removed, so one that doesn't exist in the org fails the whole run and
+  nothing is removed. The command then shows what it will remove and asks for confirmation. A component that exists but
+  isn't in the package is reported as "Not in package" and isn't an error, so running the same removal again is safe.
+  Each removal is checked by reloading the page; one that didn't take is reported as "Failed", the rest still run, and
+  the command exits with a non-zero code.
+
+  Removing a custom object doesn't remove its fields, validation rules, or list views from the package. Name them too,
+  or run "sf simply package component list" afterwards to check what's left.
+
+  The command asks for confirmation only in a terminal. With --json, or when there is no terminal (as in CI), pass
+  --no-prompt, or the command stops without removing anything.
+
+EXAMPLES
+  Remove an Apex class and a custom field from the "my-core" package in the org with alias "my-sandbox":
+
+    $ sf simply package component remove --target-org my-sandbox --package my-core --component \
+      ApexClass:AccountsService --component CustomField:Account.Region__c
+
+  Show what would be removed for every component in a package.xml:
+
+    $ sf simply package component remove --target-org my-sandbox --package my-core --manifest manifest/package.xml \
+      --dry-run
+
+  Remove them in CI, without a prompt:
+
+    $ sf simply package component remove --target-org production --package my-core --manifest manifest/package.xml \
+      --no-prompt
+
+FLAG DESCRIPTIONS
+  -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
+
+    The type is a Metadata API type name as package.xml uses it, and is case-sensitive: CustomField:Account.Region__c,
+    ApexClass:MyClass, ValidationRule:Account.Require_Region. A 15- or 18-character record ID is used as is. Can't be
+    used with --manifest.
+
+  -p, --package=<value>  The installed package: its name, its 0A3 installed-package ID, or its 033 subscriber package ID.
+
+    A name is matched exactly first, then without regard to case. When nothing matches, the error lists the packages
+    installed in the org.
+
+  -x, --manifest=<value>  A package.xml that lists the components to remove.
+
+    Each member of each type becomes a Type:FullName component. A "*" member is refused, and so is a manifest with no
+    members. Can't be used with --component.
+```
+
+_See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/remove.js)_
+
 ## `sf simply package dependencies clone`
 
 Git-clone the source repositories of a Salesforce project's package dependencies.
@@ -99,7 +233,7 @@ FLAG DESCRIPTIONS
     can't check out an arbitrary commit.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.0/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
+_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
 
 ## `sf simply package dependencies install`
 
@@ -233,7 +367,7 @@ FLAG DESCRIPTIONS
     Packages not listed here use --retry-attempts.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.0/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
+_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
 
 ## `sf simply package dependencies manage`
 
@@ -292,7 +426,7 @@ FLAG DESCRIPTIONS
     version without interactive prompts. Mutually exclusive with --update-to-latest.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.0/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
+_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
 
 ## `sf simply package version cleanup`
 
@@ -349,7 +483,7 @@ FLAG DESCRIPTIONS
     that does not match any of the given selectors is deleted. Mutually exclusive with --selector.
 ```
 
-_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.0/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
+_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
 
 ## `sf simply package version get`
 
@@ -409,4 +543,4 @@ FLAG DESCRIPTIONS
     "test-package@0.1.0+2", pass "test-package".
 ```
 
-_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.0/packages/simply-package/lib/commands/simply/package/version/get.js)_
+_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/get.js)_

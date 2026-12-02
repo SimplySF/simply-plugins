@@ -437,11 +437,14 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-package-core':
-        specifier: ^0.6.0
-        version: 0.6.0(supports-color@8.1.1)
+        specifier: ^0.7.0
+        version: 0.7.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
+      fast-xml-parser:
+        specifier: ^5.12.1
+        version: 5.12.1
     devDependencies:
       '@oclif/plugin-command-snapshot':
         specifier: ^5.4.0
@@ -2160,9 +2163,6 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@nodable/entities@3.0.0':
-    resolution: {integrity: sha512-8L9xFeTYKhm49xfIypoe2W5wV1m/3Z58kT+7kR9A8OyFxcPduI4VmxaUMQyKYrRjUoLLSXv6EKKID5Tvj9cUVw==}
-
   '@nodable/entities@3.1.0':
     resolution: {integrity: sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==}
 
@@ -2773,12 +2773,12 @@ packages:
     resolution: {integrity: sha512-UAT253DUSbiOLXF4Ox2VBpF6eKab1VDXLqWU8PqqW2A5Jxk9kCzUwE8bk1yHpiImMPxlTb8ROH4TOGGmVIM+jg==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-core@1.10.2':
-    resolution: {integrity: sha512-mWktlWKLDriN6g0dPODdUpu/4WwsxnRnWU3HgkqIEy6h1U3FZCRMTQM/Hg+ZDCF3VwiYrU6vvaXMKptUJkBTeg==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-core@1.11.0':
     resolution: {integrity: sha512-AJhMErHSgy+Kk+ocdclI+OSF9gIkYeiT9OxHSwroA7F8Kqp0Qis0xdOGjoGYuSCgqM596MkVwfkOi2Ra6F9Q4A==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-core@1.12.0':
+    resolution: {integrity: sha512-GTR9r7dna8lUboZFXT/MU0CjcHHEZXCx0UzQrk4wjNqhtoZhxMkSKdwUzCL08O8vm4VtyKl1PzS2ICpd9SFvzg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-core@1.7.0':
@@ -2809,12 +2809,12 @@ packages:
     resolution: {integrity: sha512-FNHRw1YF0yl1poGn9RDCCCpaqniJjQUXZM3UrybPHv5aaEMEi7TppmgsBd/ePipG8siAPDpq+ipylhhtkKCV4g==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-package-core@0.6.0':
-    resolution: {integrity: sha512-tp/6pjUm6SaZSQuYzkNvubFAH6Nd5bMSRJaNwQHVLeWcrz/nJdJveBig/LaB4IFotXAnXmTCf4UrTd0trxv0XA==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-package-core@0.6.1':
     resolution: {integrity: sha512-xIuBbBAM6rY48Qb964G8VJN7jnnbZGdF84b4y+DkMbjxLMV5rAbMKNmOwt5AnZF+DQ/wkqrXBgk29wtZ4oFkBw==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-package-core@0.7.0':
+    resolution: {integrity: sha512-Kn91krUEHOyGASn4lHGpH37Ras0YNI1pl9wD1DYFLDxl52Dw62rBlnHvqNmxOH/he8Q/1825wiM3cgpM2E5eew==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-permissions-core@0.10.14':
@@ -4661,14 +4661,6 @@ packages:
   fast-xml-builder@1.3.2:
     resolution: {integrity: sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==}
 
-  fast-xml-parser@5.11.1:
-    resolution: {integrity: sha512-TBw6K/fxoQGGjCmZDw9w/ZwP3uDcnTM4YH/g+PFRWr8sbe5idXtxNN6vITh4+1ruCZaho6uBFurElsA7F0zzgw==}
-    hasBin: true
-
-  fast-xml-parser@5.12.0:
-    resolution: {integrity: sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==}
-    hasBin: true
-
   fast-xml-parser@5.12.1:
     resolution: {integrity: sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==}
     hasBin: true
@@ -5446,9 +5438,6 @@ packages:
   is-unicode-supported@2.1.0:
     resolution: {integrity: sha512-mE00Gnza5EEB3Ds0HfMyllZzbBrmLOX3vfWoj9A9PEnTfratQ/BcaJOuMhnkhjXvb2+FkY3VuHqtAGpTPmglFQ==}
     engines: {node: '>=18'}
-
-  is-unsafe@2.0.2:
-    resolution: {integrity: sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ==}
 
   is-unsafe@2.0.3:
     resolution: {integrity: sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==}
@@ -7415,9 +7404,6 @@ packages:
   strip-json-comments@3.1.1:
     resolution: {integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==}
     engines: {node: '>=8'}
-
-  strnum@2.4.2:
-    resolution: {integrity: sha512-rDG3Ah4TV0k1hWvLSzkZtMmLN9+eS+h3knq4MP6A42Y3Yh5qGNnOUs1jJkoSr8FG5dsL28c7KgkIBzSEykqtuw==}
 
   strnum@2.5.1:
     resolution: {integrity: sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==}
@@ -9745,8 +9731,6 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
-  '@nodable/entities@3.0.0': {}
-
   '@nodable/entities@3.1.0': {}
 
   '@nodelib/fs.scandir@2.1.5':
@@ -10316,7 +10300,7 @@ snapshots:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@salesforce/ts-types': 2.0.12
       '@salesforce/types': 1.8.0
-      fast-xml-parser: 5.11.1
+      fast-xml-parser: 5.12.1
       globby: 11.1.0
       graphology: 0.26.0(graphology-types@0.24.8)
       graphology-traversal: 0.3.1(graphology-types@0.24.8)
@@ -10388,7 +10372,7 @@ snapshots:
       '@salesforce/ts-types': 2.0.12
       '@salesforce/types': 1.8.0
       fast-levenshtein: 3.0.0
-      fast-xml-parser: 5.11.1
+      fast-xml-parser: 5.12.1
       got: 11.8.6
       graceful-fs: 4.2.11
       ignore: 5.3.2
@@ -10621,11 +10605,11 @@ snapshots:
       '@salesforce/kit': 3.2.6
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       undici: 8.12.4
       zod: 4.6.7
 
-  '@simplysf/simply-core@1.10.2':
+  '@simplysf/simply-core@1.11.0':
     dependencies:
       '@jsforce/jsforce-node': 3.13.1
       '@salesforce/core': 8.32.6
@@ -10637,7 +10621,7 @@ snapshots:
       undici: 8.13.1
       zod: 4.6.7
 
-  '@simplysf/simply-core@1.11.0':
+  '@simplysf/simply-core@1.12.0':
     dependencies:
       '@jsforce/jsforce-node': 3.13.1
       '@salesforce/core': 8.32.6
@@ -10656,7 +10640,7 @@ snapshots:
       '@salesforce/kit': 3.2.6
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       undici: 8.12.4
       zod: 4.6.7
 
@@ -10667,7 +10651,7 @@ snapshots:
       '@salesforce/kit': 3.2.6
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       undici: 8.12.4
       zod: 4.6.7
 
@@ -10699,22 +10683,22 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-package-core@0.6.0(supports-color@8.1.1)':
-    dependencies:
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.10.2
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
   '@simplysf/simply-package-core@0.6.1(supports-color@8.1.1)':
     dependencies:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
       '@simplysf/simply-core': 1.11.0
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - supports-color
+
+  '@simplysf/simply-package-core@0.7.0(supports-color@8.1.1)':
+    dependencies:
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
+      '@simplysf/simply-core': 1.12.0
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -10735,7 +10719,7 @@ snapshots:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core': 1.7.0
       '@simplysf/simply-report': 1.0.8
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       xmlbuilder2: 4.0.3
       zod: 4.6.7
     transitivePeerDependencies:
@@ -10763,7 +10747,7 @@ snapshots:
       '@salesforce/kit': 3.2.6
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core': 1.9.0
-      fast-xml-parser: 5.12.0
+      fast-xml-parser: 5.12.1
       undici: 8.12.4
     transitivePeerDependencies:
       - supports-color
@@ -12792,24 +12776,6 @@ snapshots:
       path-expression-matcher: 1.6.2
       xml-naming: 0.3.0
 
-  fast-xml-parser@5.11.1:
-    dependencies:
-      '@nodable/entities': 3.0.0
-      fast-xml-builder: 1.3.1
-      is-unsafe: 2.0.2
-      path-expression-matcher: 1.6.2
-      strnum: 2.4.2
-      xml-naming: 0.3.0
-
-  fast-xml-parser@5.12.0:
-    dependencies:
-      '@nodable/entities': 3.1.0
-      fast-xml-builder: 1.3.1
-      is-unsafe: 2.0.3
-      path-expression-matcher: 1.6.2
-      strnum: 2.5.1
-      xml-naming: 0.3.0
-
   fast-xml-parser@5.12.1:
     dependencies:
       '@nodable/entities': 3.1.0
@@ -13760,8 +13726,6 @@ snapshots:
   is-unicode-supported@0.1.0: {}
 
   is-unicode-supported@2.1.0: {}
-
-  is-unsafe@2.0.2: {}
 
   is-unsafe@2.0.3: {}
 
@@ -16366,10 +16330,6 @@ snapshots:
   strip-indent@4.1.1: {}
 
   strip-json-comments@3.1.1: {}
-
-  strnum@2.4.2:
-    dependencies:
-      anynum: 1.0.1
 
   strnum@2.5.1:
     dependencies:

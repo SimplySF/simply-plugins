@@ -22,7 +22,7 @@ This repository is a monorepo. Fourteen packages are published independently to 
 | [`@simplysf/simply-data`](packages/simply-data)               | Commands for uploading and downloading files in a Salesforce org ✅                        |
 | [`@simplysf/simply-document`](packages/simply-document)       | Commands for generating project documentation ✅                                           |
 | [`@simplysf/simply-flow`](packages/simply-flow)               | Commands for working with Flows ✅                                                         |
-| [`@simplysf/simply-package`](packages/simply-package)         | Commands for managing package dependencies ✅                                              |
+| [`@simplysf/simply-package`](packages/simply-package)         | Commands for package dependencies, versions, and installed package components ✅           |
 | [`@simplysf/simply-permissions`](packages/simply-permissions) | Commands for working with permissions ✅                                                   |
 | [`@simplysf/simply-project`](packages/simply-project)         | Commands for working with Salesforce projects ✅                                           |
 | [`@simplysf/simply-schema`](packages/simply-schema)           | Commands for visualizing Salesforce schema ✅                                              |

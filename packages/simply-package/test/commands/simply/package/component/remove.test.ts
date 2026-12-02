@@ -1,0 +1,197 @@
+/*
+ * Copyright (c) 2026, SimplySF.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
+import {
+  removeInstalledPackageComponents,
+  type RemoveInstalledPackageComponentsOptions,
+  type RemoveInstalledPackageComponentsResult,
+} from '@simplysf/simply-package-core';
+import sinon from 'sinon';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import PackageComponentRemove from '../../../../../src/commands/simply/package/component/remove.js';
+
+vi.mock('@simplysf/simply-package-core', async () => {
+  const actual = await vi.importActual<typeof import('@simplysf/simply-package-core')>('@simplysf/simply-package-core');
+  return { ...actual, removeInstalledPackageComponents: vi.fn() };
+});
+
+const installed = { id: '0A3xx0000000001', subscriberPackageId: '033xx0000000001', name: 'my-core' };
+const apexClass = { id: '01pxx0000000001', label: 'AccountsService', typeLabel: 'Apex Class', removable: true };
+
+/** Answers the dry run with `plan`, and the real run with `outcome`. */
+function libraryAnswers(
+  plan: RemoveInstalledPackageComponentsResult['results'],
+  outcome: RemoveInstalledPackageComponentsResult['results'] = [],
+): void {
+  vi.mocked(removeInstalledPackageComponents).mockImplementation(
+    async (options: RemoveInstalledPackageComponentsOptions) => ({
+      package: installed,
+      results: options.dryRun ? plan : outcome,
+    }),
+  );
+}
+
+const calls = (): RemoveInstalledPackageComponentsOptions[] =>
+  vi.mocked(removeInstalledPackageComponents).mock.calls.map(([options]) => options);
+
+describe('simply package component remove', () => {
+  const $$ = new TestContext({ sinon });
+  const testOrg = new MockTestOrgData();
+  const originalIsTTY = process.stdin.isTTY;
+  let confirmStub: sinon.SinonStub;
+
+  beforeAll(async () => {
+    await $$.stubAuths(testOrg);
+  });
+
+  beforeEach(() => {
+    process.stdin.isTTY = true;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    confirmStub = $$.SANDBOX.stub(PackageComponentRemove.prototype as any, 'confirmRemoval').resolves(true);
+  });
+
+  afterEach(() => {
+    $$.restore();
+    process.stdin.isTTY = originalIsTTY;
+    process.exitCode = undefined;
+    vi.mocked(removeInstalledPackageComponents).mockReset();
+  });
+
+  const base = (): string[] => ['--target-org', testOrg.username, '--package', 'my-core'];
+
+  it('resolves with a dry run, confirms, then removes', async () => {
+    libraryAnswers(
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, component: apexClass, status: 'would-remove' }],
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, component: apexClass, status: 'removed' }],
+    );
+
+    const result = await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService']);
+
+    expect(calls().map((options) => options.dryRun ?? false)).to.deep.equal([true, false]);
+    expect(calls()[0].package).to.equal('my-core');
+    // The real run targets the package the dry run resolved, by its 0A3 id.
+    expect(calls()[1].package).to.equal(installed.id);
+    expect(calls()[1].components).to.deep.equal(['ApexClass:AccountsService']);
+    expect(confirmStub.calledOnceWith(1, 'my-core')).to.equal(true);
+    expect(result.results[0].status).to.equal('removed');
+    expect(process.exitCode).to.equal(undefined);
+  });
+
+  it('stops after the plan with --dry-run, without prompting', async () => {
+    libraryAnswers([{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }]);
+
+    const result = await PackageComponentRemove.run([
+      ...base(),
+      '--component',
+      'ApexClass:AccountsService',
+      '--dry-run',
+    ]);
+
+    expect(calls()).to.have.lengthOf(1);
+    expect(confirmStub.called).to.equal(false);
+    expect(result.results[0].status).to.equal('would-remove');
+  });
+
+  it('removes nothing when the prompt is declined', async () => {
+    libraryAnswers([{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }]);
+    confirmStub.resolves(false);
+
+    const result = await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService']);
+
+    expect(calls()).to.have.lengthOf(1);
+    expect(result.results[0].status).to.equal('would-remove');
+    expect(process.exitCode).to.equal(undefined);
+  });
+
+  it('neither prompts nor removes when nothing is in the package', async () => {
+    libraryAnswers([{ selector: 'ApexClass:Gone', id: '01pxx0000000009', status: 'not-in-package' }]);
+
+    await PackageComponentRemove.run([...base(), '--component', 'ApexClass:Gone']);
+
+    expect(calls()).to.have.lengthOf(1);
+    expect(confirmStub.called).to.equal(false);
+  });
+
+  it('refuses to remove without a terminal unless --no-prompt is passed', async () => {
+    process.stdin.isTTY = false;
+    libraryAnswers([{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }]);
+
+    await expect(PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService'])).rejects.toThrow(
+      /confirmation/,
+    );
+    expect(calls()).to.have.lengthOf(0);
+  });
+
+  it('removes without prompting with --no-prompt', async () => {
+    process.stdin.isTTY = false;
+    libraryAnswers(
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }],
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'removed' }],
+    );
+
+    await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService', '--no-prompt']);
+
+    expect(calls()).to.have.lengthOf(2);
+    expect(confirmStub.called).to.equal(false);
+  });
+
+  it('sets a non-zero exit code when a removal fails', async () => {
+    libraryAnswers(
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }],
+      [{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'failed', error: 'Still listed.' }],
+    );
+
+    await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService']);
+
+    expect(process.exitCode).to.equal(1);
+  });
+
+  it('reads the components from --manifest', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'component-remove-'));
+    const manifest = path.join(dir, 'package.xml');
+    fs.writeFileSync(
+      manifest,
+      `<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+  <types><members>AccountsService</members><name>ApexClass</name></types>
+  <types><members>Account.Region__c</members><members>Account.Code__c</members><name>CustomField</name></types>
+  <version>62.0</version>
+</Package>`,
+    );
+    libraryAnswers([]);
+
+    try {
+      await PackageComponentRemove.run([...base(), '--manifest', manifest, '--dry-run']);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+
+    expect(calls()[0].components).to.deep.equal([
+      'ApexClass:AccountsService',
+      'CustomField:Account.Region__c',
+      'CustomField:Account.Code__c',
+    ]);
+  });
+
+  it('requires exactly one of --component and --manifest', async () => {
+    await expect(PackageComponentRemove.run([...base(), '--dry-run'])).rejects.toThrow(/component|manifest/);
+    expect(calls()).to.have.lengthOf(0);
+  });
+});
