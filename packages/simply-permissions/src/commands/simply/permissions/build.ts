@@ -14,18 +14,23 @@
  * limitations under the License.
  */
 
+import path from 'node:path';
 import { Messages } from '@salesforce/core';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import {
   assertUniquePermissionSetNames,
   checkPermissionSets,
+  explainPermissionSets,
   findPermissionSetBuildFiles,
+  findUntrackedSources,
   generatePermissionSets,
   loadPermissionSetBuildConfig,
   loadPermissionSetBuildFile,
   PermissionSetBuildError,
   PermissionSetBuildResult,
   PermissionSetCheckStatus,
+  type ObjectAccessDecision,
+  type PermissionSetExplanation,
   PermissionSetSpec,
   PermissionSetType,
 } from '@simplysf/simply-permissions-core';
@@ -33,11 +38,18 @@ import {
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-permissions', 'simply.permissions.build');
 
-/** One permission set's output path and permission counts; with `--check`, also whether the file there matches. */
-type PermissionsBuildEntry = PermissionSetBuildResult & { status?: PermissionSetCheckStatus };
 /**
- * Where a single generated permission set was written (or, with `--check`, would be), and how many
- * permissions it grants. With `--check`, `status` says whether the file there matches.
+ * One permission set's output path and permission counts; with `--check`, also whether the file there
+ * matches; with `--explain`, also how each object's access was decided.
+ */
+type PermissionsBuildEntry = PermissionSetBuildResult & {
+  status?: PermissionSetCheckStatus;
+  explanation?: PermissionSetExplanation;
+};
+/**
+ * Where a single generated permission set was written (or, with `--check` or `--explain`, would be),
+ * and how many permissions it grants. With `--check`, `status` says whether the file there matches.
+ * With `--explain`, `explanation` says how each object's access was decided, and from which files.
  */
 export type PermissionsBuildResult = Omit<PermissionsBuildEntry, 'name'>;
 /**
@@ -58,12 +70,18 @@ const SINGLE_PERMISSION_SET_FLAGS = [
   'description',
 ];
 
+/** The most untracked deciding files the warning lists before summarizing the rest as a count. */
+const MAX_UNTRACKED_LISTED = 5;
+
 const TABLE_COLUMNS: Array<{ key: keyof PermissionsBuildDiscoverResult[number]; name: string }> = [
   { key: 'name', name: 'NAME' },
   { key: 'path', name: 'PATH' },
   { key: 'objectPermissionCount', name: 'OBJECT PERMISSIONS' },
   { key: 'fieldPermissionCount', name: 'FIELD PERMISSIONS' },
 ];
+
+/** Which of `--check` and `--explain` were given. */
+type Mode = { check: boolean; explain: boolean };
 
 /** Maps `PermissionSetBuildError`'s structural codes to this command's own `Messages` catalog. */
 function toCliError(error: PermissionSetBuildError): Error {
@@ -159,22 +177,29 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
       description: messages.getMessage('flags.check.description'),
       default: false,
     }),
+    explain: Flags.boolean({
+      summary: messages.getMessage('flags.explain.summary'),
+      description: messages.getMessage('flags.explain.description'),
+      default: false,
+    }),
   };
 
   /**
    * @returns The output file path and object/field permission counts — or, with no single-permission-set flags,
    * one such entry (plus its name and file) per discovered permission set build file.
    * With `--check`, each also has a `status`, and `process.exitCode` is set to 1 when any isn't `up-to-date`.
+   * With `--explain`, each also has an `explanation`, and (without `--check`) nothing is compared or written.
    */
   public async run(): Promise<PermissionsBuildResult | PermissionsBuildDiscoverResult> {
     const { flags } = await this.parse(PermissionsBuild);
 
     try {
+      const mode = { check: flags.check, explain: flags.explain };
       if (!SINGLE_PERMISSION_SET_FLAGS.some((flag) => flags[flag as keyof typeof flags])) {
-        return await this.buildDiscovered(flags.check);
+        return await this.buildDiscovered(mode);
       }
       const specs = await this.singleSpec(flags);
-      const results = flags.check ? await this.check(specs) : await this.generate(specs, false);
+      const results = await this.process(specs, mode, false);
       // Single-set mode has never included `name` in its result.
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { name, ...result } = results[0];
@@ -211,6 +236,7 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
         description: flags.description,
         includeRecordTypes: flags['include-record-types'],
         config: config ? await this.readConfig(() => loadPermissionSetBuildConfig(config)) : undefined,
+        configFile: config,
         directory,
         output,
       },
@@ -223,7 +249,7 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
    * duplicates across files, before anything is written. No files is a warning, not an error, so the
    * command is safe to run in any repo.
    */
-  private async buildDiscovered(check: boolean): Promise<PermissionsBuildDiscoverResult> {
+  private async buildDiscovered(mode: Mode): Promise<PermissionsBuildDiscoverResult> {
     const files = await findPermissionSetBuildFiles();
     if (files.length === 0) {
       this.warn(messages.getMessage('warning.noFilesFound'));
@@ -242,18 +268,64 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
 
     const specs = entries.map(({ spec }) => spec);
     const sources = entries.map(({ file }) => file);
-    const results = check ? await this.check(specs, sources) : await this.generate(specs, true, sources);
+    const results = await this.process(specs, mode, true, sources);
     return results.map((result, i) => ({ file: sources[i], ...result }));
+  }
+
+  /**
+   * Generates, checks, or explains `specs` as `mode` says, then warns about any deciding source file
+   * git doesn't track. With `--explain`, prints how each object's access was decided before any other
+   * table, and adds each explanation to its result.
+   *
+   * @param sources - With discovery, the permission set build file each spec came from.
+   */
+  private async process(
+    specs: PermissionSetSpec[],
+    mode: Mode,
+    asTable: boolean,
+    sources?: string[],
+  ): Promise<PermissionsBuildEntry[]> {
+    const explanations: PermissionSetExplanation[] = [];
+    const collect = (explanation: PermissionSetExplanation): void => {
+      explanations.push(explanation);
+    };
+    const printExplanations = (): void => this.printExplanations(explanations, sources);
+
+    let results: PermissionsBuildEntry[];
+    if (mode.check) {
+      results = await this.check(specs, sources, collect, mode.explain ? printExplanations : undefined);
+    } else if (mode.explain) {
+      explanations.push(
+        ...(await explainPermissionSets(specs, (name) => this.startSpinner('info.explainingPermissionSet', name))),
+      );
+      this.spinner.stop();
+      printExplanations();
+      // The same fields a build reports, so --json consumers read one shape whatever the mode.
+      results = explanations.map(({ name, path: outputPath, objectPermissionCount, fieldPermissionCount }) => ({
+        name,
+        path: outputPath,
+        objectPermissionCount,
+        fieldPermissionCount,
+      }));
+    } else {
+      results = await this.generate(specs, asTable, sources, collect);
+    }
+
+    this.warnUntrackedSources(explanations);
+    return mode.explain ? results.map((result, i) => ({ ...result, explanation: explanations[i] })) : results;
   }
 
   /** @param sources - With discovery, the permission set build file each spec came from, shown as a FILE column. */
   private async generate(
     specs: PermissionSetSpec[],
     asTable: boolean,
-    sources?: string[],
+    sources: string[] | undefined,
+    onExplanation: (explanation: PermissionSetExplanation) => void,
   ): Promise<PermissionSetBuildResult[]> {
-    const results = await generatePermissionSets(specs, (name) =>
-      this.startSpinner('info.buildingPermissionSet', name),
+    const results = await generatePermissionSets(
+      specs,
+      (name) => this.startSpinner('info.buildingPermissionSet', name),
+      onExplanation,
     );
     this.spinner.stop();
 
@@ -267,9 +339,20 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
     return results;
   }
 
-  private async check(specs: PermissionSetSpec[], sources?: string[]): Promise<PermissionsBuildEntry[]> {
-    const results = await checkPermissionSets(specs, (name) => this.startSpinner('info.checkingPermissionSet', name));
+  /** @param beforeReport - Called once checking is done, before the status table (with `--explain`, to print the explanations first). */
+  private async check(
+    specs: PermissionSetSpec[],
+    sources: string[] | undefined,
+    onExplanation: (explanation: PermissionSetExplanation) => void,
+    beforeReport?: () => void,
+  ): Promise<PermissionsBuildEntry[]> {
+    const results = await checkPermissionSets(
+      specs,
+      (name) => this.startSpinner('info.checkingPermissionSet', name),
+      onExplanation,
+    );
     this.spinner.stop();
+    beforeReport?.();
 
     this.printTable(results, sources, [{ key: 'status', name: 'STATUS' }]);
 
@@ -297,6 +380,58 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
     });
   }
 
+  /** Prints, per permission set, one row per object: its field access, why, and the file that decided it. */
+  private printExplanations(explanations: PermissionSetExplanation[], sources?: string[]): void {
+    explanations.forEach((explanation, i) => {
+      const definedBy = sources?.[i] ? `${sources[i]}, ` : '';
+      this.styledHeader(messages.getMessage('info.explanationHeader', [explanation.name, definedBy, explanation.type]));
+      if (explanation.objects.length === 0) {
+        this.info(messages.getMessage('info.noObjects'));
+      } else {
+        this.table({
+          data: explanation.objects.map((decision) => explanationRow(explanation, decision)),
+          columns: [
+            { key: 'object', name: 'OBJECT' },
+            { key: 'fieldAccess', name: 'FIELD ACCESS' },
+            { key: 'reason', name: 'REASON' },
+            { key: 'decidedBy', name: 'DECIDED BY' },
+            { key: 'git', name: 'GIT' },
+          ],
+        });
+      }
+      if (explanation.omittedFields.length > 0) {
+        this.info(
+          messages.getMessage('info.omittedFields', [
+            explanation.omittedFields.map(({ field, reason }) => `${field} (${reason})`).join(', '),
+          ]),
+        );
+      }
+    });
+  }
+
+  /** Warns once, listing the deciding source files git doesn't track across every permission set. */
+  private warnUntrackedSources(explanations: PermissionSetExplanation[]): void {
+    // One line per file, naming every permission set it affected: one stray file usually affects several.
+    const byFile = new Map<string, { git: string; object: string; permissionSets: string[] }>();
+    for (const { path: file, git, object, permissionSet } of explanations.flatMap(findUntrackedSources)) {
+      const entry = byFile.get(file) ?? { git, object, permissionSets: [] };
+      entry.permissionSets.push(permissionSet);
+      byFile.set(file, entry);
+    }
+    if (byFile.size === 0) {
+      return;
+    }
+    const lines = [...byFile]
+      .slice(0, MAX_UNTRACKED_LISTED)
+      .map(
+        ([file, { git, object, permissionSets }]) => `  ${file} (${git}): ${object} in ${permissionSets.join(', ')}`,
+      );
+    if (byFile.size > MAX_UNTRACKED_LISTED) {
+      lines.push(`  ${messages.getMessage('warning.untrackedSourcesMore', [byFile.size - MAX_UNTRACKED_LISTED])}`);
+    }
+    this.warn(messages.getMessage('warning.untrackedSources', [byFile.size, lines.join('\n')]));
+  }
+
   private async readConfig<T>(load: () => Promise<T>): Promise<T> {
     this.spinner.start(messages.getMessage('info.readingConfig'));
     const loaded = await load();
@@ -307,5 +442,75 @@ export default class PermissionsBuild extends SfCommand<PermissionsBuildResult |
   private startSpinner(key: string, name: string): void {
     this.spinner.stop();
     this.spinner.start(messages.getMessage(key, [name]));
+  }
+}
+
+/** The `--explain` FIELD ACCESS cell. */
+function fieldAccessLabel(decision: ObjectAccessDecision): string {
+  switch (decision.fieldAccess) {
+    case 'view-all-fields':
+      return 'viewAllFields';
+    case 'field-permissions':
+      return messages.getMessage(
+        decision.fieldPermissionCount === 1 ? 'explain.fieldPermission' : 'explain.fieldPermissions',
+        [decision.fieldPermissionCount],
+      );
+    case 'none':
+      return messages.getMessage('explain.none');
+  }
+}
+
+/** The most alarming git status among `files` (`ignored`, then `untracked`), else the first file's. */
+function worstGitStatus(files: Array<{ git: string }>): string {
+  return (
+    files.find(({ git }) => git === 'ignored')?.git ??
+    files.find(({ git }) => git === 'untracked')?.git ??
+    files[0]?.git ??
+    ''
+  );
+}
+
+/** One `--explain` table row: the object's field access, why, and which file decided it. */
+function explanationRow(
+  explanation: PermissionSetExplanation,
+  decision: ObjectAccessDecision,
+): { object: string; fieldAccess: string; reason: string; decidedBy: string; git: string } {
+  const row = { object: decision.object, fieldAccess: fieldAccessLabel(decision) };
+  switch (decision.reason) {
+    case 'baseline':
+      return {
+        ...row,
+        reason: messages.getMessage('explain.reason.baseline', [explanation.type]),
+        decidedBy: decision.objectFile?.path ?? '',
+        git: decision.objectFile?.git ?? '',
+      };
+    case 'no-object-metadata': {
+      const files = decision.fieldFiles;
+      return {
+        ...row,
+        reason: messages.getMessage('explain.reason.noObjectMetadata'),
+        decidedBy:
+          files.length === 1
+            ? files[0].path
+            : messages.getMessage('explain.fieldFiles', [path.posix.dirname(files[0]?.path ?? ''), files.length]),
+        git: worstGitStatus(files),
+      };
+    }
+    case 'config-override':
+      return {
+        ...row,
+        reason: messages.getMessage('explain.reason.configOverride', [
+          String(decision.objectPermission?.viewAllFields ?? false),
+        ]),
+        decidedBy: explanation.configFile ?? '',
+        git: '',
+      };
+    case 'config-only':
+      return {
+        ...row,
+        reason: messages.getMessage('explain.reason.configOnly'),
+        decidedBy: explanation.configFile ?? '',
+        git: '',
+      };
   }
 }
