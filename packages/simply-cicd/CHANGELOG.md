@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.33.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.32.0...%40simplysf%2Fsimply-cicd%400.33.0) (2026-12-03)
+
+### Features
+
+- **simply-cicd:** add `deploy happy-soup merge-release` ([#178](https://github.com/SimplySF/simply-plugins/issues/178)) ([d39ad05](https://github.com/SimplySF/simply-plugins/commit/d39ad052ecfab8c93e2c5cc69454684b56e7829c))
+
 # [0.32.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.31.0...%40simplysf%2Fsimply-cicd%400.32.0) (2026-12-02)
 
 ### Features
