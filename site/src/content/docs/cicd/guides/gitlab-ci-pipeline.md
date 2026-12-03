@@ -358,6 +358,33 @@ tag-deployment:
 
 `deployment-close-out` copies whichever config file this MR's stages actually used onto `config/deploy.json` and commits it (`[skip ci]`), so a later pipeline running on this same branch has a fixed config with no `--source-branch-name` needed. `tag-deployment` records an annotated git tag on that commit — repeat both jobs per environment tier, same as the deploy stage jobs above.
 
+### Merging the release after production
+
+A release branch made by [`happy-soup release create`](/cicd/reference/happy-soup/) has a draft merge request into the production branch. Once the release pipeline has closed out production, `merge-release` merges it. Add it only to the production tier:
+
+```yaml
+prod-merge-release:
+  stage: close-out
+  needs: [prod-deployment-close-out]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH =~ /^release\//'
+  script:
+    - sf simply cicd deploy happy-soup merge-release
+      --ci-commit-ref-name "${CI_COMMIT_REF_NAME}" --ci-commit-sha "${CI_COMMIT_SHA}"
+      --ci-project-path "${CI_PROJECT_PATH}" --project-access-token "${PROJECT_ACCESS_TOKEN}"
+```
+
+`needs:` is what makes it wait for the production close-out: GitLab doesn't start a job whose `needs` failed.
+
+The job merges only what was deployed. The merge request's head must be `$CI_COMMIT_SHA`, or that commit plus close-out's `[skip ci]` commits. If anything else was pushed to the release branch during the deploy, the job fails and lists those commits. It marks the draft ready, waits for GitLab to decide whether it can merge (`--wait`, 10 minutes by default), and merges with the checked head SHA as a guard. If it has already merged, the job reports that and succeeds, so retrying it is safe.
+
+Two project settings matter:
+
+- **`PROJECT_ACCESS_TOKEN` needs `api` scope.** `write_repository`, enough for close-out, can't merge, and neither can `CI_JOB_TOKEN`.
+- **The close-out commit never runs a pipeline,** because it's `[skip ci]`. If **Pipelines must succeed** is on, also turn on **Skipped pipelines are considered successful**, or the merge is blocked.
+
+Missing approvals, conflicts, and unresolved threads each fail the job with a message saying what to fix. The job never approves its own merge request.
+
 ## Retrying and resuming
 
 Each `.deploy-*`/`.happy-soup-*` template's `START_FROM` variable maps to `--start-from`, letting you manually restart a specific stage from a specific point without editing the pipeline — see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) for exactly how `DEPLOY_PROGRESS.json` resume semantics work. `DEPLOY_PROGRESS.json` itself needs to be a CI artifact passed between stage jobs (as shown above) since each job runs in a fresh checkout.
