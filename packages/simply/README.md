@@ -1521,7 +1521,7 @@ EXAMPLES
       --target-org my-org --strict
 ```
 
-_See code: [@simplysf/simply-analytics](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-analytics@0.1.0/packages/simply-analytics/lib/commands/simply/analytics/report/soql.js)_
+_See code: [@simplysf/simply-analytics](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-analytics@0.2.0/packages/simply-analytics/lib/commands/simply/analytics/report/soql.js)_
 
 ## `sf simply apex execute`
 
