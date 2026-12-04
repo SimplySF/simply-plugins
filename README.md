@@ -10,12 +10,13 @@ This repo holds the oclif CLI plugins themselves. The underlying, framework-inde
 
 ## Packages
 
-This repository is a monorepo. Fourteen packages are published independently to npm as CLI plugins, plus an MCP server and one shared internal library used by them:
+This repository is a monorepo. Fifteen packages are published independently to npm as CLI plugins, plus an MCP server and one shared internal library used by them:
 
 | Package                                                       | Description                                                                                |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [`@simplysf/simply`](packages/simply)                         | Orchestrator plugin — bundles the plugins marked ✅ below                                  |
 | [`@simplysf/simply-aep`](packages/simply-aep)                 | Commands for Apex Enterprise Patterns tooling (fflib, force-di, AT4DX) ✅                  |
+| [`@simplysf/simply-analytics`](packages/simply-analytics)     | Commands for working with reports, like converting a report into SOQL ✅                   |
 | [`@simplysf/simply-apex`](packages/simply-apex)               | Commands for working with Apex ✅                                                          |
 | [`@simplysf/simply-cicd`](packages/simply-cicd)               | Commands for Salesforce CI/CD pipelines                                                    |
 | [`@simplysf/simply-community`](packages/simply-community)     | Commands for working with Salesforce Communities ✅                                        |
@@ -55,6 +56,7 @@ sf plugins install @simplysf/simply
 
 ```sh
 sf plugins install @simplysf/simply-aep
+sf plugins install @simplysf/simply-analytics
 sf plugins install @simplysf/simply-apex
 sf plugins install @simplysf/simply-cicd
 sf plugins install @simplysf/simply-community

@@ -23,6 +23,7 @@ This repository is a Lerna monorepo containing fourteen Salesforce CLI plugins, 
 | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- |
 | [`@simplysf/simply`](packages/simply)                         | Orchestrator plugin — bundles the plugins marked ✅ below          | —                         |
 | [`@simplysf/simply-aep`](packages/simply-aep)                 | Apex Enterprise Patterns commands (fflib, force-di, AT4DX)         | ✅                        |
+| [`@simplysf/simply-analytics`](packages/simply-analytics)     | Report commands (report to SOQL)                                   | ✅                        |
 | [`@simplysf/simply-apex`](packages/simply-apex)               | Apex commands                                                      | ✅                        |
 | [`@simplysf/simply-cicd`](packages/simply-cicd)               | CI/CD pipeline commands                                            | No — installed on its own |
 | [`@simplysf/simply-community`](packages/simply-community)     | Salesforce Communities commands                                    | ✅                        |

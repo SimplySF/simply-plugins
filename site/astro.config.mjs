@@ -36,6 +36,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'plugins' },
             { label: 'AEP', slug: 'plugins/simply-aep' },
+            { label: 'Analytics', slug: 'plugins/simply-analytics' },
             { label: 'Apex', slug: 'plugins/simply-apex' },
             { label: 'Community', slug: 'plugins/simply-community' },
             { label: 'Data', slug: 'plugins/simply-data' },

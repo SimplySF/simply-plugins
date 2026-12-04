@@ -137,6 +137,7 @@ function syncCicdReference() {
 const OTHER_PLUGIN_DIRS = [
   'simply',
   'simply-aep',
+  'simply-analytics',
   'simply-apex',
   'simply-community',
   'simply-data',
