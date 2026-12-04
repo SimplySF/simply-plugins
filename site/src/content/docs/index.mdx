@@ -28,30 +28,90 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Featured: Simply plugins
+## Plugins
 
 <CardGrid>
+  <Card title="AEP" icon="code-branch">
+    Generate Apex Enterprise Patterns classes (domains, selectors, services, units of work) and manage AT4DX bindings.
+    [See the AEP commands](/plugins/simply-aep/).
+  </Card>
   <Card title="Apex" icon="rocket">
     Execute anonymous Apex, purge debug logs, and manage trace flags. [See the Apex commands](/plugins/simply-apex/).
   </Card>
   <Card title="Community" icon="magnifier">
     Publish a Salesforce Community and wait for it to finish. [See the Community commands](/plugins/simply-community/).
   </Card>
-  <Card title="SObject" icon="puzzle">
+  <Card title="Data" icon="cloud-download">
+    Upload and download files in a Salesforce org. [See the Data commands](/plugins/simply-data/).
+  </Card>
+  <Card title="Document" icon="open-book">
+    Generate technical design documents, Mermaid entity relationship diagrams, and change reports between git refs. [See
+    the Document commands](/plugins/simply-document/).
+  </Card>
+  <Card title="Flow" icon="random">
+    Delete Flows and prune obsolete Flow versions. [See the Flow commands](/plugins/simply-flow/).
+  </Card>
+  <Card title="Package" icon="download">
+    Install and manage package dependencies, clean up package versions, and remove components from installed packages.
+    [See the Package commands](/plugins/simply-package/).
+  </Card>
+  <Card title="Permissions" icon="padlock">
+    Generate and visualize Salesforce permission sets. [See the Permissions commands](/plugins/simply-permissions/).
+  </Card>
+  <Card title="Project" icon="list-format">
+    Cut release branches, merge each one forward into the next, and update the API version across a project. [See the
+    Project commands](/plugins/simply-project/).
+  </Card>
+  <Card title="Schema" icon="analytics">
+    Generate and visualize Salesforce schema. [See the Schema commands](/plugins/simply-schema/).
+  </Card>
+  <Card title="Settings" icon="setting">
+    Create and activate states in State and Country/Territory picklists. [See the Settings
+    commands](/plugins/simply-settings/).
+  </Card>
+  <Card title="SObject" icon="database">
     Back up, deduplicate, and track field history for SObject data. [See the SObject
     commands](/plugins/simply-sobject/).
   </Card>
-  <Card title="Permissions" icon="setting">
-    Generate and visualize Salesforce permission sets. [See the Permissions commands](/plugins/simply-permissions/).
-  </Card>
-  <Card title="Full Command Reference" icon="document">
-    Every command, from every plugin, in one page. [Browse the reference](/plugins/simply/).
-  </Card>
 </CardGrid>
 
-## Also included: simply-cicd
+Every command, from every plugin, is also on [one page](/plugins/simply/).
 
-Need Salesforce CI/CD pipelines? `simply-cicd` handles scratch-org builds, packaged and unpackaged deployments, and pipeline notifications. [Read the simply-cicd docs](/cicd/).
+## simply-cicd
+
+`simply-cicd` runs Salesforce CI/CD pipelines: scratch-org builds, packaged and unpackaged deployments, happy-soup releases, and notifications. [Read the simply-cicd docs](/cicd/).
+
+<CardGrid>
+  <Card title="Build" icon="laptop">
+    Create, push, and test scratch orgs, and build package versions. [See the build commands](/cicd/reference/build/).
+  </Card>
+  <Card title="Deploy (project)" icon="rocket">
+    The 2GP packaged deploy pipeline stages, from validation to Apex tests. [See the project deploy
+    commands](/cicd/reference/deploy-project/).
+  </Card>
+  <Card title="Deploy (happy-soup)" icon="cloud-download">
+    The unpackaged deploy pipeline stages, through close-out, tagging, and merging the release. [See the happy-soup
+    deploy commands](/cicd/reference/deploy-happy-soup/).
+  </Card>
+  <Card title="Deploy validate" icon="approve-check-circle">
+    Validate deployment configuration files against their JSON schemas. [See the deploy
+    command](/cicd/reference/deploy/).
+  </Card>
+  <Card title="Happy-soup releases" icon="code-branch">
+    Open and stage dated release branches, and sync environment branches. [See the happy-soup
+    commands](/cicd/reference/happy-soup/).
+  </Card>
+  <Card title="Notify" icon="comment">
+    Send build and deployment notifications to Microsoft Teams. [See the notify commands](/cicd/reference/notify/).
+  </Card>
+  <Card title="sfdx-dependabot" icon="random">
+    Update downstream projects with a newly released 2GP package version. [See the
+    command](/cicd/reference/sfdx-dependabot/).
+  </Card>
+  <Card title="Guides" icon="open-book">
+    Set up the GitLab CI pipeline and learn the concepts behind it. [Read the guides](/cicd/).
+  </Card>
+</CardGrid>
 
 ## All plugins
 
