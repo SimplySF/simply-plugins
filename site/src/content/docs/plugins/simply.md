@@ -1451,7 +1451,7 @@ EXAMPLES
       --target-org my-org --strict
 ```
 
-_See code: [@simplysf/simply-analytics](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-analytics@0.1.0/packages/simply-analytics/lib/commands/simply/analytics/report/soql.js)_
+_See code: [@simplysf/simply-analytics](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-analytics@0.2.0/packages/simply-analytics/lib/commands/simply/analytics/report/soql.js)_
 
 ## `sf simply apex execute`
 
@@ -1839,6 +1839,75 @@ EXAMPLES
 
 _See code: [@simplysf/simply-community](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-community@0.7.11/packages/simply-community/lib/commands/simply/community/url/set.js)_
 
+## `sf simply data export`
+
+Export a query's results to a CSV file, choosing the API.
+
+```
+USAGE
+  $ sf simply data export -o <value> --output-file <value> [--json] [--flags-dir <value>] [--api-version <value>]
+    [--column-delimiter BACKQUOTE|CARET|COMMA|PIPE|SEMICOLON|TAB] [--line-ending LF|CRLF] [-q <value>] [--query-file
+    <value>] [--api auto|rest|bulk2] [--all-rows] [-w <value>]
+
+FLAGS
+  -o, --target-org=<value>         (required) Username or alias of the target org. Not required if the `target-org`
+                                   configuration variable is already set.
+  -q, --query=<value>              SOQL query to run.
+  -w, --wait=<value>               [default: 30] Minutes to wait for a Bulk job to finish.
+      --all-rows                   Include deleted and archived records.
+      --api=<option>               [default: auto] API to run the query through: auto, rest, or bulk2.
+                                   <options: auto|rest|bulk2>
+      --api-version=<value>        Override the api version used for api requests made by this command
+      --column-delimiter=<option>  [default: COMMA] Column delimiter of the CSV file.
+                                   <options: BACKQUOTE|CARET|COMMA|PIPE|SEMICOLON|TAB>
+      --line-ending=<option>       Line ending of the written CSV file. Defaults to CRLF on Windows and LF elsewhere.
+                                   <options: LF|CRLF>
+      --output-file=<value>        (required) CSV file to write the records to.
+      --query-file=<value>         File containing the SOQL query to run.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Export a query's results to a CSV file, choosing the API.
+
+  Works like "sf data export bulk", which always uses Bulk API 2.0, but you choose the API:
+
+  - auto (the default): the REST API at or under 2,000 records, Bulk API 2.0 above. It counts the records first, which
+  costs one extra API request.
+  - rest: always the REST API. Use it for queries Bulk API 2.0 can't run, such as aggregate functions or OFFSET, and for
+  small queries where a Bulk job's startup time dominates.
+  - bulk2: always Bulk API 2.0. It skips the count request.
+
+  The file has the same shape as "sf data export bulk" writes: relationship fields as dotted columns (Owner.Name), and
+  an empty cell for null. The columns follow the query's SELECT list. Subqueries and TYPEOF can't be written as CSV
+  columns, so they're rejected.
+
+EXAMPLES
+  Export accounts, letting the command choose the API:
+
+    $ sf simply data export --query "SELECT Id, Name, Owner.Name FROM Account" --output-file accounts.csv \
+      --target-org myOrg
+
+  Export an aggregate query, which only the REST API can run:
+
+    $ sf simply data export --query "SELECT StageName, COUNT(Id) total FROM Opportunity GROUP BY StageName" \
+      --output-file stages.csv --api rest --target-org myOrg
+
+  Export with semicolons and Windows line endings, for Excel in some locales:
+
+    $ sf simply data export --query-file accounts.soql --output-file accounts.csv --column-delimiter SEMICOLON \
+      --line-ending CRLF --target-org myOrg
+
+FLAG DESCRIPTIONS
+  --api=auto|rest|bulk2  API to run the query through: auto, rest, or bulk2.
+
+    auto uses the REST API at or under 2,000 records and Bulk API 2.0 above.
+```
+
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.0.13/packages/simply-data/lib/commands/simply/data/export.js)_
+
 ## `sf simply data file upload`
 
 Upload a file to a Salesforce org.
@@ -2022,6 +2091,135 @@ FLAG DESCRIPTIONS
 ```
 
 _See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.0.13/packages/simply-data/lib/commands/simply/data/files/upload.js)_
+
+## `sf simply data import`
+
+Import a CSV file's records into one object, choosing the API, batch size, and concurrency.
+
+```
+USAGE
+  $ sf simply data import -o <value> -s <value> -f <value> [--json] [--flags-dir <value>] [--api-version <value>]
+    [--max-api-usage <value>] [--column-delimiter BACKQUOTE|CARET|COMMA|PIPE|SEMICOLON|TAB] [--operation
+    insert|update|upsert|delete|hard-delete] [--external-id <value>] [--api rest|bulk|bulk2] [--batch-size <value>]
+    [--serial] [-w <value>] [--results-dir <value>]
+
+FLAGS
+  -f, --file=<value>               (required) CSV file of the records to import.
+  -o, --target-org=<value>         (required) Username or alias of the target org. Not required if the `target-org`
+                                   configuration variable is already set.
+  -s, --sobject=<value>            (required) API name of the object to import into, such as Account or My_Object__c.
+  -w, --wait=<value>               [default: 30] Minutes to wait for a Bulk job to finish.
+      --api=<option>               [default: bulk2] API to load the records through: rest (sObject Collections), bulk
+                                   (Bulk API v1), or bulk2 (Bulk API 2.0).
+                                   <options: rest|bulk|bulk2>
+      --api-version=<value>        Override the api version used for api requests made by this command
+      --batch-size=<value>         Records per request (--api rest, 1-200, default 200) or per batch (--api bulk,
+                                   1-10000, default 10000).
+      --column-delimiter=<option>  [default: COMMA] Column delimiter of the CSV file.
+                                   <options: BACKQUOTE|CARET|COMMA|PIPE|SEMICOLON|TAB>
+      --external-id=<value>        External ID field to match records on. Required for --operation upsert.
+      --max-api-usage=<value>      [default: 20] Maximum percentage of the org's remaining API requests this run may
+                                   consume.
+      --operation=<option>         [default: insert] What to do with each record.
+                                   <options: insert|update|upsert|delete|hard-delete>
+      --results-dir=<value>        [default: .] Directory to write the success and failure CSV files to.
+      --serial                     Run the Bulk API v1 job's batches one at a time. Only with --api bulk.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Import a CSV file's records into one object, choosing the API, batch size, and concurrency.
+
+  Works like "sf data import bulk", but you choose the API, and with it how the load is batched. Also updates, upserts,
+  and deletes, which "sf" splits across separate commands.
+
+  "sf data import bulk" always uses Bulk API 2.0, which takes no batch size and always runs in parallel. Pick an API
+  from the failure you're seeing:
+
+  - Automation (triggers, flows) hits CPU, SOQL, or DML limits: use --api rest with a --batch-size below 200. Each REST
+  request is one transaction, so automation sees --batch-size records at a time. A smaller Bulk batch doesn't help here:
+  Salesforce always runs automation for Bulk loads in chunks of 200 records.
+  - UNABLE_TO_LOCK_ROW errors: use --api bulk --serial, so the job's batches run one after another instead of competing
+  for a parent record's lock.
+  - A batch exceeds Salesforce's 10-minute processing limit: use --api bulk with a smaller --batch-size.
+  - Nothing is failing: keep the default, --api bulk2. It makes the fewest requests.
+
+  The CSV's header row names the fields by API name. Relationship columns such as Account.External_Id__c work on every
+  API. Blank cells are ignored, so they can't clear a field.
+
+  Results go to two CSV files in --results-dir: the successes, with sf__Id and sf__Created added, and the failures, with
+  sf__Error added. Fix the failures file and pass it back as --file to retry them. If any record fails, the command
+  exits with code 1 after writing both files.
+
+EXAMPLES
+  Import accounts the same way "sf data import bulk" does:
+
+    $ sf simply data import --sobject Account --file accounts.csv --target-org myOrg
+
+  Give the object's automation 50 records per transaction:
+
+    $ sf simply data import --sobject Contact --file contacts.csv --api rest --batch-size 50 --target-org myOrg
+
+  Avoid lock errors with serial Bulk API v1 batches of 2,000:
+
+    $ sf simply data import --sobject Contact --file contacts.csv --api bulk --serial --batch-size 2000 --target-org \
+      myOrg
+
+  Upsert on an external ID:
+
+    $ sf simply data import --sobject Account --file accounts.csv --operation upsert --external-id Legacy_Id__c \
+      --target-org myOrg
+
+FLAG DESCRIPTIONS
+  -f, --file=<value>  CSV file of the records to import.
+
+    The header row names the fields by API name. An update or delete needs an Id column; an upsert needs a column for
+    its --external-id field.
+
+  --api=rest|bulk|bulk2
+
+    API to load the records through: rest (sObject Collections), bulk (Bulk API v1), or bulk2 (Bulk API 2.0).
+
+    The default, bulk2, is what "sf data import bulk" uses. See the command description for when to choose another.
+
+  --batch-size=<value>
+
+    Records per request (--api rest, 1-200, default 200) or per batch (--api bulk, 1-10000, default 10000).
+
+    Not available with --api bulk2, since Salesforce chunks Bulk API 2.0 data itself.
+
+    Over REST, each request is one transaction, so this is how many records triggers and flows see at once. Over Bulk
+    API v1, it sets how many records each batch holds, but Salesforce still runs automation in chunks of 200.
+
+  --max-api-usage=<value>  Maximum percentage of the org's remaining API requests this run may consume.
+
+    Checked before any request is made, so a run that would exceed its budget stops without doing partial work. The
+    percentage applies to the requests the org has left today, not to its daily maximum — an org that has already used
+    most of its allocation gets a proportionally smaller budget.
+
+    Note that uploading a file costs two API requests, not one: the upload itself, and a follow-up query for the
+    resulting ContentDocumentId.
+
+    A run that cannot finish within the org's remaining requests is refused regardless of this value. To allow a larger
+    share, raise it; to allow the maximum, pass 100.
+
+    If the org's remaining allocation can't be read — reading it falls back to the limits API, which needs the "View
+    Setup and Configuration" permission — the command warns and proceeds rather than failing.
+
+  --operation=insert|update|upsert|delete|hard-delete  What to do with each record.
+
+    "hard-delete" bypasses the Recycle Bin. It needs --api bulk or bulk2, and the "Bulk API Hard Delete" user
+    permission.
+
+  --serial  Run the Bulk API v1 job's batches one at a time. Only with --api bulk.
+
+    Use this when records that share a parent fail with UNABLE_TO_LOCK_ROW. REST requests already run one at a time, and
+    Bulk API 2.0 always runs in parallel.
+```
+
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.0.13/packages/simply-data/lib/commands/simply/data/import.js)_
 
 ## `sf simply document diff`
 
@@ -2302,7 +2500,7 @@ FLAG DESCRIPTIONS
     installed in the org.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/list.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/component/list.js)_
 
 ## `sf simply package component remove`
 
@@ -2387,7 +2585,7 @@ FLAG DESCRIPTIONS
     members. Can't be used with --component.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/remove.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/component/remove.js)_
 
 ## `sf simply package dependencies clone`
 
@@ -2477,7 +2675,7 @@ FLAG DESCRIPTIONS
     can't check out an arbitrary commit.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
 
 ## `sf simply package dependencies install`
 
@@ -2611,7 +2809,7 @@ FLAG DESCRIPTIONS
     Packages not listed here use --retry-attempts.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
 
 ## `sf simply package dependencies manage`
 
@@ -2670,7 +2868,7 @@ FLAG DESCRIPTIONS
     version without interactive prompts. Mutually exclusive with --update-to-latest.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
 
 ## `sf simply package version cleanup`
 
@@ -2727,7 +2925,7 @@ FLAG DESCRIPTIONS
     that does not match any of the given selectors is deleted. Mutually exclusive with --selector.
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
 
 ## `sf simply package version get`
 
@@ -2787,7 +2985,7 @@ FLAG DESCRIPTIONS
     "test-package@0.1.0+2", pass "test-package".
 ```
 
-_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/get.js)_
+_See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/version/get.js)_
 
 ## `sf simply permissions analyze`
 
@@ -2831,7 +3029,7 @@ FLAG DESCRIPTIONS
     The path to write the generated HTML report to.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.1.0/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
 
 ## `sf simply permissions assignment delete`
 
@@ -2874,7 +3072,7 @@ EXAMPLES
   $ sf simply permissions assignment delete --permission-set-group-name My_Permission_Set_Group --target-org myOrg
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.1.0/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
 
 ## `sf simply permissions build`
 
@@ -2884,7 +3082,7 @@ Generate permission sets from Salesforce source metadata.
 USAGE
   $ sf simply permissions build [--json] [--flags-dir <value>] [--type read-only|view-all|modify-all] [-n <value>] [-d
     <value>] [-c <value>] [--output <value>] [--include-record-types] [--label <value>] [--description <value>]
-    [--check]
+    [--check] [--explain]
 
 FLAGS
   -c, --config=<value>        Path to a permission set configuration file
@@ -2892,6 +3090,7 @@ FLAGS
   -n, --name=<value>          API name for the permission set
       --check                 Check that the generated permission sets are up to date, without writing them
       --description=<value>   Description for the permission set
+      --explain               Explain how each object's access was decided, without writing anything
       --include-record-types  Include record type visibilities
       --label=<value>         Label for the permission set
       --output=<value>        Output directory
@@ -2939,6 +3138,23 @@ DESCRIPTION
   code 1. Formatting differences, such as indentation, line endings, or comments, don't count as drift, so files
   reformatted by Prettier still pass. Any other difference does, including hand edits and reordered entries.
 
+  How each object's access is decided: an object gets an object permission only when its .object-meta.xml file is in the
+  source directory. For --type read-only and view-all, that object permission grants View All Fields, so its fields get
+  no field permissions of their own; for modify-all, it doesn't, and every field gets an editable field permission. An
+  object with fields but no .object-meta.xml file, typically a standard object such as Account, gets no object
+  permission, and each of its fields gets its own field permission. A "viewAllFields" setting in the overrides'
+  "objectPermissions" replaces the baseline. Required and master-detail fields never get field permissions.
+
+  The scan reads every file that "sf project deploy start" would deploy from the directory. It honors .forceignore but
+  not .gitignore. So an .object-meta.xml file that "sf project retrieve start" left in a git-ignored folder still
+  changes the generated permission set, for example granting View All Fields on Account, or with modify-all, Modify All
+  Records on Account. Whenever a file that decided an object's access is untracked or ignored by git, the command warns
+  and names the file. If it shouldn't be there, delete it or add it to .forceignore.
+
+  To see how each object's access was decided, add --explain. For each permission set it prints one row per object: its
+  field access (viewAllFields, a number of field permissions, or none), why, the file that decided it, and that file's
+  git status. --explain writes nothing. With --check, it also checks as usual, so a drift failure in CI explains itself.
+
 EXAMPLES
   $ sf simply permissions build --type read-only --name My_Read_Only_Access --directory force-app --output force-app/main/default/permissionsets
 
@@ -2951,6 +3167,15 @@ EXAMPLES
   In CI, fail if any permission set defined by a .psbuild.json file needs to be regenerated, without writing anything:
 
     $ sf simply permissions build --check
+
+  Explain how each object's access in every .psbuild.json file's permission set is decided, and from which files,
+  without writing anything:
+
+    $ sf simply permissions build --explain
+
+  In CI, fail on drift, explaining each permission set's access in the same run:
+
+    $ sf simply permissions build --check --explain
 
 FLAG DESCRIPTIONS
   -c, --config=<value>  Path to a permission set configuration file
@@ -2974,6 +3199,13 @@ FLAG DESCRIPTIONS
     Exits with code 1 if any permission set has drifted or is missing. Works with the single-permission-set flags, and
     without them, which checks the permission set defined by every .psbuild.json file under the current directory.
 
+  --explain  Explain how each object's access was decided, without writing anything
+
+    Print, for each permission set, one row per object: whether its fields are granted by View All Fields or by
+    individual field permissions, why (the --type baseline, no .object-meta.xml in the source, or an override), the file
+    that decided it, and whether git tracks that file. Writes nothing. Combine with --check to check as usual and
+    explain in the same run. Works with the single-permission-set flags, and without them.
+
   --include-record-types  Include record type visibilities
 
     Automatically include record type visibilities discovered from the source metadata, marked as visible by default.
@@ -2989,7 +3221,7 @@ FLAG DESCRIPTIONS
     Required to build a single permission set.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.0.11/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.1.0/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
 
 ## `sf simply project release create`
 
