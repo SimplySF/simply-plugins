@@ -114,6 +114,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0074](0074-permissions-build-explain.md)                            | `simply permissions build --explain`; warn on untracked deciding metadata             | In progress                                         |
 | [0075](0075-happy-soup-branch-sync.md)                               | `simply cicd happy-soup sync-branches`                                                | Implemented                                         |
 | [0076](0076-report-to-soql.md)                                       | `simply analytics report soql`: convert a report into SOQL                            | Implemented                                         |
+| [0077](0077-data-export-import.md)                                   | `simply data export`/`import`: choose the API and batch size                          | In progress                                         |
 
 ## Template
 
