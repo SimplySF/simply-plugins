@@ -93,6 +93,15 @@ The `--ci-project-id`/`--ci-merge-request-iid` pair is GitLab-only and the `--ci
 
 `--merge-request-iid` deliberately doesn't read `SIMPLY_CICD_CI_MERGE_REQUEST_IID`. A pipeline that sets that variable for `tag-deployment` shouldn't also decide which merge request gets merged. `SIMPLY_CICD_DRY_RUN` is shared with `sfdx-dependabot`, so set it per job rather than for the whole pipeline.
 
+### `happy-soup sync-branches`
+
+It reads the same `SIMPLY_CICD_CI_*` variables as the deploy stages for `--ci-commit-ref-name`, `--ci-commit-sha`, `--ci-project-path`, and `--ci-pipeline-url`, plus `SIMPLY_CICD_PROJECT_ACCESS_TOKEN`, `SIMPLY_CICD_VCS_PROVIDER`, and `SIMPLY_CICD_VCS_HOST`. Its own flags share variables with `merge-release`:
+
+| Flag        | Environment variable     |
+| ----------- | ------------------------ |
+| `--wait`    | `SIMPLY_CICD_MERGE_WAIT` |
+| `--dry-run` | `SIMPLY_CICD_DRY_RUN`    |
+
 ### DevHub (build commands)
 
 The scratch-org lifecycle (`build create-scratch`/`delete-scratch`/`cleanup-scratch-orgs`/`push-scratch`/`test-scratch`/`install-dependencies` — see the [scratch org lifecycle guide](/cicd/guides/scratch-org-lifecycle/)) is the one place `simply-cicd` still authenticates on its own behalf, because a scratch org's username isn't known until it's created, so later stages (potentially in a fresh CI container) need to be able to mint a session for it on demand.

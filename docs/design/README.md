@@ -112,6 +112,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0072](0072-package-component-list-remove.md)                        | `simply package component list` and `remove`                                          | In progress                                         |
 | [0073](0073-notify-canceled-cards.md)                                | Canceled cards for the notify commands                                                | Implemented                                         |
 | [0074](0074-permissions-build-explain.md)                            | `simply permissions build --explain`; warn on untracked deciding metadata             | In progress                                         |
+| [0075](0075-happy-soup-branch-sync.md)                               | `simply cicd happy-soup sync-branches`                                                | Implemented                                         |
 
 ## Template
 

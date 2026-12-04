@@ -385,6 +385,40 @@ Two project settings matter:
 
 Missing approvals, conflicts, and unresolved threads each fail the job with a message saying what to fix. The job never approves its own merge request.
 
+### Syncing the environment branches after production
+
+Once something lands on the production branch, whether from `merge-release`, a hotfix, or a manual merge, the lower environment branches need it too. List them under `branchSync` in `config/release.json` (see [Happy-soup release branches](/cicd/guides/happy-soup-release-branches/#syncing-environment-branches)), then run [`happy-soup sync-branches`](/cicd/reference/happy-soup/) on every push to the production branch:
+
+```yaml
+workflow:
+  rules:
+    # The sync branches only carry merge requests; they shouldn't run the pipeline themselves.
+    - if: '$CI_COMMIT_BRANCH =~ /^branch-sync\//'
+      when: never
+    - when: always
+
+sync-environment-branches:
+  stage: .post
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "environment/production"'
+  script:
+    - sf simply cicd happy-soup sync-branches
+      --ci-commit-ref-name "${CI_COMMIT_REF_NAME}" --ci-commit-sha "${CI_COMMIT_SHA}"
+      --ci-project-path "${CI_PROJECT_PATH}" --project-access-token "${PROJECT_ACCESS_TOKEN}"
+      --ci-pipeline-url "${CI_PIPELINE_URL}"
+```
+
+`merge-release` merges through the API, which is a push to the production branch, so this job runs after every release merge without being chained to it.
+
+For each target, the job creates `branch-sync/<target>` at `$CI_COMMIT_SHA`, opens a merge request from it into the target, waits for GitLab to decide whether it can merge (`--wait`, 10 minutes by default), and merges it without squashing. The production branch itself is never written to. Each merge is a push to the target, so the target's own pipeline then runs as usual: `environment/ldvtest`'s can deploy the synced commits to LDVTEST.
+
+A target that can't merge keeps its merge request open, and the job fails after trying the rest, listing what's stuck:
+
+- **A conflict:** merge the target into `branch-sync/<target>`, resolve it there, and merge the merge request. Don't rebase the sync branch, which copies production's commits onto the target as new ones. A project set to fast-forward or semi-linear merges can't take these merges at all.
+- **Approvals, required pipelines, or unresolved threads:** sort them out, then merge the merge request, or retry the job. The job never approves its own merge requests.
+
+Retrying the job, or the next push to production, picks an open sync merge request up again rather than opening another. The token needs `api` scope here too, and must be allowed to merge into each target branch.
+
 ## Retrying and resuming
 
 Each `.deploy-*`/`.happy-soup-*` template's `START_FROM` variable maps to `--start-from`, letting you manually restart a specific stage from a specific point without editing the pipeline — see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) for exactly how `DEPLOY_PROGRESS.json` resume semantics work. `DEPLOY_PROGRESS.json` itself needs to be a CI artifact passed between stage jobs (as shown above) since each job runs in a fresh checkout.

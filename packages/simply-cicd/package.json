@@ -51,7 +51,7 @@
             "description": "Commands for Salesforce CI/CD pipelines",
             "subtopics": {
               "happy-soup": {
-                "description": "Developer commands for managing a happy-soup repository's release branches"
+                "description": "Commands for managing a happy-soup repository's release and environment branches"
               }
             }
           }
@@ -65,7 +65,7 @@
     "@salesforce/core": "^8.30.0",
     "@salesforce/sf-plugins-core": "^12.2.16",
     "@salesforce/ts-types": "^2.0.12",
-    "@simplysf/simply-cicd-core": "^0.20.0",
+    "@simplysf/simply-cicd-core": "^0.21.0",
     "@simplysf/simply-plugin-kit": "workspace:^1.4.1"
   },
   "devDependencies": {
