@@ -471,8 +471,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-package-core':
-        specifier: ^0.7.0
-        version: 0.7.0(supports-color@8.1.1)
+        specifier: ^0.7.2
+        version: 0.7.2(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2851,12 +2851,12 @@ packages:
     resolution: {integrity: sha512-FNHRw1YF0yl1poGn9RDCCCpaqniJjQUXZM3UrybPHv5aaEMEi7TppmgsBd/ePipG8siAPDpq+ipylhhtkKCV4g==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-package-core@0.7.0':
-    resolution: {integrity: sha512-Kn91krUEHOyGASn4lHGpH37Ras0YNI1pl9wD1DYFLDxl52Dw62rBlnHvqNmxOH/he8Q/1825wiM3cgpM2E5eew==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-package-core@0.7.1':
     resolution: {integrity: sha512-eKfgCtyasK+4CNAogLV1nTJ5GDlWynEdTt2AsWHf1d92sIQrkHaFVSzyWN59Rj42sboAFm65yN+MmYVA9/CyBA==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-package-core@0.7.2':
+    resolution: {integrity: sha512-pUbV3ccd8ElB+BLlThNlMaDzxl5LXIeTZul0YudZMc7oN0E4c3hjUZ767mVew3sS/ROkx4pCcWXWelqsWLR/Lg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-permissions-core@0.11.0':
@@ -10733,17 +10733,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-package-core@0.7.0(supports-color@8.1.1)':
+  '@simplysf/simply-package-core@0.7.1(supports-color@8.1.1)':
     dependencies:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.12.0
+      '@simplysf/simply-core': 1.13.0
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-package-core@0.7.1(supports-color@8.1.1)':
+  '@simplysf/simply-package-core@0.7.2(supports-color@8.1.1)':
     dependencies:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
