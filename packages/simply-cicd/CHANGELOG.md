@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.34.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.33.0...%40simplysf%2Fsimply-cicd%400.34.0) (2026-12-04)
+
+### Features
+
+- **simply-cicd:** add `happy-soup sync-branches` ([#179](https://github.com/SimplySF/simply-plugins/issues/179)) ([0cd1112](https://github.com/SimplySF/simply-plugins/commit/0cd11128cccb2fc26c4907647d2282f1e532e1a3))
+
 # [0.33.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.32.0...%40simplysf%2Fsimply-cicd%400.33.0) (2026-12-03)
 
 ### Features
