@@ -20,6 +20,7 @@ Or install only the plugin(s) you need — each one works standalone:
 
 ```sh
 sf plugins install @simplysf/simply-aep
+sf plugins install @simplysf/simply-analytics
 sf plugins install @simplysf/simply-apex
 sf plugins install @simplysf/simply-cicd
 sf plugins install @simplysf/simply-community

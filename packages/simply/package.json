@@ -56,6 +56,7 @@
     "flexibleTaxonomy": true,
     "plugins": [
       "@simplysf/simply-aep",
+      "@simplysf/simply-analytics",
       "@simplysf/simply-apex",
       "@simplysf/simply-community",
       "@simplysf/simply-data",
@@ -77,6 +78,7 @@
   "dependencies": {
     "@oclif/core": "^4.11.2",
     "@simplysf/simply-aep": "workspace:^0.17.11",
+    "@simplysf/simply-analytics": "workspace:^0.1.0",
     "@simplysf/simply-apex": "workspace:^2.0.10",
     "@simplysf/simply-community": "workspace:^0.7.11",
     "@simplysf/simply-data": "workspace:^3.0.13",
@@ -129,6 +131,7 @@
       "dependencies": [
         "compile",
         "../simply-aep:compile",
+        "../simply-analytics:compile",
         "../simply-apex:compile",
         "../simply-community:compile",
         "../simply-data:compile",

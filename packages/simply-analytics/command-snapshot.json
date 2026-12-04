@@ -1,0 +1,10 @@
+[
+  {
+    "alias": [],
+    "command": "simply:analytics:report:soql",
+    "flagAliases": [],
+    "flagChars": ["f", "o", "r"],
+    "flags": ["aggregate", "api-version", "file", "flags-dir", "json", "output-file", "report", "strict", "target-org"],
+    "plugin": "@simplysf/simply-analytics"
+  }
+]

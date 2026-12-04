@@ -110,6 +110,9 @@ importers:
       '@simplysf/simply-aep':
         specifier: workspace:^0.17.11
         version: link:../simply-aep
+      '@simplysf/simply-analytics':
+        specifier: workspace:^0.1.0
+        version: link:../simply-analytics
       '@simplysf/simply-apex':
         specifier: workspace:^2.0.10
         version: link:../simply-apex
@@ -184,6 +187,37 @@ importers:
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
+      '@vitest/coverage-v8':
+        specifier: ^4.1.12
+        version: 4.1.12(vitest@4.1.12)
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.3.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+
+  packages/simply-analytics:
+    dependencies:
+      '@oclif/core':
+        specifier: ^4.11.2
+        version: 4.14.0
+      '@salesforce/core':
+        specifier: ^8.30.0
+        version: 8.32.6
+      '@salesforce/sf-plugins-core':
+        specifier: ^12.2.16
+        version: 12.2.28(@types/node@26.6.6)
+      '@simplysf/simply-analytics-core':
+        specifier: ^0.2.0
+        version: 0.2.0
+      '@simplysf/simply-plugin-kit':
+        specifier: workspace:^1.4.1
+        version: link:../simply-plugin-kit
+    devDependencies:
+      '@oclif/plugin-command-snapshot':
+        specifier: ^5.4.0
+        version: 5.4.0
+      '@salesforce/plugin-command-reference':
+        specifier: ^3.1.134
+        version: 3.1.134(@types/node@26.6.6)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -2751,6 +2785,10 @@ packages:
 
   '@simplysf/simply-aep-core@0.15.3':
     resolution: {integrity: sha512-2B7ZD3Gm+8nAaB2WWp1AMK+4RdOgAGeMSSp6b37VYWGJZk3Rg0W2hmlVcug6M4rtMfVOlD0fSf7mZqim/zmukw==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-analytics-core@0.2.0':
+    resolution: {integrity: sha512-gXG51MItrCFk0xM36zIDJr7mZ2caR/vBcj0Yh+d13Hd6aIXYtocniWdvkb2sUZDrAvsvjaHZa8KubPUgpFC8Eg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-apex-core@0.4.14':
@@ -10549,6 +10587,12 @@ snapshots:
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
+
+  '@simplysf/simply-analytics-core@0.2.0':
+    dependencies:
+      '@salesforce/core': 8.32.6
+      '@simplysf/simply-core': 1.13.0
+      fast-xml-parser: 5.12.1
 
   '@simplysf/simply-apex-core@0.4.14(supports-color@8.1.1)':
     dependencies:

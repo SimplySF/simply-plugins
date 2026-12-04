@@ -35,6 +35,10 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     Generate Apex Enterprise Patterns classes (domains, selectors, services, units of work) and manage AT4DX bindings.
     [See the AEP commands](/plugins/simply-aep/).
   </Card>
+  <Card title="Analytics" icon="list-format">
+    Convert a Salesforce report, from source or an org, into the SOQL query for the same records. [See the Analytics
+    commands](/plugins/simply-analytics/).
+  </Card>
   <Card title="Apex" icon="rocket">
     Execute anonymous Apex, purge debug logs, and manage trace flags. [See the Apex commands](/plugins/simply-apex/).
   </Card>
@@ -124,6 +128,7 @@ sf plugins install @simplysf/simply
 | Plugin                                               | What it's for                                                             |
 | ---------------------------------------------------- | ------------------------------------------------------------------------- |
 | [`simply-aep`](/plugins/simply-aep/)                 | Apex Enterprise Patterns tooling (fflib, force-di, AT4DX)                 |
+| [`simply-analytics`](/plugins/simply-analytics/)     | Converting a report into SOQL, from source or an org                      |
 | [`simply-apex`](/plugins/simply-apex/)               | Working with Apex                                                         |
 | [`simply-community`](/plugins/simply-community/)     | Publishing Salesforce Communities                                         |
 | [`simply-data`](/plugins/simply-data/)               | Uploading and downloading files in a Salesforce org                       |

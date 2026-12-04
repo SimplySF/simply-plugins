@@ -51,6 +51,7 @@ const compat = new FlatCompat({
 const allPackages = [
   'packages/simply',
   'packages/simply-aep',
+  'packages/simply-analytics',
   'packages/simply-aep-core',
   'packages/simply-apex',
   'packages/simply-apex-core',
