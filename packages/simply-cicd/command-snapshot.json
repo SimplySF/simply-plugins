@@ -594,6 +594,27 @@
   },
   {
     "alias": [],
+    "command": "simply:cicd:happy-soup:sync-branches",
+    "flagAliases": [],
+    "flagChars": ["c"],
+    "flags": [
+      "ci-commit-ref-name",
+      "ci-commit-sha",
+      "ci-pipeline-url",
+      "ci-project-path",
+      "config",
+      "dry-run",
+      "flags-dir",
+      "json",
+      "project-access-token",
+      "vcs-host",
+      "vcs-provider",
+      "wait"
+    ],
+    "plugin": "@simplysf/simply-cicd"
+  },
+  {
+    "alias": [],
     "command": "simply:cicd:notify:build",
     "flagAliases": [],
     "flagChars": [],

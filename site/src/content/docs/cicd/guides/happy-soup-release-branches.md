@@ -68,8 +68,25 @@ Both commands read `config/release.json` (or `release.json`), searching from the
 - `deploymentStepsTemplate` and `deploymentConfigsTemplate`: read from the base branch. A template that doesn't exist is skipped and reported.
 - `teams`: the teams `release stage` offers, each with its own `applications`. Teams and applications can also be written as records keyed by name, such as `{ "platform": { "applications": ["core"] } }`.
 - `applications`: offered for a team that doesn't list its own.
+- `branchSync`: which environment branches follow which source. See below.
 
 Pass `--config` to use another file.
+
+## Syncing environment branches
+
+Once a release merges into production, the lower environment branches don't have it until someone merges production back into each of them. [`happy-soup sync-branches`](/cicd/reference/happy-soup/) does that in the pipeline, on every push to the production branch, for the branches `branchSync` lists:
+
+```json
+{
+  "branchSync": [{ "source": "environment/production", "targets": ["environment/ldvtest", "environment/uat"] }]
+}
+```
+
+- `source` defaults to `productionBranch`, so `{ "targets": [...] }` is enough for the usual case.
+- `targets` are exact branch names, synced in the order listed.
+- A target can't be its own source or follow two sources, and the rules can't form a cycle. The commands that read the file name the rule that breaks one of these.
+
+Each target is synced through its own `branch-sync/<target>` branch and merge request, so production is never written to, and a target that can't merge keeps its merge request open for someone to finish. See [Syncing the environment branches after production](/cicd/guides/gitlab-ci-pipeline/#syncing-the-environment-branches-after-production) for the job.
 
 ## Safety
 

@@ -74,7 +74,8 @@ const CICD_GROUPS = [
     match: 'sf simply cicd happy-soup ',
     file: 'happy-soup.md',
     title: 'Happy Soup — Release Branches',
-    description: 'Command reference for the developer commands that open and stage happy-soup releases.',
+    description:
+      'Command reference for the commands that open and stage happy-soup releases, and sync environment branches.',
   },
   {
     match: 'sf simply cicd deploy project ',
