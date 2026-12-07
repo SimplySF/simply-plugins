@@ -28,6 +28,9 @@ import { manifestSelectors } from '../../../../common/manifestSelectors.js';
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-package', 'simply.package.component.remove');
 
+/** simply-package-core's own default, which it doesn't export. Ten at once removed cleanly in a scratch org. */
+const DEFAULT_CONCURRENCY = 5;
+
 export type { RemoveComponentResult, RemoveInstalledPackageComponentsResult };
 
 const STATUS_LABELS: Record<RemoveComponentResult['status'], string> = {
@@ -70,6 +73,13 @@ export default class PackageComponentRemove extends SfCommand<RemoveInstalledPac
       char: 'x',
       exists: true,
       exactlyOne: ['component', 'manifest'],
+    }),
+    concurrency: Flags.integer({
+      summary: messages.getMessage('flags.concurrency.summary'),
+      description: messages.getMessage('flags.concurrency.description'),
+      default: DEFAULT_CONCURRENCY,
+      min: 1,
+      max: 10,
     }),
     'dry-run': Flags.boolean({
       summary: messages.getMessage('flags.dry-run.summary'),
@@ -134,6 +144,7 @@ export default class PackageComponentRemove extends SfCommand<RemoveInstalledPac
       connection,
       package: plan.package.id,
       components,
+      concurrency: flags.concurrency,
       onProgress: (_result, index, total) => {
         this.spinner.status = messages.getMessage('info.progress', [index + 1, total]);
       },

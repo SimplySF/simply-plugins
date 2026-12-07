@@ -15,6 +15,7 @@
     "flags": [
       "api-version",
       "component",
+      "concurrency",
       "dry-run",
       "flags-dir",
       "json",

@@ -38,6 +38,14 @@ A package.xml that lists the components to remove.
 
 Each member of each type becomes a Type:FullName component. A "*" member is refused, and so is a manifest with no members. Can't be used with --component.
 
+# flags.concurrency.summary
+
+How many components to remove at the same time.
+
+# flags.concurrency.description
+
+Every removal uses the components page as it was loaded once, so they can run side by side, and one reload of the page then checks them all. Lower it if Setup starts refusing requests; 1 removes one component at a time.
+
 # flags.dry-run.summary
 
 Show what would be removed, without removing anything.
@@ -59,6 +67,10 @@ Remove without asking for confirmation. Required with --json or without a termin
 - Remove them in CI, without a prompt:
 
   <%= config.bin %> <%= command.id %> --target-org production --package my-core --manifest manifest/package.xml --no-prompt
+
+- Remove them two at a time:
+
+  <%= config.bin %> <%= command.id %> --target-org my-sandbox --package my-core --manifest manifest/package.xml --concurrency 2
 
 # info.resolving
 
