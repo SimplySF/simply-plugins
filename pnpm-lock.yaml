@@ -240,8 +240,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.6)
       '@simplysf/simply-apex-core':
-        specifier: ^0.4.5
-        version: 0.4.5(supports-color@8.1.1)
+        specifier: ^0.4.14
+        version: 0.4.14(supports-color@8.1.1)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
@@ -693,8 +693,8 @@ importers:
         specifier: ^0.15.3
         version: 0.15.3(supports-color@8.1.1)
       '@simplysf/simply-apex-core':
-        specifier: ^0.4.5
-        version: 0.4.5(supports-color@8.1.1)
+        specifier: ^0.4.14
+        version: 0.4.14(supports-color@8.1.1)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
@@ -2967,10 +2967,6 @@ packages:
 
   '@simplysf/simply-apex-core@0.4.14':
     resolution: {integrity: sha512-ze0dOO2xGxXg4SYhO7CrRugsKNNM1AV+Ix2t/xarqGzbVml4AD+Y5Csjoy2m8EUlwdLqNqWPtEZWBBNjKYYLtA==}
-    engines: {node: '>=22.0.0'}
-
-  '@simplysf/simply-apex-core@0.4.5':
-    resolution: {integrity: sha512-ghNZl8SnvOEFLzflw5YPTF3POBQQZeJ3eb3iJMElpaITciCb7BdF+ipl6TiHtk34NfbEUF4ldCYNGu0O4rTgeg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-cicd-core@0.21.0':
@@ -11077,17 +11073,6 @@ snapshots:
       '@salesforce/kit': 3.2.6
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core': 1.13.0
-      zod: 4.6.7
-    transitivePeerDependencies:
-      - supports-color
-
-  '@simplysf/simply-apex-core@0.4.5(supports-color@8.1.1)':
-    dependencies:
-      '@salesforce/apex-node': 8.4.39
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.7.0
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
