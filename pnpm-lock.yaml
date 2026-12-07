@@ -431,8 +431,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-flow-core':
-        specifier: ^0.2.9
-        version: 0.2.9
+        specifier: ^0.2.18
+        version: 0.2.18
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -3009,8 +3009,8 @@ packages:
     resolution: {integrity: sha512-B4OtCLjnMTtBspPRyLraE9n+Kwvu1Xj2OXHAXxkmKEWQUY8KTji+WWUdkYwzaiZdRuXziyWtDBqBWS/w7BM29A==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-flow-core@0.2.9':
-    resolution: {integrity: sha512-1M4+uxwJHZ0TvZOMAu70gtJIDASRFql9Cv7IcTTNKqmGT97gOPYLxm+A4VicNjN3dRP4PMVe2dnNImrcDVwbjw==}
+  '@simplysf/simply-flow-core@0.2.18':
+    resolution: {integrity: sha512-pggi92IN6P1QOLHTY/N4K3xlXZLBtVQWdQyUtEkzTiPmock1l1o8zj3am/nfiyycJh6DGQbahW4rWFb3iklolA==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-gitlab-core@0.13.0':
@@ -5146,6 +5146,10 @@ packages:
     resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
     engines: {node: 18 || 20 || >=22}
 
+  glob@14.0.7:
+    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+    engines: {node: 18 || 20 || >=22}
+
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
@@ -6896,6 +6900,10 @@ packages:
 
   path-scurry@3.0.0:
     resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
+    engines: {node: 18 || 20 || >=22}
+
+  path-scurry@3.0.3:
+    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
 
   path-to-regexp@6.3.0:
@@ -11163,11 +11171,11 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
 
-  '@simplysf/simply-flow-core@0.2.9':
+  '@simplysf/simply-flow-core@0.2.18':
     dependencies:
       '@salesforce/core': 8.32.6
-      '@simplysf/simply-core': 1.10.0
-      glob: 13.0.7
+      '@simplysf/simply-core': 1.13.0
+      glob: 14.0.7
 
   '@simplysf/simply-gitlab-core@0.13.0': {}
 
@@ -13570,6 +13578,12 @@ snapshots:
       minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
+
+  glob@14.0.7:
+    dependencies:
+      minimatch: 11.0.10
+      minipass: 7.1.3
+      path-scurry: 3.0.3
 
   glob@7.2.3:
     dependencies:
@@ -15976,7 +15990,12 @@ snapshots:
 
   path-scurry@3.0.0:
     dependencies:
-      lru-cache: 11.5.3
+      lru-cache: 11.5.4
+      minipass: 7.1.3
+
+  path-scurry@3.0.3:
+    dependencies:
+      lru-cache: 11.5.4
       minipass: 7.1.3
 
   path-to-regexp@6.3.0: {}
