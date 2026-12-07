@@ -124,6 +124,10 @@ DESCRIPTION
   Removing a custom object doesn't remove its fields, validation rules, or list views from the package. Name them too,
   or run "sf simply package component list" afterwards to check what's left.
 
+  While the components are removed, a progress bar shows how many removals have been sent; the page is then reloaded to
+  verify them. Without a terminal, or with --json, a progress line is written to stderr instead, at most every 10
+  seconds, so a long run in CI still shows it's moving.
+
   The command asks for confirmation only in a terminal. With --json, or when there is no terminal (as in CI), pass
   --no-prompt, or the command stops without removing anything.
 
