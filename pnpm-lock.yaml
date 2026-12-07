@@ -108,43 +108,43 @@ importers:
         specifier: ^4.11.2
         version: 4.14.0
       '@simplysf/simply-aep':
-        specifier: workspace:^0.17.11
+        specifier: workspace:^0.17.12
         version: link:../simply-aep
       '@simplysf/simply-analytics':
-        specifier: workspace:^0.2.0
+        specifier: workspace:^0.2.1
         version: link:../simply-analytics
       '@simplysf/simply-apex':
-        specifier: workspace:^2.0.10
+        specifier: workspace:^2.0.11
         version: link:../simply-apex
       '@simplysf/simply-community':
-        specifier: workspace:^0.7.11
+        specifier: workspace:^0.7.12
         version: link:../simply-community
       '@simplysf/simply-data':
-        specifier: workspace:^3.0.13
+        specifier: workspace:^3.0.14
         version: link:../simply-data
       '@simplysf/simply-document':
-        specifier: workspace:^0.6.3
+        specifier: workspace:^0.6.4
         version: link:../simply-document
       '@simplysf/simply-flow':
-        specifier: workspace:^0.5.12
+        specifier: workspace:^0.5.13
         version: link:../simply-flow
       '@simplysf/simply-package':
-        specifier: workspace:^4.4.0
+        specifier: workspace:^4.4.1
         version: link:../simply-package
       '@simplysf/simply-permissions':
-        specifier: workspace:^5.1.0
+        specifier: workspace:^5.1.1
         version: link:../simply-permissions
       '@simplysf/simply-project':
-        specifier: workspace:^1.9.2
+        specifier: workspace:^1.9.3
         version: link:../simply-project
       '@simplysf/simply-schema':
-        specifier: workspace:^0.4.6
+        specifier: workspace:^0.4.7
         version: link:../simply-schema
       '@simplysf/simply-settings':
-        specifier: workspace:^0.3.12
+        specifier: workspace:^0.3.13
         version: link:../simply-settings
       '@simplysf/simply-sobject':
-        specifier: workspace:^2.1.7
+        specifier: workspace:^2.1.8
         version: link:../simply-sobject
       debug:
         specifier: ^4.4.3
@@ -11649,7 +11649,7 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
