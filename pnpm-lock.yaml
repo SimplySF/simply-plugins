@@ -471,8 +471,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-package-core':
-        specifier: ^0.7.2
-        version: 0.7.2(supports-color@8.1.1)
+        specifier: ^0.8.0
+        version: 0.8.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2993,6 +2993,10 @@ packages:
     resolution: {integrity: sha512-3gAuQHE5Bb/vyzUmWE+qCJn65R8pAtePRLyjkKPEzcMIywRdTKTb1BO69NfbEs1GTWn3KvSxSqDbAW5JrKQNhg==}
     engines: {node: '>=22.0.0'}
 
+  '@simplysf/simply-core@1.13.2':
+    resolution: {integrity: sha512-WaNwfmXnh2ERBYgKVYIrAY5YHRdkcZK6JwoMWjWXaNllSQ628zf9RIQFUJoP8xbL5YGsolHxggS5AB+psy3QXQ==}
+    engines: {node: '>=22.0.0'}
+
   '@simplysf/simply-core@1.7.0':
     resolution: {integrity: sha512-/y+Vm2SAS+K/BAm1HKRnUnzrhJI9ikO4zkxjOR9tVcI7hNPozQv3v1wyaC55YxSNR72m1VjsEch5wPy8qUi9wQ==}
     engines: {node: '>=22.0.0'}
@@ -3029,8 +3033,8 @@ packages:
     resolution: {integrity: sha512-eKfgCtyasK+4CNAogLV1nTJ5GDlWynEdTt2AsWHf1d92sIQrkHaFVSzyWN59Rj42sboAFm65yN+MmYVA9/CyBA==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-package-core@0.7.2':
-    resolution: {integrity: sha512-pUbV3ccd8ElB+BLlThNlMaDzxl5LXIeTZul0YudZMc7oN0E4c3hjUZ767mVew3sS/ROkx4pCcWXWelqsWLR/Lg==}
+  '@simplysf/simply-package-core@0.8.0':
+    resolution: {integrity: sha512-IZFRP1ZiOJyA6yeeo9FJlNs6UfJn7sWLsNfFKz5zYSn2SfjyYkWmELb17zc2MoFa8nU2Y5krozFgfN8ZF1fdpw==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-permissions-core@0.11.0':
@@ -11139,6 +11143,18 @@ snapshots:
       undici: 8.13.1
       zod: 4.6.7
 
+  '@simplysf/simply-core@1.13.2':
+    dependencies:
+      '@jsforce/jsforce-node': 3.13.4
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@simplysf/simply-gitlab-core': 0.15.0
+      csv-parse: 7.0.3
+      csv-stringify: 6.9.0
+      fast-xml-parser: 5.12.1
+      undici: 8.14.1
+      zod: 4.6.7
+
   '@simplysf/simply-core@1.7.0':
     dependencies:
       '@jsforce/jsforce-node': 3.13.1
@@ -11201,12 +11217,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-package-core@0.7.2(supports-color@8.1.1)':
+  '@simplysf/simply-package-core@0.8.0(supports-color@8.1.1)':
     dependencies:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.13.0
+      '@simplysf/simply-core': 1.13.2
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
