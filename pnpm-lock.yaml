@@ -126,7 +126,7 @@ importers:
         specifier: workspace:^0.6.4
         version: link:../simply-document
       '@simplysf/simply-flow':
-        specifier: workspace:^0.5.13
+        specifier: workspace:^0.5.14
         version: link:../simply-flow
       '@simplysf/simply-package':
         specifier: workspace:^4.4.1
