@@ -27,7 +27,7 @@ library:
 ```
 sf simply package component list   --target-org <org> --package <pkg>
 sf simply package component remove --target-org <org> --package <pkg>
-    (--component <Type:FullName|id> ... | --manifest package.xml) [--dry-run] [--no-prompt]
+    (--component <Type:FullName|id> ... | --manifest package.xml) [--concurrency <n>] [--dry-run] [--no-prompt]
 ```
 
 The name `component` (not `installed component`) was decided in core's 0069.
@@ -60,6 +60,7 @@ here. A header line names the package and its `0A3` ID.
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-c, --component` | `Type:FullName` with a case-sensitive Metadata API type, as in `package.xml` (`CustomField:Account.Region__c`), or a 15- or 18-character record ID. Repeatable. Exclusive with `--manifest`. |
 | `-x, --manifest`  | A `package.xml`. Each `<types>` `<name>` and `<members>` pair becomes a `Type:FullName` selector. Exclusive with `--component`.                                                              |
+| `--concurrency`   | How many Remove requests run at once, 1 to 10. Default 5, the library's default (core 0069). Passed to the real run only; the dry run removes nothing.                                       |
 | `--dry-run`       | Resolve everything and report what would be removed, without removing anything.                                                                                                              |
 | `--no-prompt`     | Remove without asking for confirmation.                                                                                                                                                      |
 

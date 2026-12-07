@@ -152,6 +152,35 @@ describe('simply package component remove', () => {
     expect(confirmStub.called).to.equal(false);
   });
 
+  it('removes 5 at a time by default, and passes --concurrency to the real run', async () => {
+    const plan: RemoveInstalledPackageComponentsResult['results'] = [
+      { selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' },
+    ];
+    libraryAnswers(plan, [{ ...plan[0], status: 'removed' }]);
+
+    await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService', '--no-prompt']);
+    expect(calls()[1].concurrency).to.equal(5);
+
+    vi.mocked(removeInstalledPackageComponents).mockClear();
+    await PackageComponentRemove.run([
+      ...base(),
+      '--component',
+      'ApexClass:AccountsService',
+      '--no-prompt',
+      '--concurrency',
+      '2',
+    ]);
+    expect(calls()[1].concurrency).to.equal(2);
+  });
+
+  it('refuses a --concurrency outside 1 to 10', async () => {
+    const run = async (value: string): Promise<unknown> =>
+      PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService', '--concurrency', value]);
+    await expect(run('0')).rejects.toThrow(/greater than or equal to 1/);
+    await expect(run('11')).rejects.toThrow(/less than or equal to 10/);
+    expect(calls()).to.have.lengthOf(0);
+  });
+
   it('sets a non-zero exit code when a removal fails', async () => {
     libraryAnswers(
       [{ selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' }],
