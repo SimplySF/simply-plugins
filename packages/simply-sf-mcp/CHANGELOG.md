@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.2.7](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-sf-mcp%400.2.6...%40simplysf%2Fsimply-sf-mcp%400.2.7) (2026-12-07)
+
+### Bug Fixes
+
+- **deps:** bump @simplysf/simply-apex-core from 0.4.5 to 0.4.14 ([#186](https://github.com/SimplySF/simply-plugins/issues/186)) ([a937b0f](https://github.com/SimplySF/simply-plugins/commit/a937b0f9f3d9865881937d4c8b076d5b05e78587))
+
 ## [0.2.6](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-sf-mcp%400.2.5...%40simplysf%2Fsimply-sf-mcp%400.2.6) (2026-11-12)
 
 **Note:** Version bump only for package @simplysf/simply-sf-mcp
