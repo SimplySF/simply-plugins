@@ -114,7 +114,7 @@ importers:
         specifier: workspace:^0.2.1
         version: link:../simply-analytics
       '@simplysf/simply-apex':
-        specifier: workspace:^2.0.11
+        specifier: workspace:^2.0.12
         version: link:../simply-apex
       '@simplysf/simply-community':
         specifier: workspace:^0.7.12
