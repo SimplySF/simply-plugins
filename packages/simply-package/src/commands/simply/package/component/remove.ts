@@ -15,6 +15,8 @@
  */
 
 import fs from 'node:fs/promises';
+import os from 'node:os';
+import { Env } from '@salesforce/kit';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 import { confirm, requireConnection, targetOrgFlags } from '@simplysf/simply-plugin-kit';
@@ -28,7 +30,24 @@ import { manifestSelectors } from '../../../../common/manifestSelectors.js';
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-package', 'simply.package.component.remove');
 
+/** simply-package-core's own default, which it doesn't export. Ten at once removed cleanly in a scratch org. */
+const DEFAULT_CONCURRENCY = 5;
+
 export type { RemoveComponentResult, RemoveInstalledPackageComponentsResult };
+
+/** Without a terminal, how often at most a progress line is printed while the removals run. */
+const PROGRESS_LINE_INTERVAL_MS = 10_000;
+
+type RemovalProgress = {
+  /** `sent` of `total` Remove requests have returned (simply-package-core's `onRemoveSent`). */
+  sent: (sent: number, total: number) => void;
+  /** The removal is over, or failed: clear whatever is still on screen. */
+  stop: () => void;
+};
+
+const writeLine = (line: string): void => {
+  process.stderr.write(`${line}${os.EOL}`);
+};
 
 const STATUS_LABELS: Record<RemoveComponentResult['status'], string> = {
   removed: 'Removed',
@@ -70,6 +89,13 @@ export default class PackageComponentRemove extends SfCommand<RemoveInstalledPac
       char: 'x',
       exists: true,
       exactlyOne: ['component', 'manifest'],
+    }),
+    concurrency: Flags.integer({
+      summary: messages.getMessage('flags.concurrency.summary'),
+      description: messages.getMessage('flags.concurrency.description'),
+      default: DEFAULT_CONCURRENCY,
+      min: 1,
+      max: 10,
     }),
     'dry-run': Flags.boolean({
       summary: messages.getMessage('flags.dry-run.summary'),
@@ -129,16 +155,19 @@ export default class PackageComponentRemove extends SfCommand<RemoveInstalledPac
       return plan;
     }
 
-    this.spinner.start(messages.getMessage('info.removing', [toRemove]));
-    const result = await removeInstalledPackageComponents({
-      connection,
-      package: plan.package.id,
-      components,
-      onProgress: (_result, index, total) => {
-        this.spinner.status = messages.getMessage('info.progress', [index + 1, total]);
-      },
-    });
-    this.spinner.stop();
+    const progress = this.removalProgress(toRemove);
+    let result: RemoveInstalledPackageComponentsResult;
+    try {
+      result = await removeInstalledPackageComponents({
+        connection,
+        package: plan.package.id,
+        components,
+        concurrency: flags.concurrency,
+        onRemoveSent: (sent, total) => progress.sent(sent, total),
+      });
+    } finally {
+      progress.stop();
+    }
 
     this.showResults(result.results);
     const count = (status: RemoveComponentResult['status']): number =>
@@ -158,6 +187,60 @@ export default class PackageComponentRemove extends SfCommand<RemoveInstalledPac
   // eslint-disable-next-line class-methods-use-this
   protected async confirmRemoval(count: number, packageName: string, org: string): Promise<boolean> {
     return confirm({ message: messages.getMessage('prompt.confirm', [count, packageName, org]), ms: 60_000 });
+  }
+
+  /**
+   * Shows the removal's progress. In a terminal: a progress bar that advances as each Remove request
+   * returns, then a spinner while the reload verifies them. Otherwise (CI, `--json`, or
+   * `SF_USE_PROGRESS_BAR=false`): a plain line on stderr at most every 10 seconds and when the last
+   * request returns. These are written to stderr directly, because the command's own loggers are
+   * silent under `--json`, and a long CI run should still show it's moving. Stdout stays pure JSON.
+   */
+  private removalProgress(planned: number): RemovalProgress {
+    const useBar =
+      Boolean(process.stdin.isTTY) && !this.jsonEnabled() && new Env().getBoolean('SF_USE_PROGRESS_BAR', true);
+    let verifying = false;
+    const startVerifying = (): void => {
+      verifying = true;
+      if (useBar) {
+        this.progress.finish();
+        this.spinner.start(messages.getMessage('info.verifying'));
+      } else {
+        writeLine(messages.getMessage('info.verifying'));
+      }
+    };
+
+    if (useBar) {
+      this.progress.start(
+        planned,
+        {},
+        { title: messages.getMessage('info.progressTitle'), format: '%s | {bar} | {value}/{total}' },
+      );
+      return {
+        sent: (sent, total): void => {
+          this.progress.setTotal(total);
+          this.progress.update(sent);
+          if (sent === total) startVerifying();
+        },
+        stop: (): void => {
+          if (verifying) this.spinner.stop();
+          else this.progress.stop();
+        },
+      };
+    }
+
+    writeLine(messages.getMessage('info.removing', [planned]));
+    let lastLine = Date.now();
+    return {
+      sent: (sent, total): void => {
+        if (sent === total || Date.now() - lastLine >= PROGRESS_LINE_INTERVAL_MS) {
+          writeLine(messages.getMessage('info.progress', [sent, total]));
+          lastLine = Date.now();
+        }
+        if (sent === total) startVerifying();
+      },
+      stop: (): void => {},
+    };
   }
 
   private showResults(results: RemoveComponentResult[]): void {

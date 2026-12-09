@@ -1,7 +1,7 @@
 {
   "name": "@simplysf/simply-permissions",
   "description": "Utilities for working with permissions",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "author": "@ClayChipps",
   "homepage": "https://github.com/SimplySF/simply-plugins",
   "bugs": "https://github.com/SimplySF/simply-plugins/issues",
@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",
-    "@salesforce/plugin-command-reference": "^3.1.134",
+    "@salesforce/plugin-command-reference": "^3.1.163",
     "@vitest/coverage-v8": "^4.1.12",
     "vitest": "^4.1.12"
   },

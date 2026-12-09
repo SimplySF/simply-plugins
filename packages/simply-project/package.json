@@ -1,7 +1,7 @@
 {
   "name": "@simplysf/simply-project",
   "description": "Utilities for working with Salesforce projects",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "author": "@ClayChipps",
   "homepage": "https://github.com/SimplySF/simply-plugins",
   "bugs": "https://github.com/SimplySF/simply-plugins/issues",
@@ -75,7 +75,7 @@
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",
-    "@salesforce/plugin-command-reference": "^3.1.134",
+    "@salesforce/plugin-command-reference": "^3.1.163",
     "@vitest/coverage-v8": "^4.1.12",
     "vitest": "^4.1.12"
   },

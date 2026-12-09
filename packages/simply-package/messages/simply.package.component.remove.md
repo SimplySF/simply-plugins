@@ -12,6 +12,8 @@ Every component is looked up before anything is removed, so one that doesn't exi
 
 Removing a custom object doesn't remove its fields, validation rules, or list views from the package. Name them too, or run "sf simply package component list" afterwards to check what's left.
 
+While the components are removed, a progress bar shows how many removals have been sent; the page is then reloaded to verify them. Without a terminal, or with --json, a progress line is written to stderr instead, at most every 10 seconds, so a long run in CI still shows it's moving.
+
 The command asks for confirmation only in a terminal. With --json, or when there is no terminal (as in CI), pass --no-prompt, or the command stops without removing anything.
 
 # flags.package.summary
@@ -38,6 +40,14 @@ A package.xml that lists the components to remove.
 
 Each member of each type becomes a Type:FullName component. A "*" member is refused, and so is a manifest with no members. Can't be used with --component.
 
+# flags.concurrency.summary
+
+How many components to remove at the same time.
+
+# flags.concurrency.description
+
+Every removal uses the components page as it was loaded once, so they can run side by side, and one reload of the page then checks them all. Lower it if Setup starts refusing requests; 1 removes one component at a time.
+
 # flags.dry-run.summary
 
 Show what would be removed, without removing anything.
@@ -59,6 +69,10 @@ Remove without asking for confirmation. Required with --json or without a termin
 - Remove them in CI, without a prompt:
 
   <%= config.bin %> <%= command.id %> --target-org production --package my-core --manifest manifest/package.xml --no-prompt
+
+- Remove them two at a time:
+
+  <%= config.bin %> <%= command.id %> --target-org my-sandbox --package my-core --manifest manifest/package.xml --concurrency 2
 
 # info.resolving
 
@@ -84,9 +98,17 @@ Cancelled. Nothing was removed.
 
 Removing %s components
 
+# info.progressTitle
+
+Removing components
+
 # info.progress
 
-%s of %s done
+Sent %s of %s removals.
+
+# info.verifying
+
+Verifying removals
 
 # info.summary
 

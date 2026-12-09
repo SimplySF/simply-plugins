@@ -27,7 +27,7 @@ library:
 ```
 sf simply package component list   --target-org <org> --package <pkg>
 sf simply package component remove --target-org <org> --package <pkg>
-    (--component <Type:FullName|id> ... | --manifest package.xml) [--dry-run] [--no-prompt]
+    (--component <Type:FullName|id> ... | --manifest package.xml) [--concurrency <n>] [--dry-run] [--no-prompt]
 ```
 
 The name `component` (not `installed component`) was decided in core's 0069.
@@ -60,6 +60,7 @@ here. A header line names the package and its `0A3` ID.
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `-c, --component` | `Type:FullName` with a case-sensitive Metadata API type, as in `package.xml` (`CustomField:Account.Region__c`), or a 15- or 18-character record ID. Repeatable. Exclusive with `--manifest`. |
 | `-x, --manifest`  | A `package.xml`. Each `<types>` `<name>` and `<members>` pair becomes a `Type:FullName` selector. Exclusive with `--component`.                                                              |
+| `--concurrency`   | How many Remove requests run at once, 1 to 10. Default 5, the library's default (core 0069). Passed to the real run only; the dry run removes nothing.                                       |
 | `--dry-run`       | Resolve everything and report what would be removed, without removing anything.                                                                                                              |
 | `--no-prompt`     | Remove without asking for confirmation.                                                                                                                                                      |
 
@@ -79,8 +80,26 @@ no-op, because it almost always means the wrong file. `<version>` is ignored.
 4. With `--dry-run`, stop there. If nothing is `would-remove`, say so and stop.
 5. Otherwise confirm: `Remove N components from <package> in <org>? They stay in the org.` Default
    no. A declined prompt ends the run with no changes and exit code 0.
-6. Run the library again without `dryRun`. A spinner shows `Removing i of N`. Print the results
-   table, then a summary line: removed, not in package, failed.
+6. Run the library again without `dryRun`, showing progress (below). Print the results table, then
+   a summary line: removed, not in package, failed.
+
+**Progress.** The library sends every Remove request first, `--concurrency` at a time, and then
+reloads the page once to verify them all (core 0069). Results, and so its `onProgress`, only
+arrive after that reload, so a counter driven by `onProgress` sat still for the whole run and then
+jumped to the end. The command follows core's `onRemoveSent(sent, total)` instead, which fires as
+each Remove request returns:
+
+- In a terminal: sf-plugins-core's progress bar, `Removing components | ████░░░░ | 12/21`, then a
+  `Verifying removals` spinner for the reload (and any retries).
+- Without a terminal, with `--json`, or with `SF_USE_PROGRESS_BAR=false`: plain lines on stderr,
+  `Removing 21 components`, then `Sent 12 of 21 removals.` at most every 10 seconds and once all
+  are sent, then `Verifying removals`. The bar can't be used here: sf-plugins-core turns it off
+  under `--json`, and without a terminal it reprints the bar glyphs every 2 seconds. The lines are
+  written to `process.stderr` directly, because the command's loggers are silent under `--json`.
+  A CI run with `--json` still shows it's moving, and stdout stays pure JSON.
+
+The lines say "sent", not "removed": a request that returned isn't a removal that worked until the
+reload confirms it, and the results table reports that.
 
 **Prompting.** The prompt runs only in a terminal, and never with `--json`, the same rule as
 `happy-soup release create`. Removal can't be undone from the CLI, so a run that can't prompt and
@@ -140,6 +159,8 @@ tests for the page and the HTTP replay:
 - `remove` without a terminal and without `--no-prompt`: error naming `--no-prompt`, and no
   removal call.
 - `remove` with a `failed` result: `process.exitCode` is 1.
+- Progress: in a terminal the bar follows `onRemoveSent` and the spinner then verifies; without a
+  terminal the progress lines go to stderr, throttled to one every 10 seconds plus the last.
 - Neither or both of `--component` and `--manifest`: flag error.
 - `manifestSelectors`: several types, a single `<types>` and a single `<members>`, a `*` member,
   an empty manifest.

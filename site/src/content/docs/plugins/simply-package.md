@@ -67,7 +67,7 @@ Remove components from a package installed in an org, without deleting them from
 ```
 USAGE
   $ sf simply package component remove -o <value> -p <value> [--json] [--flags-dir <value>] [--api-version <value>] [-c <value>...]
-    [-x <value>] [--dry-run] [--no-prompt]
+    [-x <value>] [--concurrency <value>] [--dry-run] [--no-prompt]
 
 FLAGS
   -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
@@ -77,6 +77,7 @@ FLAGS
                               subscriber package ID.
   -x, --manifest=<value>      A package.xml that lists the components to remove.
       --api-version=<value>   Override the api version used for api requests made by this command
+      --concurrency=<value>   [default: 5] How many components to remove at the same time.
       --dry-run               Show what would be removed, without removing anything.
       --no-prompt             Remove without asking for confirmation. Required with --json or without a terminal.
 
@@ -106,6 +107,10 @@ DESCRIPTION
   Removing a custom object doesn't remove its fields, validation rules, or list views from the package. Name them too,
   or run "sf simply package component list" afterwards to check what's left.
 
+  While the components are removed, a progress bar shows how many removals have been sent; the page is then reloaded to
+  verify them. Without a terminal, or with --json, a progress line is written to stderr instead, at most every 10
+  seconds, so a long run in CI still shows it's moving.
+
   The command asks for confirmation only in a terminal. With --json, or when there is no terminal (as in CI), pass
   --no-prompt, or the command stops without removing anything.
 
@@ -125,6 +130,11 @@ EXAMPLES
     $ sf simply package component remove --target-org production --package my-core --manifest manifest/package.xml \
       --no-prompt
 
+  Remove them two at a time:
+
+    $ sf simply package component remove --target-org my-sandbox --package my-core --manifest manifest/package.xml \
+      --concurrency 2
+
 FLAG DESCRIPTIONS
   -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
 
@@ -141,6 +151,11 @@ FLAG DESCRIPTIONS
 
     Each member of each type becomes a Type:FullName component. A "*" member is refused, and so is a manifest with no
     members. Can't be used with --component.
+
+  --concurrency=<value>  How many components to remove at the same time.
+
+    Every removal uses the components page as it was loaded once, so they can run side by side, and one reload of the
+    page then checks them all. Lower it if Setup starts refusing requests; 1 removes one component at a time.
 ```
 
 _See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/remove.js)_

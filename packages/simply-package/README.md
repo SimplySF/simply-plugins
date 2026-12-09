@@ -75,7 +75,7 @@ FLAG DESCRIPTIONS
     installed in the org.
 ```
 
-_See code: [lib/commands/simply/package/component/list.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/component/list.js)_
+_See code: [lib/commands/simply/package/component/list.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/component/list.js)_
 
 ## `sf simply package component remove`
 
@@ -84,7 +84,7 @@ Remove components from a package installed in an org, without deleting them from
 ```
 USAGE
   $ sf simply package component remove -o <value> -p <value> [--json] [--flags-dir <value>] [--api-version <value>] [-c <value>...]
-    [-x <value>] [--dry-run] [--no-prompt]
+    [-x <value>] [--concurrency <value>] [--dry-run] [--no-prompt]
 
 FLAGS
   -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
@@ -94,6 +94,7 @@ FLAGS
                               subscriber package ID.
   -x, --manifest=<value>      A package.xml that lists the components to remove.
       --api-version=<value>   Override the api version used for api requests made by this command
+      --concurrency=<value>   [default: 5] How many components to remove at the same time.
       --dry-run               Show what would be removed, without removing anything.
       --no-prompt             Remove without asking for confirmation. Required with --json or without a terminal.
 
@@ -123,6 +124,10 @@ DESCRIPTION
   Removing a custom object doesn't remove its fields, validation rules, or list views from the package. Name them too,
   or run "sf simply package component list" afterwards to check what's left.
 
+  While the components are removed, a progress bar shows how many removals have been sent; the page is then reloaded to
+  verify them. Without a terminal, or with --json, a progress line is written to stderr instead, at most every 10
+  seconds, so a long run in CI still shows it's moving.
+
   The command asks for confirmation only in a terminal. With --json, or when there is no terminal (as in CI), pass
   --no-prompt, or the command stops without removing anything.
 
@@ -142,6 +147,11 @@ EXAMPLES
     $ sf simply package component remove --target-org production --package my-core --manifest manifest/package.xml \
       --no-prompt
 
+  Remove them two at a time:
+
+    $ sf simply package component remove --target-org my-sandbox --package my-core --manifest manifest/package.xml \
+      --concurrency 2
+
 FLAG DESCRIPTIONS
   -c, --component=<value>...  A component to remove, as Type:FullName or a record ID. Repeat the flag for more than one.
 
@@ -158,9 +168,14 @@ FLAG DESCRIPTIONS
 
     Each member of each type becomes a Type:FullName component. A "*" member is refused, and so is a manifest with no
     members. Can't be used with --component.
+
+  --concurrency=<value>  How many components to remove at the same time.
+
+    Every removal uses the components page as it was loaded once, so they can run side by side, and one reload of the
+    page then checks them all. Lower it if Setup starts refusing requests; 1 removes one component at a time.
 ```
 
-_See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/component/remove.js)_
+_See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/component/remove.js)_
 
 ## `sf simply package dependencies clone`
 
@@ -250,7 +265,7 @@ FLAG DESCRIPTIONS
     can't check out an arbitrary commit.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
+_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
 
 ## `sf simply package dependencies install`
 
@@ -384,7 +399,7 @@ FLAG DESCRIPTIONS
     Packages not listed here use --retry-attempts.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
+_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
 
 ## `sf simply package dependencies manage`
 
@@ -443,7 +458,7 @@ FLAG DESCRIPTIONS
     version without interactive prompts. Mutually exclusive with --update-to-latest.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
+_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
 
 ## `sf simply package version cleanup`
 
@@ -500,7 +515,7 @@ FLAG DESCRIPTIONS
     that does not match any of the given selectors is deleted. Mutually exclusive with --selector.
 ```
 
-_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
+_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
 
 ## `sf simply package version get`
 
@@ -560,7 +575,7 @@ FLAG DESCRIPTIONS
     "test-package@0.1.0+2", pass "test-package".
 ```
 
-_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.3.1/packages/simply-package/lib/commands/simply/package/version/get.js)_
+_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.5.0/packages/simply-package/lib/commands/simply/package/version/get.js)_
 <!-- commandsstop -->
 
 ## Configuration Files

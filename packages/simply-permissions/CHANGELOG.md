@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.0...%40simplysf%2Fsimply-permissions%405.1.1) (2026-12-07)
+
+**Note:** Version bump only for package @simplysf/simply-permissions
+
 # [5.1.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.0.11...%40simplysf%2Fsimply-permissions%405.1.0) (2026-12-02)
 
 ### Features

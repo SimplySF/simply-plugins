@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
+import { Progress, Spinner } from '@salesforce/sf-plugins-core';
 import {
   removeInstalledPackageComponents,
   type RemoveInstalledPackageComponentsOptions,
@@ -150,6 +151,107 @@ describe('simply package component remove', () => {
 
     expect(calls()).to.have.lengthOf(2);
     expect(confirmStub.called).to.equal(false);
+  });
+
+  it('removes 5 at a time by default, and passes --concurrency to the real run', async () => {
+    const plan: RemoveInstalledPackageComponentsResult['results'] = [
+      { selector: 'ApexClass:AccountsService', id: apexClass.id, status: 'would-remove' },
+    ];
+    libraryAnswers(plan, [{ ...plan[0], status: 'removed' }]);
+
+    await PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService', '--no-prompt']);
+    expect(calls()[1].concurrency).to.equal(5);
+
+    vi.mocked(removeInstalledPackageComponents).mockClear();
+    await PackageComponentRemove.run([
+      ...base(),
+      '--component',
+      'ApexClass:AccountsService',
+      '--no-prompt',
+      '--concurrency',
+      '2',
+    ]);
+    expect(calls()[1].concurrency).to.equal(2);
+  });
+
+  it('refuses a --concurrency outside 1 to 10', async () => {
+    const run = async (value: string): Promise<unknown> =>
+      PackageComponentRemove.run([...base(), '--component', 'ApexClass:AccountsService', '--concurrency', value]);
+    await expect(run('0')).rejects.toThrow(/greater than or equal to 1/);
+    await expect(run('11')).rejects.toThrow(/less than or equal to 10/);
+    expect(calls()).to.have.lengthOf(0);
+  });
+
+  describe('progress', () => {
+    const plan: RemoveInstalledPackageComponentsResult['results'] = ['A', 'B', 'C'].map((name) => ({
+      selector: `ApexClass:${name}`,
+      id: `01pxx000000000${name}`,
+      status: 'would-remove',
+    }));
+    const removeArgs = (): string[] => [
+      ...base(),
+      ...plan.flatMap(({ selector }) => ['--component', selector]),
+      '--no-prompt',
+    ];
+
+    /** The real run reports each Remove request through `onRemoveSent`, at the given times. */
+    function libraryReportsSent(times: number[], now: { value: number }): void {
+      vi.mocked(removeInstalledPackageComponents).mockImplementation(
+        async (options: RemoveInstalledPackageComponentsOptions) => {
+          if (!options.dryRun) {
+            for (const [index, time] of times.entries()) {
+              now.value = time;
+              options.onRemoveSent?.(index + 1, times.length);
+            }
+          }
+          return {
+            package: installed,
+            results: options.dryRun ? plan : plan.map((result) => ({ ...result, status: 'removed' as const })),
+          };
+        },
+      );
+    }
+
+    it('shows a progress bar that follows each Remove request in a terminal, then verifies', async () => {
+      libraryReportsSent([0, 0, 0], { value: 0 });
+      const start = $$.SANDBOX.stub(Progress.prototype, 'start');
+      const update = $$.SANDBOX.stub(Progress.prototype, 'update');
+      const finish = $$.SANDBOX.stub(Progress.prototype, 'finish');
+      const spinnerStart = $$.SANDBOX.stub(Spinner.prototype, 'start');
+      const stderr = $$.SANDBOX.spy(process.stderr, 'write');
+
+      await PackageComponentRemove.run(removeArgs());
+
+      expect(start.firstCall.args[0]).to.equal(3);
+      expect(update.args.map(([sent]) => sent)).to.deep.equal([1, 2, 3]);
+      expect(finish.calledOnce).to.equal(true);
+      expect(spinnerStart.calledWithMatch('Verifying removals')).to.equal(true);
+      expect(stderr.args.some(([text]) => String(text).includes('Sent '))).to.equal(false);
+    });
+
+    it('writes throttled progress lines to stderr without a terminal', async () => {
+      process.stdin.isTTY = false;
+      const now = { value: 0 };
+      $$.SANDBOX.stub(Date, 'now').callsFake(() => now.value);
+      // 1 s: too soon after the start; 11 s: a line; 12 s: the last request, always a line.
+      libraryReportsSent([1000, 11_000, 12_000], now);
+      const start = $$.SANDBOX.stub(Progress.prototype, 'start');
+      const lines: string[] = [];
+      $$.SANDBOX.stub(process.stderr, 'write').callsFake((text: string | Uint8Array) => {
+        lines.push(String(text).trim());
+        return true;
+      });
+
+      await PackageComponentRemove.run(removeArgs());
+
+      expect(start.called).to.equal(false);
+      expect(lines.filter((line) => /Removing|Sent|Verifying/.test(line))).to.deep.equal([
+        'Removing 3 components',
+        'Sent 2 of 3 removals.',
+        'Sent 3 of 3 removals.',
+        'Verifying removals',
+      ]);
+    });
   });
 
   it('sets a non-zero exit code when a removal fails', async () => {
