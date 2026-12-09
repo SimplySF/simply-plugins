@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.13.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.12.0...%40simplysf%2Fsimply%407.13.0) (2026-12-09)
+
+### Features
+
+- **simply-data:** data import and export with a choice of API and batch size ([#183](https://github.com/SimplySF/simply-plugins/issues/183)) ([cda0268](https://github.com/SimplySF/simply-plugins/commit/cda026868fe7c40affe741102deed62c9bf23fc8))
+
 # [7.12.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.11.3...%40simplysf%2Fsimply%407.12.0) (2026-12-09)
 
 ### Features
