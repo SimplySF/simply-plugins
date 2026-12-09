@@ -1,6 +1,27 @@
 [
   {
     "alias": [],
+    "command": "simply:data:export",
+    "flagAliases": [],
+    "flagChars": ["o", "q", "w"],
+    "flags": [
+      "all-rows",
+      "api",
+      "api-version",
+      "column-delimiter",
+      "flags-dir",
+      "json",
+      "line-ending",
+      "output-file",
+      "query",
+      "query-file",
+      "target-org",
+      "wait"
+    ],
+    "plugin": "@simplysf/simply-data"
+  },
+  {
+    "alias": [],
     "command": "simply:data:file:upload",
     "flagAliases": [],
     "flagChars": ["o"],
@@ -38,6 +59,30 @@
     "flagAliases": [],
     "flagChars": ["o"],
     "flags": ["api-version", "file-path", "flags-dir", "json", "max-api-usage", "max-parallel-jobs", "target-org"],
+    "plugin": "@simplysf/simply-data"
+  },
+  {
+    "alias": [],
+    "command": "simply:data:import",
+    "flagAliases": [],
+    "flagChars": ["f", "o", "s", "w"],
+    "flags": [
+      "api",
+      "api-version",
+      "batch-size",
+      "column-delimiter",
+      "external-id",
+      "file",
+      "flags-dir",
+      "json",
+      "max-api-usage",
+      "operation",
+      "results-dir",
+      "serial",
+      "sobject",
+      "target-org",
+      "wait"
+    ],
     "plugin": "@simplysf/simply-data"
   }
 ]
