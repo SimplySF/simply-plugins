@@ -115,6 +115,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0075](0075-happy-soup-branch-sync.md)                               | `simply cicd happy-soup sync-branches`                                                | Implemented                                         |
 | [0076](0076-report-to-soql.md)                                       | `simply analytics report soql`: convert a report into SOQL                            | Implemented                                         |
 | [0077](0077-data-export-import.md)                                   | `simply data export`/`import`: choose the API and batch size                          | In progress                                         |
+| [0078](0078-release-create-delete-source.md)                         | Deleting the source branch after `release create` promotes the new one                | In progress                                         |
 
 ## Template
 

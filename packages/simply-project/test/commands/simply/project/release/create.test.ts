@@ -46,6 +46,7 @@ const vcs = { provider: { kind: 'gitlab' }, project: '123' } as unknown as Retur
 type Prompts = {
   promptForCreateRelease: (platform: string) => Promise<boolean>;
   promptForSetDefault: () => Promise<boolean>;
+  promptForDeleteSource: () => Promise<boolean>;
 };
 const prompts = ProjectReleaseCreate.prototype as unknown as Prompts;
 
@@ -58,6 +59,7 @@ describe('simply project release create', () => {
     vi.mocked(resolveReleaseVcs).mockReturnValue(vcs);
     vi.spyOn(prompts, 'promptForCreateRelease').mockResolvedValue(false);
     vi.spyOn(prompts, 'promptForSetDefault').mockResolvedValue(false);
+    vi.spyOn(prompts, 'promptForDeleteSource').mockResolvedValue(false);
   });
 
   afterEach(() => {
@@ -76,6 +78,7 @@ describe('simply project release create', () => {
         remote: 'origin',
         createRelease: false,
         setDefault: false,
+        deleteSource: false,
         dryRun: false,
         vcs: undefined,
         confirm: expect.any(Function) as unknown,
@@ -144,12 +147,40 @@ describe('simply project release create', () => {
       },
     );
 
-    it('asks nothing when both steps were already asked for', async () => {
-      await ProjectReleaseCreate.run(['--type', 'minor', '--create-release', '--set-default']);
+    it('asks nothing when every step was already asked for', async () => {
+      await ProjectReleaseCreate.run(['--type', 'minor', '--create-release', '--set-default', '--delete-source']);
 
       expect(prompts.promptForCreateRelease).not.toHaveBeenCalled();
       expect(prompts.promptForSetDefault).not.toHaveBeenCalled();
+      expect(prompts.promptForDeleteSource).not.toHaveBeenCalled();
       expect(resolveReleaseVcs).toHaveBeenCalledTimes(1);
+      expect(createRelease).toHaveBeenCalledWith(expect.objectContaining({ setDefault: true, deleteSource: true }));
+    });
+
+    it('offers to delete the source only when the default is being set', async () => {
+      await ProjectReleaseCreate.run(['--type', 'minor']);
+      expect(prompts.promptForDeleteSource).not.toHaveBeenCalled();
+
+      vi.mocked(prompts.promptForSetDefault).mockResolvedValue(true);
+      vi.mocked(prompts.promptForDeleteSource).mockResolvedValue(true);
+      await ProjectReleaseCreate.run(['--type', 'minor']);
+
+      expect(prompts.promptForDeleteSource).toHaveBeenCalledTimes(1);
+      expect(createRelease).toHaveBeenLastCalledWith(
+        expect.objectContaining({ setDefault: true, deleteSource: true, vcs }),
+      );
+    });
+
+    it('offers to delete the source when --set-default is passed', async () => {
+      await ProjectReleaseCreate.run(['--type', 'minor', '--create-release', '--set-default']);
+
+      expect(prompts.promptForDeleteSource).toHaveBeenCalled();
+      expect(createRelease).toHaveBeenCalledWith(expect.objectContaining({ deleteSource: false }));
+    });
+
+    it('refuses --delete-source without --set-default', async () => {
+      await expect(ProjectReleaseCreate.run(['--type', 'minor', '--delete-source'])).rejects.toThrow('--set-default');
+      expect(createRelease).not.toHaveBeenCalled();
     });
 
     it('skips the questions with a notice, and still cuts, when the VCS settings do not resolve', async () => {
@@ -184,6 +215,7 @@ describe('simply project release create', () => {
 
       expect(prompts.promptForCreateRelease).not.toHaveBeenCalled();
       expect(prompts.promptForSetDefault).not.toHaveBeenCalled();
+      expect(prompts.promptForDeleteSource).not.toHaveBeenCalled();
       expect(resolveReleaseVcs).not.toHaveBeenCalled();
     });
   });
@@ -349,6 +381,18 @@ describe('simply project release create', () => {
     expect(process.exitCode).toBe(1);
   });
 
+  it('exits non-zero when the source branch was not deleted', async () => {
+    vi.mocked(createRelease).mockResolvedValue({
+      ...created,
+      defaultBranch: { status: 'Set' },
+      sourceBranch: { status: 'Not deleted', commit: 'abc123' },
+    });
+
+    await ProjectReleaseCreate.run(['--type', 'minor', '--set-default', '--delete-source', '--no-prompt']);
+
+    expect(process.exitCode).toBe(1);
+  });
+
   describe('output', () => {
     const everything: CreateReleaseResult = {
       ...created,
@@ -360,7 +404,10 @@ describe('simply project release create', () => {
         webUrl: 'https://gitlab.example.com/g/p/-/releases/v1.2.0.11',
       },
       defaultBranch: { status: 'Set' },
+      sourceBranch: { status: 'Deleted', commit: '9ab31c07d1e0f4b6c2a8e5f7d3b1a9c0e2f4d6b8' },
     };
+    const deletedLine =
+      'Deleted release/v1.2.0 on origin (it was at 9ab31c0). To restore it: git push origin 9ab31c07d1e0f4b6c2a8e5f7d3b1a9c0e2f4d6b8:refs/heads/release/v1.2.0';
 
     let log: MockInstance<ProjectReleaseCreate['log']>;
     const logged = (): string[] => log.mock.calls.map(([line]) => String(line));
@@ -378,6 +425,7 @@ describe('simply project release create', () => {
         'Created release/v1.3.0 from release/v1.2.0 (512c187)',
         'Release v1.2.0 already exists\nhttps://gitlab.example.com/g/p/-/releases/v1.2.0.11',
         'release/v1.3.0 is now the default branch',
+        deletedLine,
       ]);
       expect(step).not.toHaveBeenCalled();
       expect(outro).not.toHaveBeenCalled();
@@ -390,6 +438,7 @@ describe('simply project release create', () => {
         commit: undefined,
         release: { name: 'v1.2.0', tagName: 'v1.2.0.11', status: 'Would create' },
         defaultBranch: { status: 'Would set' },
+        sourceBranch: { status: 'Would delete', commit: 'abc123' },
       });
 
       await ProjectReleaseCreate.run(['--type', 'minor', '--dry-run']);
@@ -398,6 +447,7 @@ describe('simply project release create', () => {
         'Would create release/v1.3.0 from release/v1.2.0, with version 1.3.0',
         'Would publish release v1.2.0 from tag v1.2.0.11',
         'Would make release/v1.3.0 the default branch',
+        'Would delete release/v1.2.0 on origin',
       ]);
     });
 
@@ -407,13 +457,15 @@ describe('simply project release create', () => {
         status: 'Commit rejected',
         commit: undefined,
         defaultBranch: { status: 'Not set' },
+        sourceBranch: { status: 'Not deleted', commit: 'abc123' },
       });
 
-      await ProjectReleaseCreate.run(['--type', 'minor', '--no-prompt']);
+      await ProjectReleaseCreate.run(['--type', 'minor', '--no-prompt', '--remote', 'upstream']);
 
       expect(logged()).toEqual([
         'A hook rejected the commit on release/v1.3.0, so nothing was pushed',
         "Didn't make release/v1.3.0 the default branch",
+        "Didn't delete release/v1.2.0 on upstream",
       ]);
     });
 
@@ -433,6 +485,7 @@ describe('simply project release create', () => {
       expect(vi.mocked(step).mock.calls).toEqual([
         ['Release v1.2.0 already exists\nhttps://gitlab.example.com/g/p/-/releases/v1.2.0.11'],
         ['release/v1.3.0 is now the default branch'],
+        [deletedLine],
       ]);
       expect(outro).toHaveBeenCalledWith('Done. The push started the build that creates the package version.');
       expect(logged()).toEqual([]);
@@ -464,6 +517,7 @@ describe('simply project release create', () => {
           '- Publish release v1.2.0 from tag v1.2.0.11.',
           '- Create release/v1.3.0 from release/v1.2.0, with version 1.3.0, and push it. The push starts a build that creates a package version.',
           "- Make release/v1.3.0 the project's default branch.",
+          '- Then delete release/v1.2.0 on the remote (now at 9ab31c0), unless someone pushes to it first.',
         ].join('\n'),
       );
       expect(confirm).toHaveBeenCalledWith({ message: 'Continue?' });
