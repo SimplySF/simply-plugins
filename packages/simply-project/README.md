@@ -32,8 +32,9 @@ Cut the next release branch, with its version bumped in sfdx-project.json.
 USAGE
   $ sf simply project release create [--json] [--flags-dir <value>] [-t major|minor|patch] [--major-increment <value>]
     [--minor-increment <value>] [--patch-increment <value>] [--source <value>] [--package-release-branch-prefix <value>]
-    [--remote <value>] [--message <value>] [--create-release] [--release-tag <value>] [-s] [--vcs-provider
-    gitlab|github] [--vcs-host <value>] [--vcs-project-id <value>] [--vcs-token <value>] [--dry-run] [--no-prompt]
+    [--remote <value>] [--message <value>] [--create-release] [--release-tag <value>] [-s] [--delete-source]
+    [--vcs-provider gitlab|github] [--vcs-host <value>] [--vcs-project-id <value>] [--vcs-token <value>] [--dry-run]
+    [--no-prompt]
 
 FLAGS
   -s, --set-default                            Make the new branch the project's default branch after pushing.
@@ -42,6 +43,8 @@ FLAGS
                                                <options: major|minor|patch>
       --create-release                         Publish a GitLab or GitHub release for the source's version before
                                                cutting.
+      --delete-source                          Once the new branch is the default, delete the source branch on the
+                                               remote. Needs --set-default.
       --dry-run                                Print the plan, including the tag a release would use, without changing
                                                anything.
       --major-increment=<value>                [env: SIMPLY_PROJECT_RELEASE_MAJOR_INCREMENT] How far a major release
@@ -70,7 +73,7 @@ FLAGS
                                                .sfdevrc.json, then gitlab.
                                                <options: gitlab|github>
       --vcs-token=<value>                      [env: SIMPLY_VCS_TOKEN] VCS API token, needed only with --create-release,
-                                               --release-tag, or --set-default.
+                                               --release-tag, --set-default, or --delete-source.
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -100,6 +103,13 @@ DESCRIPTION
   changes. In a terminal, when a token and project ID are available, you're asked about each of these steps whose flag
   you didn't pass. Both questions default to no.
 
+  With `--delete-source`, which needs `--set-default`, the source branch is deleted on the remote once the new branch is
+  the default. In a terminal, you're asked about this whenever the default is being set, and the answer defaults to no.
+  The source is left alone if anyone pushed to it while the command ran, since those commits aren't on the new branch.
+  If the platform refuses the deletion, for example because release branches are protected, the new branch stays in
+  place, a warning says why, and the command exits 1. The output gives the commit the source was at, and the `git push`
+  that puts it back. Your local copy of the source branch is never deleted.
+
   Your repository's commit hooks always run. The default commit message is `chore: bump version to {VERSION}`; use
   `--message` if your rules need something else, such as a ticket number. If a hook rejects the commit, nothing is
   pushed, and the bump stays staged on the new local branch. Run `git commit` with an accepted message, then run this
@@ -124,6 +134,10 @@ EXAMPLES
   Also publish a release for the current version and make the new branch the default:
 
     $ sf simply project release create --type minor --create-release --set-default
+
+  Make the new branch the default, then delete the release branch it was cut from:
+
+    $ sf simply project release create --type minor --set-default --delete-source
 
   Cut a minor release ten minor versions on, such as release/v1.30.0 from release/v1.20.0:
 

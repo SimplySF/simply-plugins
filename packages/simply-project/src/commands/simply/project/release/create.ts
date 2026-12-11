@@ -36,6 +36,7 @@ type VcsStepFlags = {
   'create-release': boolean;
   'release-tag'?: string;
   'set-default': boolean;
+  'delete-source': boolean;
   'vcs-provider'?: VcsProviderKind;
   'vcs-host'?: string;
   'vcs-project-id'?: string;
@@ -65,8 +66,29 @@ function branchLine(result: CreateReleaseResult): string {
   }
 }
 
+/** The line reporting the source branch's deletion, which says how to put a deleted branch back. */
+function sourceBranchLine(result: CreateReleaseResult, remote: string): string | undefined {
+  if (!result.sourceBranch) {
+    return undefined;
+  }
+  const { status, commit } = result.sourceBranch;
+  switch (status) {
+    case 'Deleted':
+      return messages.getMessage('result.source.deleted', [
+        result.source,
+        remote,
+        commit.slice(0, SHORT_SHA_LENGTH),
+        `git push ${remote} ${commit}:refs/heads/${result.source}`,
+      ]);
+    case 'Would delete':
+      return messages.getMessage('result.source.wouldDelete', [result.source, remote]);
+    case 'Not deleted':
+      return messages.getMessage('result.source.notDeleted', [result.source, remote]);
+  }
+}
+
 /** A line for each VCS step that was asked for and reached; none once the plan was declined. */
-function vcsStepLines(result: CreateReleaseResult): string[] {
+function vcsStepLines(result: CreateReleaseResult, remote: string): string[] {
   if (result.status === 'Declined') {
     return [];
   }
@@ -80,6 +102,10 @@ function vcsStepLines(result: CreateReleaseResult): string[] {
   if (result.defaultBranch) {
     const key = { Set: 'set', 'Would set': 'wouldSet', 'Not set': 'notSet' }[result.defaultBranch.status];
     lines.push(messages.getMessage(`result.default.${key}`, [result.branch]));
+  }
+  const sourceLine = sourceBranchLine(result, remote);
+  if (sourceLine) {
+    lines.push(sourceLine);
   }
   return lines;
 }
@@ -99,7 +125,10 @@ function outroLine(result: CreateReleaseResult): string | undefined {
   }
 }
 
-/** Cuts the next release branch, and optionally publishes a release and sets the default branch. */
+/**
+ * Cuts the next release branch, and optionally publishes a release, sets the default branch, and then
+ * deletes the source branch.
+ */
 export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreateResult> {
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
@@ -141,6 +170,10 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
       summary: messages.getMessage('flags.set-default.summary'),
       default: false,
     }),
+    'delete-source': Flags.boolean({
+      summary: messages.getMessage('flags.delete-source.summary'),
+      default: false,
+    }),
     'vcs-provider': Flags.custom<VcsProviderKind>({ options: [...VCS_PROVIDER_KINDS] })({
       summary: messages.getMessage('flags.vcs-provider.summary'),
     }),
@@ -160,7 +193,7 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
       this.error(messages.getMessage('error.typeRequired'));
     }
 
-    const { wantsRelease, setDefault, vcs } = await this.chooseVcsSteps(flags, interactive);
+    const { wantsRelease, setDefault, deleteSource, vcs } = await this.chooseVcsSteps(flags, interactive);
 
     const result = await spinner(
       {
@@ -181,15 +214,17 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
           createRelease: wantsRelease,
           releaseTag: flags['release-tag'],
           setDefault,
+          deleteSource,
           vcs,
           dryRun: flags['dry-run'],
           confirm: interactive ? (plan): Promise<boolean> => control.pause(() => this.confirmPlan(plan)) : undefined,
         }),
     );
 
-    this.report(result, interactive);
+    this.report(result, interactive, flags.remote);
 
-    if (result.status === 'Commit rejected') {
+    // A source branch that was asked to go but is still there is a step that didn't happen.
+    if (result.status === 'Commit rejected' || result.sourceBranch?.status === 'Not deleted') {
       process.exitCode = 1;
     }
     return result;
@@ -219,11 +254,24 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
   }
 
   // eslint-disable-next-line class-methods-use-this -- kept as a method so tests can stub the prompt
+  protected async promptForDeleteSource(): Promise<boolean> {
+    return confirm({ message: messages.getMessage('prompt.deleteSource') });
+  }
+
+  // eslint-disable-next-line class-methods-use-this -- kept as a method so tests can stub the prompt
   protected async confirmPlan(plan: CreateReleaseResult): Promise<boolean> {
     const steps = [
       ...(plan.release ? [messages.getMessage('confirm.release', [plan.release.name, plan.release.tagName])] : []),
       messages.getMessage('confirm.branch', [plan.branch, plan.source, plan.version]),
       ...(plan.defaultBranch ? [messages.getMessage('confirm.default', [plan.branch])] : []),
+      ...(plan.sourceBranch
+        ? [
+            messages.getMessage('confirm.deleteSource', [
+              plan.source,
+              plan.sourceBranch.commit.slice(0, SHORT_SHA_LENGTH),
+            ]),
+          ]
+        : []),
     ];
     // Printed once, apart from the prompt: clack redraws a prompt's whole message, and a long line
     // that wraps more than it expects leaves the top of the old frame behind.
@@ -235,17 +283,17 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
    * Reports what ran, one line per step. In a terminal the spinner's done line already reported the
    * branch, so the rest follow it in clack's gutter and an outro closes the session.
    */
-  private report(result: CreateReleaseResult, interactive: boolean): void {
+  private report(result: CreateReleaseResult, interactive: boolean, remote: string): void {
     if (this.jsonEnabled()) {
       return;
     }
     if (!interactive) {
-      for (const line of [branchLine(result), ...vcsStepLines(result)]) {
+      for (const line of [branchLine(result), ...vcsStepLines(result, remote)]) {
         this.log(line);
       }
       return;
     }
-    for (const line of vcsStepLines(result)) {
+    for (const line of vcsStepLines(result, remote)) {
       step(line);
     }
     const closing = outroLine(result);
@@ -261,9 +309,14 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
   private async chooseVcsSteps(
     flags: VcsStepFlags,
     interactive: boolean,
-  ): Promise<{ wantsRelease: boolean; setDefault: boolean; vcs: CreateReleaseVcs | undefined }> {
+  ): Promise<{ wantsRelease: boolean; setDefault: boolean; deleteSource: boolean; vcs: CreateReleaseVcs | undefined }> {
     let wantsRelease = flags['create-release'] || flags['release-tag'] !== undefined;
     let setDefault = flags['set-default'];
+    let deleteSource = flags['delete-source'];
+    // Checked here, not with oclif's dependsOn, which counts --set-default's default of false as passed.
+    if (deleteSource && !setDefault) {
+      this.error(messages.getMessage('error.deleteSourceNeedsSetDefault'));
+    }
     const resolveVcs = (): CreateReleaseVcs =>
       resolveReleaseVcs({
         provider: flags['vcs-provider'],
@@ -275,8 +328,8 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
 
     // A step asked for by flag needs the VCS settings, so missing ones fail here, before anything changes.
     let vcs = wantsRelease || setDefault ? resolveVcs() : undefined;
-    if (!interactive || (wantsRelease && setDefault)) {
-      return { wantsRelease, setDefault, vcs };
+    if (!interactive || (wantsRelease && setDefault && deleteSource)) {
+      return { wantsRelease, setDefault, deleteSource, vcs };
     }
 
     if (!vcs) {
@@ -284,7 +337,7 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
         vcs = resolveVcs();
       } catch {
         this.info(messages.getMessage('info.vcsUnavailable'));
-        return { wantsRelease, setDefault, vcs: undefined };
+        return { wantsRelease, setDefault, deleteSource, vcs: undefined };
       }
     }
     if (!wantsRelease) {
@@ -293,6 +346,10 @@ export default class ProjectReleaseCreate extends SfCommand<ProjectReleaseCreate
     if (!setDefault) {
       setDefault = await this.promptForSetDefault();
     }
-    return { wantsRelease, setDefault, vcs: wantsRelease || setDefault ? vcs : undefined };
+    // Deleting the source is offered only once the new branch is to be promoted in its place.
+    if (setDefault && !deleteSource) {
+      deleteSource = await this.promptForDeleteSource();
+    }
+    return { wantsRelease, setDefault, deleteSource, vcs: wantsRelease || setDefault ? vcs : undefined };
   }
 }

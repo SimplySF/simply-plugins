@@ -10,6 +10,8 @@ By default the chosen part of the version moves by one. To step by more, such as
 
 With `--create-release`, a GitLab or GitHub release for the version being closed out is published first, from the highest `v<version>.<build>` tag that is reachable from the source and on the remote. Fallback tags are skipped. A release that already exists is reported, not recreated. With `--set-default`, the new branch becomes the project's default after the push. Both need a token, from `--vcs-token` or `SIMPLY_VCS_TOKEN`, and a project ID, from `--vcs-project-id`, `SIMPLY_VCS_PROJECT_ID`, or `vcs.projectId` in `.sfdevrc.json`. These are checked before anything changes. In a terminal, when a token and project ID are available, you're asked about each of these steps whose flag you didn't pass. Both questions default to no.
 
+With `--delete-source`, which needs `--set-default`, the source branch is deleted on the remote once the new branch is the default. In a terminal, you're asked about this whenever the default is being set, and the answer defaults to no. The source is left alone if anyone pushed to it while the command ran, since those commits aren't on the new branch. If the platform refuses the deletion, for example because release branches are protected, the new branch stays in place, a warning says why, and the command exits 1. The output gives the commit the source was at, and the `git push` that puts it back. Your local copy of the source branch is never deleted.
+
 Your repository's commit hooks always run. The default commit message is `chore: bump version to {VERSION}`; use `--message` if your rules need something else, such as a ticket number. If a hook rejects the commit, nothing is pushed, and the bump stays staged on the new local branch. Run `git commit` with an accepted message, then run this command again from that branch.
 
 The command never force-pushes or pushes tags. Pushing the new branch triggers a normal release-branch build, which creates the new release's first package version.
@@ -58,6 +60,10 @@ Tag to publish the release from, instead of the latest build tag. Implies --crea
 
 Make the new branch the project's default branch after pushing.
 
+# flags.delete-source.summary
+
+Once the new branch is the default, delete the source branch on the remote. Needs --set-default.
+
 # flags.vcs-provider.summary
 
 VCS platform. Defaults to SIMPLY_VCS_PROVIDER, then vcs.provider in .sfdevrc.json, then gitlab.
@@ -72,7 +78,7 @@ GitLab project ID or GitHub owner/repo. Defaults to SIMPLY_VCS_PROJECT_ID, then 
 
 # flags.vcs-token.summary
 
-VCS API token, needed only with --create-release, --release-tag, or --set-default.
+VCS API token, needed only with --create-release, --release-tag, --set-default, or --delete-source.
 
 # flags.dry-run.summary
 
@@ -86,6 +92,10 @@ Don't ask for confirmation, or for --type.
 
 Pass --type with major, minor, or patch.
 
+# error.deleteSourceNeedsSetDefault
+
+--delete-source needs --set-default, so the source branch is no longer the default when it's deleted.
+
 # prompt.type
 
 Which version do you want to bump?
@@ -97,6 +107,10 @@ Publish a %s release for the version you're cutting from?
 # prompt.setDefault
 
 Make the new release branch the project's default?
+
+# prompt.deleteSource
+
+Then delete the branch you're cutting from on the remote?
 
 # info.vcsUnavailable
 
@@ -126,6 +140,10 @@ Create %s from %s, with version %s, and push it. The push starts a build that cr
 
 Make %s the project's default branch.
 
+# confirm.deleteSource
+
+Then delete %s on the remote (now at %s), unless someone pushes to it first.
+
 # confirm.plan
 
 This will:
@@ -152,6 +170,10 @@ Continue?
 - Also publish a release for the current version and make the new branch the default:
 
   <%= config.bin %> <%= command.id %> --type minor --create-release --set-default
+
+- Make the new branch the default, then delete the release branch it was cut from:
+
+  <%= config.bin %> <%= command.id %> --type minor --set-default --delete-source
 
 - Cut a minor release ten minor versions on, such as release/v1.30.0 from release/v1.20.0:
 
@@ -204,6 +226,18 @@ Would make %s the default branch
 # result.default.notSet
 
 Didn't make %s the default branch
+
+# result.source.deleted
+
+Deleted %s on %s (it was at %s). To restore it: %s
+
+# result.source.wouldDelete
+
+Would delete %s on %s
+
+# result.source.notDeleted
+
+Didn't delete %s on %s
 
 # outro.created
 

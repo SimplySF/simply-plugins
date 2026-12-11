@@ -6,6 +6,7 @@
     "flagChars": ["s", "t"],
     "flags": [
       "create-release",
+      "delete-source",
       "dry-run",
       "flags-dir",
       "json",
