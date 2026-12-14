@@ -514,8 +514,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-permissions-core':
-        specifier: ^0.11.0
-        version: 0.11.0(supports-color@8.1.1)
+        specifier: ^0.11.5
+        version: 0.11.5(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2985,10 +2985,6 @@ packages:
     resolution: {integrity: sha512-UAT253DUSbiOLXF4Ox2VBpF6eKab1VDXLqWU8PqqW2A5Jxk9kCzUwE8bk1yHpiImMPxlTb8ROH4TOGGmVIM+jg==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-core@1.12.0':
-    resolution: {integrity: sha512-GTR9r7dna8lUboZFXT/MU0CjcHHEZXCx0UzQrk4wjNqhtoZhxMkSKdwUzCL08O8vm4VtyKl1PzS2ICpd9SFvzg==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-core@1.13.0':
     resolution: {integrity: sha512-3gAuQHE5Bb/vyzUmWE+qCJn65R8pAtePRLyjkKPEzcMIywRdTKTb1BO69NfbEs1GTWn3KvSxSqDbAW5JrKQNhg==}
     engines: {node: '>=22.0.0'}
@@ -3021,10 +3017,6 @@ packages:
     resolution: {integrity: sha512-pggi92IN6P1QOLHTY/N4K3xlXZLBtVQWdQyUtEkzTiPmock1l1o8zj3am/nfiyycJh6DGQbahW4rWFb3iklolA==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-gitlab-core@0.13.0':
-    resolution: {integrity: sha512-u7Htnduo1SL47MQl2BDHT7ovrFSIaJH6Ca8NH1aZtx8D8205WGbuTWT5bzmMSgH/TOnjiBenZ78kVvN2w16lzQ==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-gitlab-core@0.15.0':
     resolution: {integrity: sha512-2/zSfZBVpShm5Q2wxZLpXjEd58LhQlZPxFPa+Qg09vBnSel6LHdvsTW8YvAZ9x1SFIiOkoHfp2SSrrtA0zRBIg==}
     engines: {node: '>=22.0.0'}
@@ -3041,12 +3033,12 @@ packages:
     resolution: {integrity: sha512-IZFRP1ZiOJyA6yeeo9FJlNs6UfJn7sWLsNfFKz5zYSn2SfjyYkWmELb17zc2MoFa8nU2Y5krozFgfN8ZF1fdpw==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-permissions-core@0.11.0':
-    resolution: {integrity: sha512-HkaX2OIj7zFFZjLTkBKrlZkiLOvfYMwe5QeC05k4VHyRLuXX4UNt2WzKX3z1895Y7lsNIpjl/O1nqq9H9AxUTw==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-permissions-core@0.11.1':
     resolution: {integrity: sha512-H56r0mD3kZUVFzlnr9MNV6tZjsdnQyBP01zPAS45VaUNmPj45z9hIdNkaOEANnxfMPwCTiUHENMi4H+XK2xbKQ==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-permissions-core@0.11.5':
+    resolution: {integrity: sha512-tPf8EEhJjeWChD4JGWn+iZvCSzPiB7uuR8m0AqZc+i1n6IY1Xs1wJkBUEoJ78H/vBT6Ad78SFIwbGUOdd0Q//g==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-project-core@0.5.0':
@@ -3055,6 +3047,10 @@ packages:
 
   '@simplysf/simply-report@1.0.8':
     resolution: {integrity: sha512-k8V5+Hz3QSrzpiadCltXZ23ZF7PISzaUsjMUOytBx2PheleElgT7iMtDJ2QmbBE7nBVejqRZFaa41H5kIGadWQ==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-report@1.0.9':
+    resolution: {integrity: sha512-iH4oEImhecg+vfog3fIPgNz0JwuONU3jPvN1mWENsPWX3gaQ/avomjHFbsp0cQ970Na47FcqXmaowmuJlWAkMA==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-schema-core@0.2.5':
@@ -11125,18 +11121,6 @@ snapshots:
       undici: 8.12.4
       zod: 4.6.7
 
-  '@simplysf/simply-core@1.12.0':
-    dependencies:
-      '@jsforce/jsforce-node': 3.13.1
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      '@simplysf/simply-gitlab-core': 0.13.0
-      csv-parse: 7.0.3
-      csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.1
-      undici: 8.13.1
-      zod: 4.6.7
-
   '@simplysf/simply-core@1.13.0':
     dependencies:
       '@jsforce/jsforce-node': 3.13.1
@@ -11212,8 +11196,6 @@ snapshots:
       '@simplysf/simply-core': 1.13.0
       glob: 14.0.7
 
-  '@simplysf/simply-gitlab-core@0.13.0': {}
-
   '@simplysf/simply-gitlab-core@0.15.0': {}
 
   '@simplysf/simply-package-core@0.5.5(supports-color@8.1.1)':
@@ -11246,10 +11228,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-permissions-core@0.11.0(supports-color@8.1.1)':
+  '@simplysf/simply-permissions-core@0.11.1(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.12.0
+      '@simplysf/simply-core': 1.13.3
       '@simplysf/simply-report': 1.0.8
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.0.3
@@ -11257,11 +11239,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-permissions-core@0.11.1(supports-color@8.1.1)':
+  '@simplysf/simply-permissions-core@0.11.5(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core': 1.13.3
-      '@simplysf/simply-report': 1.0.8
+      '@simplysf/simply-report': 1.0.9
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.0.3
       zod: 4.6.7
@@ -11276,6 +11258,10 @@ snapshots:
       log-symbols: 7.0.1
 
   '@simplysf/simply-report@1.0.8':
+    dependencies:
+      handlebars: 4.7.10
+
+  '@simplysf/simply-report@1.0.9':
     dependencies:
       handlebars: 4.7.10
 
