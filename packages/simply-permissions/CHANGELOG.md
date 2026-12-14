@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.1...%40simplysf%2Fsimply-permissions%405.1.2) (2026-12-14)
+
+### Bug Fixes
+
+- **simply-permissions:** keep field permissions the config names under View All Fields ([#198](https://github.com/SimplySF/simply-plugins/issues/198)) ([cd8c111](https://github.com/SimplySF/simply-plugins/commit/cd8c111a24dc732b9cbb07982dfb27f51a337874))
+
 ## [5.1.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.0...%40simplysf%2Fsimply-permissions%405.1.1) (2026-12-07)
 
 **Note:** Version bump only for package @simplysf/simply-permissions
