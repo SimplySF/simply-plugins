@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.4.8](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-schema%400.4.7...%40simplysf%2Fsimply-schema%400.4.8) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump @simplysf/simply-schema-core from 0.2.5 to 0.2.6 ([#196](https://github.com/SimplySF/simply-plugins/issues/196)) ([e7f7fed](https://github.com/SimplySF/simply-plugins/commit/e7f7fed377d5c8c6cdbab6fbe55994bc496c6d9b))
+
 ## [0.4.7](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-schema%400.4.6...%40simplysf%2Fsimply-schema%400.4.7) (2026-12-07)
 
 **Note:** Version bump only for package @simplysf/simply-schema
