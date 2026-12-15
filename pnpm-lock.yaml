@@ -13,7 +13,7 @@ importers:
     devDependencies:
       '@commitlint/cli':
         specifier: ^20.5.3
-        version: 20.5.3(@types/node@26.6.6)(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@5.9.3)
+        version: 20.5.3(@types/node@26.6.12)(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@5.9.3)
       '@commitlint/config-conventional':
         specifier: ^20.0.0
         version: 20.5.3
@@ -27,17 +27,17 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/cli-plugins-testkit':
-        specifier: ^5.3.57
-        version: 5.3.66(supports-color@7.2.0)
+        specifier: ^5.3.99
+        version: 5.3.99(supports-color@8.1.1)
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@types/debug':
         specifier: ^4.1.12
         version: 4.1.13
       '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/sinon':
         specifier: ^22.0.2
         version: 22.0.2
@@ -67,7 +67,7 @@ importers:
         version: 9.1.7
       lerna:
         specifier: ^10.1.3
-        version: 10.1.3(@types/node@26.6.6)(supports-color@8.1.1)(typescript@5.9.3)
+        version: 10.1.3(@types/node@26.6.12)(supports-color@8.1.1)(typescript@5.9.3)
       linkinator:
         specifier: ^8.0.3
         version: 8.1.0
@@ -82,16 +82,16 @@ importers:
         version: 14.0.17
       oclif:
         specifier: ^4.23.0
-        version: 4.24.0(@types/node@26.6.6)(supports-color@7.2.0)
+        version: 4.24.0(@types/node@26.6.12)(supports-color@7.2.0)
       prettier:
-        specifier: ^3.9.10
-        version: 3.9.10
+        specifier: ^3.10.2
+        version: 3.10.2
       sinon:
         specifier: ^22.1.0
         version: 22.1.0
       ts-node:
         specifier: ^10.9.2
-        version: 10.9.2(@types/node@26.6.6)(typescript@5.9.3)
+        version: 10.9.2(@types/node@26.6.12)(typescript@5.9.3)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -126,7 +126,7 @@ importers:
         specifier: workspace:^0.6.4
         version: link:../simply-document
       '@simplysf/simply-flow':
-        specifier: workspace:^0.5.14
+        specifier: workspace:^0.5.15
         version: link:../simply-flow
       '@simplysf/simply-package':
         specifier: workspace:^4.5.0
@@ -138,7 +138,7 @@ importers:
         specifier: workspace:^1.10.0
         version: link:../simply-project
       '@simplysf/simply-schema':
-        specifier: workspace:^0.4.7
+        specifier: workspace:^0.4.8
         version: link:../simply-schema
       '@simplysf/simply-settings':
         specifier: workspace:^0.3.13
@@ -183,7 +183,7 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -192,7 +192,7 @@ importers:
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-analytics:
     dependencies:
@@ -204,7 +204,7 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-analytics-core':
         specifier: ^0.2.0
         version: 0.2.0
@@ -217,13 +217,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-apex:
     dependencies:
@@ -238,7 +238,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-apex-core':
         specifier: ^0.4.14
         version: 0.4.14(supports-color@8.1.1)
@@ -257,13 +257,13 @@ importers:
         version: 8.4.39
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-cicd:
     dependencies:
@@ -275,7 +275,7 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@salesforce/ts-types':
         specifier: ^2.0.12
         version: 2.0.12
@@ -291,13 +291,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-community:
     dependencies:
@@ -312,7 +312,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-community-core':
         specifier: ^0.2.21
         version: 0.2.21(supports-color@8.1.1)
@@ -328,7 +328,7 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -337,7 +337,7 @@ importers:
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-data:
     dependencies:
@@ -352,7 +352,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
@@ -374,13 +374,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-document:
     dependencies:
@@ -392,7 +392,7 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -408,13 +408,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-flow:
     dependencies:
@@ -426,13 +426,13 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-flow-core':
-        specifier: ^0.2.18
-        version: 0.2.18
+        specifier: ^0.2.21
+        version: 0.2.21
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -442,13 +442,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-package:
     dependencies:
@@ -466,7 +466,7 @@ importers:
         version: 4.27.8(supports-color@8.1.1)
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
@@ -485,13 +485,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-permissions:
     dependencies:
@@ -506,7 +506,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -528,13 +528,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-plugin-kit:
     dependencies:
@@ -549,14 +549,14 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
     devDependencies:
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-project:
     dependencies:
@@ -571,7 +571,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
         specifier: ^1.10.0
         version: 1.10.0
@@ -590,13 +590,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-schema:
     dependencies:
@@ -608,7 +608,7 @@ importers:
         version: 8.32.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -616,8 +616,8 @@ importers:
         specifier: ^1.7.0
         version: 1.7.0
       '@simplysf/simply-schema-core':
-        specifier: ^0.2.5
-        version: 0.2.5
+        specifier: ^0.2.6
+        version: 0.2.6
       csv-parse:
         specifier: ^7.0.3
         version: 7.0.3
@@ -636,13 +636,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-settings:
     dependencies:
@@ -657,7 +657,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -670,7 +670,7 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -679,7 +679,7 @@ importers:
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-sf-mcp:
     dependencies:
@@ -709,11 +709,11 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       prettier:
-        specifier: ^3.9.10
-        version: 3.9.10
+        specifier: ^3.10.2
+        version: 3.10.2
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-sobject:
     dependencies:
@@ -728,7 +728,7 @@ importers:
         version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
-        version: 12.2.28(@types/node@26.6.6)
+        version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
         specifier: ^1.7.0
         version: 1.7.0
@@ -747,13 +747,13 @@ importers:
         version: 5.4.0
       '@salesforce/plugin-command-reference':
         specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.6)(supports-color@8.1.1)
+        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
       vitest:
         specifier: ^4.1.12
-        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+        version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   site:
     dependencies:
@@ -2820,8 +2820,8 @@ packages:
     resolution: {integrity: sha512-zmE6FyBJsskUpVeZxJwFmyCxwDv6Ab3ApJ2FRyWBwX8QBlMnvyV4KqCxPoOxCW6zgl5Af9fw/3aVKNhnrMC+mA==}
     engines: {node: '>=18.18.2'}
 
-  '@salesforce/cli-plugins-testkit@5.3.66':
-    resolution: {integrity: sha512-xmco8MRlrpPmj2n9LZ8hkp0aWWDXbFDvNzTOC6h/z756PSu+g3ERNsW+HwXiyrirMd7rH7IalKSMcNXgWS/f3w==}
+  '@salesforce/cli-plugins-testkit@5.3.99':
+    resolution: {integrity: sha512-yLnNalrtXjl8N1fzGmUH74WjbUODsZpKRC1G2KE6FcknjykzjT0XCuHQ3nruUQLYyYvqiVvvW36C2w1BPdECPQ==}
     engines: {node: '>=16.0.0'}
 
   '@salesforce/core@8.32.6':
@@ -2832,11 +2832,19 @@ packages:
     resolution: {integrity: sha512-zaKpx/G5ECPPTAD/V9qHsYEXA7Q74KmuUHUyKNMDZts5L6j4SwcJOIjSkOSQQNstQQt0sbaVuY8vEUne+xYjKw==}
     engines: {node: '>=22.0.0'}
 
+  '@salesforce/core@9.8.0':
+    resolution: {integrity: sha512-nCo+f5ZsP81Y3GFHMftXjn4Cx0nHzpS9QBDyaKRhXXAOtO1rOazlzFRuN9zclwwg2qRQiiLypZ1TwxHxUmvKYA==}
+    engines: {node: '>=22.0.0'}
+
   '@salesforce/kit@3.2.6':
     resolution: {integrity: sha512-O8S4LWerHa9Zosqh+IoQjgLtpxMOfObRxaRnUdRV4MLtFUi+bQxQiyFvve6eEaBaMP1b1xVDQpvSvQ+PXEDGFQ==}
 
   '@salesforce/kit@4.0.10':
     resolution: {integrity: sha512-LXCswafab7AYmpaEvjHmpI3Ueg4dk9c/vFfHSEenVyx/dF1ABlxmf8kpVyox6iRBBh3RvM5/LkQMtXUv7iSd7w==}
+    engines: {node: '>=22.0.0'}
+
+  '@salesforce/kit@4.0.12':
+    resolution: {integrity: sha512-ffGwY7wznLNh0L6y4e4OE1ed2n2sA9lRKqGsdUlY6fo05XIMlXXl0IT6XH5fwP9SIRhV3j9zTF4mdyABZ/Pv9A==}
     engines: {node: '>=22.0.0'}
 
   '@salesforce/packaging@4.27.8':
@@ -3013,8 +3021,8 @@ packages:
     resolution: {integrity: sha512-B4OtCLjnMTtBspPRyLraE9n+Kwvu1Xj2OXHAXxkmKEWQUY8KTji+WWUdkYwzaiZdRuXziyWtDBqBWS/w7BM29A==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-flow-core@0.2.18':
-    resolution: {integrity: sha512-pggi92IN6P1QOLHTY/N4K3xlXZLBtVQWdQyUtEkzTiPmock1l1o8zj3am/nfiyycJh6DGQbahW4rWFb3iklolA==}
+  '@simplysf/simply-flow-core@0.2.21':
+    resolution: {integrity: sha512-yqGOpZHTvZL7ZwsqDa5YcjmP56oZ3hl8RqNgNOhe4Ms9ZAPSdtZ+ivjAYcqwzE+PHAlc1LRgjGMUX8CpJ7CnxA==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-gitlab-core@0.15.0':
@@ -3053,8 +3061,8 @@ packages:
     resolution: {integrity: sha512-iH4oEImhecg+vfog3fIPgNz0JwuONU3jPvN1mWENsPWX3gaQ/avomjHFbsp0cQ970Na47FcqXmaowmuJlWAkMA==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-schema-core@0.2.5':
-    resolution: {integrity: sha512-ta5QGJvCyK67Uhh60/Ged0Xb2Fn0ePbZopvIWXXoKfKTBWn5ujRdZGNqGioNc5DJBUwR1CoaDaKqDYEEcrcjAg==}
+  '@simplysf/simply-schema-core@0.2.6':
+    resolution: {integrity: sha512-XAkflbXBsYvV8hedev8blSCvSbdGR88GPgp8Zp+HJ8wky+KdterClJB5clNzMqh+5JxSyqD0If0PBVbgYzqQnw==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-settings-core@0.3.7':
@@ -3246,8 +3254,8 @@ packages:
   '@types/node@24.19.2':
     resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
 
-  '@types/node@26.6.5':
-    resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
@@ -3271,8 +3279,8 @@ packages:
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
 
-  '@types/shelljs@0.10.0':
-    resolution: {integrity: sha512-OEfyhE5Ox+FeoHbhrEDwm0kXxntO6nsyMRCFvNsIBHPZu5rV1w2OjPcLclaC/IZ1TlzZPgbeMfwAZEi5N238yQ==}
+  '@types/shelljs@0.10.1':
+    resolution: {integrity: sha512-LcgJgQ+aiMFWajtJPfCPAwyJnDWq4q7sQ4e4TZ31YPctkRiohCq3l7K/yRdE/6x/5S1nc35582qVAnkdEUoU5g==}
 
   '@types/sinon@22.0.2':
     resolution: {integrity: sha512-2qLRFlluKkn6mci189eKhlOsHcdFpsn/9+29S4VmwKCpfb+vseKrZSSOSy5259yzIpP/y4gLfqQfIIR/lZn4Ng==}
@@ -3889,6 +3897,10 @@ packages:
 
   brace-expansion@5.1.2:
     resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
+    engines: {node: 20 || >=22}
+
+  brace-expansion@5.1.4:
+    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -5013,6 +5025,10 @@ packages:
     resolution: {integrity: sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==}
     engines: {node: '>= 6'}
 
+  form-data@4.0.7:
+    resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
+    engines: {node: '>= 6'}
+
   forwarded@0.2.0:
     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==}
     engines: {node: '>= 0.6'}
@@ -5148,12 +5164,12 @@ packages:
     engines: {node: 18 || 20 || >=22}
     deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
-  glob@14.0.6:
-    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
-    engines: {node: 18 || 20 || >=22}
-
   glob@14.0.7:
     resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+    engines: {node: 18 || 20 || >=22}
+
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   glob@7.2.3:
@@ -5832,6 +5848,9 @@ packages:
   jszip@3.10.1:
     resolution: {integrity: sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==}
 
+  jszip@3.10.2:
+    resolution: {integrity: sha512-3l+rb15IOWtUhU0H5MFqES/T6Kh7abYwjosBey/vD6hDt8zoEffkSC5Ws5SGtgVw3gBx2NEbhTeSW1+kWkpyTQ==}
+
   just-diff-apply@5.5.0:
     resolution: {integrity: sha512-OYTthRfSh55WOItVqwpefPtNt2VdKsq5AnAK6apdtR6yCH8pr0CmSr710J0Mf+WdQy7K/OzMy7K2MgAfdQURDw==}
 
@@ -6098,6 +6117,10 @@ packages:
 
   lru-cache@11.5.4:
     resolution: {integrity: sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==}
+    engines: {node: 20 || >=22}
+
+  lru-cache@11.6.0:
+    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
 
   lru-cache@7.18.3:
@@ -6419,6 +6442,10 @@ packages:
 
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.12:
+    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
     engines: {node: 20 || >=22}
 
   minimatch@11.0.8:
@@ -7006,8 +7033,8 @@ packages:
     resolution: {integrity: sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==}
     engines: {node: '>= 0.8.0'}
 
-  prettier@3.9.10:
-    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -7814,15 +7841,15 @@ packages:
   tldts-core@7.4.11:
     resolution: {integrity: sha512-CW3WN2rIIE/Of21mulhgnGOwoDyEFNygyIBOONSdyAuSATgMMUCpLeUlB+E8sAwA5xRV9hYPl+kyZ9citHCaKg==}
 
-  tldts-core@7.6.4:
-    resolution: {integrity: sha512-QywQ9lgQyZMuc3NVlqmuxHOhlwirSdvgD/vDLvX8dZYcYgy1cdri5rY/TXDHcF4J3VBSdJLcJNIJI6zGJ7jE+w==}
+  tldts-core@7.6.8:
+    resolution: {integrity: sha512-CChhaCa8RBvOIB7nSEntIWHyh9OBUr0ZrrBEDRhBf8BqCeXqzZcDQMEArtwdMRPrgWNXNMburI7RbkPnrcaKQg==}
 
   tldts@7.4.11:
     resolution: {integrity: sha512-aBiNayCfTQxuIJBm06M+xR14cYaYlDlSXZbgsnKzKNxDKUVq7KFwTjwBSsb7m9Y5xO8WfPnBc63WaYFMTGlvqw==}
     hasBin: true
 
-  tldts@7.6.4:
-    resolution: {integrity: sha512-wp+ZdvQyov404xynNcjbXoJyeGM28W/aCwMmry/rJ+Y0SsObukJYkWwuxWGbNpIjeqMaEbNUtXPNtPPfI5cTFA==}
+  tldts@7.6.8:
+    resolution: {integrity: sha512-ThrKz/7EJkhuYCHG89H9uWdrC22NGdmCVe741AiKpOTqVak56tpcx5U6GZGVS91tpOeuyNkrmlbuV5PumPgNdg==}
     hasBin: true
 
   tmp@0.2.7:
@@ -7849,8 +7876,8 @@ packages:
     resolution: {integrity: sha512-exgYmnmL/sJpR3upZfXG5PoatXQii55xAiXGXzY+sROLZ/Y+SLcp9PgJNI9Vz37HpQ74WvDcLT8eqm+kV3FzrA==}
     engines: {node: '>=16'}
 
-  tough-cookie@6.1.0:
-    resolution: {integrity: sha512-FTxc8u8Kl2tz0Lat1u8ksvcy8bwHRyEMawwTWybo51JqaC6O7SvfuhAKg+Ld6VqyIe2QRJBzY9HA7y2WyFRT2w==}
+  tough-cookie@6.1.1:
+    resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
     engines: {node: '>=16'}
 
   traverse@0.3.9:
@@ -9044,11 +9071,11 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 2.0.0
 
-  '@commitlint/cli@20.5.3(@types/node@26.6.6)(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@5.9.3)':
+  '@commitlint/cli@20.5.3(@types/node@26.6.12)(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@5.9.3)':
     dependencies:
       '@commitlint/format': 20.5.0
       '@commitlint/lint': 20.5.3
-      '@commitlint/load': 20.5.3(@types/node@26.6.6)(typescript@5.9.3)
+      '@commitlint/load': 20.5.3(@types/node@26.6.12)(typescript@5.9.3)
       '@commitlint/read': 20.5.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
       '@commitlint/types': 20.5.0
       tinyexec: 1.3.0
@@ -9093,14 +9120,14 @@ snapshots:
       '@commitlint/rules': 20.5.3
       '@commitlint/types': 20.5.0
 
-  '@commitlint/load@20.5.3(@types/node@26.6.6)(typescript@5.9.3)':
+  '@commitlint/load@20.5.3(@types/node@26.6.12)(typescript@5.9.3)':
     dependencies:
       '@commitlint/config-validator': 20.5.0
       '@commitlint/execute-rule': 20.0.0
       '@commitlint/resolve-extends': 20.5.3
       '@commitlint/types': 20.5.0
       cosmiconfig: 9.0.2(typescript@5.9.3)
-      cosmiconfig-typescript-loader: 6.3.0(@types/node@26.6.6)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript@5.9.3)
+      cosmiconfig-typescript-loader: 6.3.0(@types/node@26.6.12)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript@5.9.3)
       es-toolkit: 1.52.0
       is-plain-obj: 4.1.0
       picocolors: 1.1.1
@@ -9647,36 +9674,43 @@ snapshots:
 
   '@inquirer/ansi@2.1.1': {}
 
-  '@inquirer/checkbox@4.3.2(@types/node@26.6.6)':
+  '@inquirer/checkbox@4.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/checkbox@5.3.1(@types/node@26.6.6)':
+  '@inquirer/checkbox@5.3.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@inquirer/confirm@3.2.0':
     dependencies:
       '@inquirer/core': 9.2.1
       '@inquirer/type': 1.5.5
 
-  '@inquirer/confirm@5.1.21(@types/node@26.6.6)':
+  '@inquirer/confirm@5.1.21(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+
+  '@inquirer/confirm@6.3.0(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 12.0.1(@types/node@26.6.12)
+      '@inquirer/type': 4.1.0(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/confirm@6.3.0(@types/node@26.6.6)':
     dependencies:
@@ -9685,25 +9719,37 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.6
 
-  '@inquirer/confirm@6.4.1(@types/node@26.6.6)':
+  '@inquirer/confirm@6.4.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/core@10.3.2(@types/node@26.6.6)':
+  '@inquirer/core@10.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+
+  '@inquirer/core@12.0.1(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.0.7
+      '@inquirer/figures': 2.0.8
+      '@inquirer/type': 4.1.0(@types/node@26.6.12)
+      cli-width: 4.1.0
+      fast-wrap-ansi: 0.2.2
+      mute-stream: 3.0.0
+      signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/core@12.0.1(@types/node@26.6.6)':
     dependencies:
@@ -9717,18 +9763,18 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.6
 
-  '@inquirer/core@12.1.1(@types/node@26.6.6)':
+  '@inquirer/core@12.1.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.1
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@inquirer/core@9.2.1':
     dependencies:
@@ -9745,50 +9791,50 @@ snapshots:
       wrap-ansi: 6.2.0
       yoctocolors-cjs: 2.1.3
 
-  '@inquirer/editor@4.2.23(@types/node@26.6.6)':
+  '@inquirer/editor@4.2.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/external-editor': 1.0.3(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/external-editor': 1.0.3(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/editor@5.5.0(@types/node@26.6.6)':
+  '@inquirer/editor@5.5.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/external-editor': 3.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/external-editor': 3.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/expand@4.0.23(@types/node@26.6.6)':
+  '@inquirer/expand@4.0.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/expand@5.2.1(@types/node@26.6.6)':
+  '@inquirer/expand@5.2.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/external-editor@1.0.3(@types/node@26.6.6)':
-    dependencies:
-      chardet: 2.2.0
-      iconv-lite: 0.7.3
-    optionalDependencies:
-      '@types/node': 26.6.6
-
-  '@inquirer/external-editor@3.1.1(@types/node@26.6.6)':
+  '@inquirer/external-editor@1.0.3(@types/node@26.6.12)':
     dependencies:
       chardet: 2.2.0
       iconv-lite: 0.7.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+
+  '@inquirer/external-editor@3.1.1(@types/node@26.6.12)':
+    dependencies:
+      chardet: 2.2.0
+      iconv-lite: 0.7.3
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/figures@1.0.15': {}
 
@@ -9801,41 +9847,49 @@ snapshots:
       '@inquirer/core': 9.2.1
       '@inquirer/type': 1.5.5
 
-  '@inquirer/input@4.3.1(@types/node@26.6.6)':
+  '@inquirer/input@4.3.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/input@5.2.1(@types/node@26.6.6)':
+  '@inquirer/input@5.2.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/number@3.0.23(@types/node@26.6.6)':
+  '@inquirer/number@3.0.23(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/number@4.3.1(@types/node@26.6.6)':
+  '@inquirer/number@4.3.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/password@4.0.23(@types/node@26.6.6)':
+  '@inquirer/password@4.0.23(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+
+  '@inquirer/password@5.2.0(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.0.7
+      '@inquirer/core': 12.0.1(@types/node@26.6.12)
+      '@inquirer/type': 4.1.0(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/password@5.2.0(@types/node@26.6.6)':
     dependencies:
@@ -9845,75 +9899,75 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.6
 
-  '@inquirer/password@5.3.1(@types/node@26.6.6)':
+  '@inquirer/password@5.3.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/prompts@7.10.1(@types/node@26.6.6)':
+  '@inquirer/prompts@7.10.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/checkbox': 4.3.2(@types/node@26.6.6)
-      '@inquirer/confirm': 5.1.21(@types/node@26.6.6)
-      '@inquirer/editor': 4.2.23(@types/node@26.6.6)
-      '@inquirer/expand': 4.0.23(@types/node@26.6.6)
-      '@inquirer/input': 4.3.1(@types/node@26.6.6)
-      '@inquirer/number': 3.0.23(@types/node@26.6.6)
-      '@inquirer/password': 4.0.23(@types/node@26.6.6)
-      '@inquirer/rawlist': 4.1.11(@types/node@26.6.6)
-      '@inquirer/search': 3.2.2(@types/node@26.6.6)
-      '@inquirer/select': 4.4.2(@types/node@26.6.6)
+      '@inquirer/checkbox': 4.3.2(@types/node@26.6.12)
+      '@inquirer/confirm': 5.1.21(@types/node@26.6.12)
+      '@inquirer/editor': 4.2.23(@types/node@26.6.12)
+      '@inquirer/expand': 4.0.23(@types/node@26.6.12)
+      '@inquirer/input': 4.3.1(@types/node@26.6.12)
+      '@inquirer/number': 3.0.23(@types/node@26.6.12)
+      '@inquirer/password': 4.0.23(@types/node@26.6.12)
+      '@inquirer/rawlist': 4.1.11(@types/node@26.6.12)
+      '@inquirer/search': 3.2.2(@types/node@26.6.12)
+      '@inquirer/select': 4.4.2(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/prompts@8.8.1(@types/node@26.6.6)':
+  '@inquirer/prompts@8.8.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/checkbox': 5.3.1(@types/node@26.6.6)
-      '@inquirer/confirm': 6.4.1(@types/node@26.6.6)
-      '@inquirer/editor': 5.5.0(@types/node@26.6.6)
-      '@inquirer/expand': 5.2.1(@types/node@26.6.6)
-      '@inquirer/input': 5.2.1(@types/node@26.6.6)
-      '@inquirer/number': 4.3.1(@types/node@26.6.6)
-      '@inquirer/password': 5.3.1(@types/node@26.6.6)
-      '@inquirer/rawlist': 5.4.1(@types/node@26.6.6)
-      '@inquirer/search': 4.4.1(@types/node@26.6.6)
-      '@inquirer/select': 5.3.1(@types/node@26.6.6)
+      '@inquirer/checkbox': 5.3.1(@types/node@26.6.12)
+      '@inquirer/confirm': 6.4.1(@types/node@26.6.12)
+      '@inquirer/editor': 5.5.0(@types/node@26.6.12)
+      '@inquirer/expand': 5.2.1(@types/node@26.6.12)
+      '@inquirer/input': 5.2.1(@types/node@26.6.12)
+      '@inquirer/number': 4.3.1(@types/node@26.6.12)
+      '@inquirer/password': 5.3.1(@types/node@26.6.12)
+      '@inquirer/rawlist': 5.4.1(@types/node@26.6.12)
+      '@inquirer/search': 4.4.1(@types/node@26.6.12)
+      '@inquirer/select': 5.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/rawlist@4.1.11(@types/node@26.6.6)':
+  '@inquirer/rawlist@4.1.11(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/rawlist@5.4.1(@types/node@26.6.6)':
+  '@inquirer/rawlist@5.4.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/search@3.2.2(@types/node@26.6.6)':
+  '@inquirer/search@3.2.2(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/search@4.4.1(@types/node@26.6.6)':
+  '@inquirer/search@4.4.1(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@inquirer/select@2.5.0':
     dependencies:
@@ -9923,24 +9977,24 @@ snapshots:
       ansi-escapes: 4.3.2
       yoctocolors-cjs: 2.1.3
 
-  '@inquirer/select@4.4.2(@types/node@26.6.6)':
+  '@inquirer/select@4.4.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
-      '@inquirer/core': 10.3.2(@types/node@26.6.6)
+      '@inquirer/core': 10.3.2(@types/node@26.6.12)
       '@inquirer/figures': 1.0.15
-      '@inquirer/type': 3.0.10(@types/node@26.6.6)
+      '@inquirer/type': 3.0.10(@types/node@26.6.12)
       yoctocolors-cjs: 2.1.3
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/select@5.3.1(@types/node@26.6.6)':
+  '@inquirer/select@5.3.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@26.6.6)
+      '@inquirer/type': 4.3.1(@types/node@26.6.12)
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@inquirer/type@1.5.5':
     dependencies:
@@ -9950,21 +10004,25 @@ snapshots:
     dependencies:
       mute-stream: 1.0.0
 
-  '@inquirer/type@3.0.10(@types/node@26.6.6)':
+  '@inquirer/type@3.0.10(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
+
+  '@inquirer/type@4.1.0(@types/node@26.6.12)':
+    optionalDependencies:
+      '@types/node': 26.6.12
 
   '@inquirer/type@4.1.0(@types/node@26.6.6)':
     optionalDependencies:
       '@types/node': 26.6.6
 
-  '@inquirer/type@4.2.1(@types/node@26.6.6)':
+  '@inquirer/type@4.2.1(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@inquirer/type@4.3.1(@types/node@26.6.6)':
+  '@inquirer/type@4.3.1(@types/node@26.6.12)':
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
@@ -10023,7 +10081,7 @@ snapshots:
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
       faye: 1.5.1
-      form-data: 4.0.6
+      form-data: 4.0.7
       multistream: 3.1.0
       undici: 8.14.1
       xml2js: 0.6.2
@@ -10372,7 +10430,7 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 5.0.0
       '@npmcli/package-json': 8.0.1
-      glob: 14.0.6
+      glob: 14.0.7
       minimatch: 11.0.10
 
   '@npmcli/metavuln-calculator@10.0.0(supports-color@8.1.1)':
@@ -10393,7 +10451,7 @@ snapshots:
   '@npmcli/package-json@8.0.1':
     dependencies:
       '@npmcli/git': 8.0.0
-      glob: 14.0.6
+      glob: 14.0.7
       hosted-git-info: 10.1.1
       json-parse-even-better-errors: 6.0.0
       proc-log: 7.0.0
@@ -10523,9 +10581,9 @@ snapshots:
     dependencies:
       '@oclif/core': 4.14.0
 
-  '@oclif/plugin-not-found@3.3.0(@types/node@26.6.6)':
+  '@oclif/plugin-not-found@3.3.0(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/prompts': 7.10.1(@types/node@26.6.6)
+      '@inquirer/prompts': 7.10.1(@types/node@26.6.12)
       '@oclif/core': 4.14.0
       ansis: 3.17.0
       fast-levenshtein: 3.0.0
@@ -10779,14 +10837,14 @@ snapshots:
       istanbul-reports: 3.2.0
       json-stream-stringify: 3.1.7
 
-  '@salesforce/cli-plugins-testkit@5.3.66(supports-color@7.2.0)':
+  '@salesforce/cli-plugins-testkit@5.3.99(supports-color@8.1.1)':
     dependencies:
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      '@salesforce/ts-types': 2.0.12
-      '@types/shelljs': 0.10.0
-      debug: 4.4.3(supports-color@7.2.0)
-      jszip: 3.10.1
+      '@salesforce/core': 9.8.0
+      '@salesforce/kit': 4.0.12
+      '@salesforce/ts-types': 3.2.4
+      '@types/shelljs': 0.10.1
+      debug: 4.4.3(supports-color@8.1.1)
+      jszip: 3.10.2
       shelljs: 0.10.0
       sinon: 17.0.2
       strip-ansi: 6.0.1
@@ -10838,11 +10896,37 @@ snapshots:
       ts-retry-promise: 0.8.1
       zod: 4.6.7
 
+  '@salesforce/core@9.8.0':
+    dependencies:
+      '@jsforce/jsforce-node': 3.13.4
+      '@salesforce/kit': 4.0.12
+      '@salesforce/ts-types': 3.2.4
+      ajv: 8.20.0
+      change-case: 4.1.2
+      fast-levenshtein: 3.0.0
+      faye: 1.5.1
+      form-data: 4.0.7
+      js2xmlparser: 4.0.2
+      jsonwebtoken: 9.0.3
+      jszip: 3.10.1
+      memfs: 4.80.0
+      pino: 9.14.0
+      pino-abstract-transport: 1.2.0
+      pino-pretty: 11.3.0
+      proper-lockfile: 4.1.2
+      semver: 7.8.6
+      ts-retry-promise: 0.8.1
+      zod: 4.6.7
+
   '@salesforce/kit@3.2.6':
     dependencies:
       '@salesforce/ts-types': 2.0.12
 
   '@salesforce/kit@4.0.10':
+    dependencies:
+      '@salesforce/ts-types': 3.2.4
+
+  '@salesforce/kit@4.0.12':
     dependencies:
       '@salesforce/ts-types': 3.2.4
 
@@ -10865,12 +10949,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@salesforce/plugin-command-reference@3.1.163(@types/node@26.6.6)(supports-color@8.1.1)':
+  '@salesforce/plugin-command-reference@3.1.163(@types/node@26.6.12)(supports-color@8.1.1)':
     dependencies:
       '@oclif/core': 5.1.15
       '@salesforce/core': 9.6.0
       '@salesforce/kit': 4.0.10
-      '@salesforce/sf-plugins-core': 13.0.9(@types/node@26.6.6)
+      '@salesforce/sf-plugins-core': 13.0.9(@types/node@26.6.12)
       '@salesforce/ts-types': 3.2.4
       chalk: 5.6.2
       debug: 4.4.3(supports-color@8.1.1)
@@ -10883,6 +10967,24 @@ snapshots:
       - utf-8-validate
 
   '@salesforce/schemas@1.10.3': {}
+
+  '@salesforce/sf-plugins-core@12.2.28(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/confirm': 6.3.0(@types/node@26.6.12)
+      '@inquirer/password': 5.2.0(@types/node@26.6.12)
+      '@oclif/core': 4.14.0
+      '@oclif/table': 0.5.9
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@salesforce/ts-types': 2.0.12
+      ansis: 3.17.0
+      cli-progress: 3.12.0
+      terminal-link: 3.0.0
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - react-devtools-core
+      - utf-8-validate
 
   '@salesforce/sf-plugins-core@12.2.28(@types/node@26.6.6)':
     dependencies:
@@ -10902,10 +11004,10 @@ snapshots:
       - react-devtools-core
       - utf-8-validate
 
-  '@salesforce/sf-plugins-core@13.0.9(@types/node@26.6.6)':
+  '@salesforce/sf-plugins-core@13.0.9(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/confirm': 6.4.1(@types/node@26.6.6)
-      '@inquirer/password': 5.3.1(@types/node@26.6.6)
+      '@inquirer/confirm': 6.4.1(@types/node@26.6.12)
+      '@inquirer/password': 5.3.1(@types/node@26.6.12)
       '@oclif/core': 5.1.15
       '@oclif/table': 1.0.8
       '@salesforce/core': 9.6.0
@@ -11190,11 +11292,11 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
 
-  '@simplysf/simply-flow-core@0.2.18':
+  '@simplysf/simply-flow-core@0.2.21':
     dependencies:
       '@salesforce/core': 8.32.6
-      '@simplysf/simply-core': 1.13.0
-      glob: 14.0.7
+      '@simplysf/simply-core': 1.13.3
+      glob: 14.0.9
 
   '@simplysf/simply-gitlab-core@0.15.0': {}
 
@@ -11232,7 +11334,7 @@ snapshots:
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core': 1.13.3
-      '@simplysf/simply-report': 1.0.8
+      '@simplysf/simply-report': 1.0.9
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.0.3
       zod: 4.6.7
@@ -11265,9 +11367,9 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
 
-  '@simplysf/simply-schema-core@0.2.5':
+  '@simplysf/simply-schema-core@0.2.6':
     dependencies:
-      '@simplysf/simply-report': 1.0.8
+      '@simplysf/simply-report': 1.0.9
       exceljs: 4.4.0
 
   '@simplysf/simply-settings-core@0.3.7(supports-color@8.1.1)':
@@ -11398,7 +11500,7 @@ snapshots:
     dependencies:
       '@types/http-cache-semantics': 4.2.0
       '@types/keyv': 3.1.4
-      '@types/node': 26.6.5
+      '@types/node': 26.6.6
       '@types/responselike': 1.0.3
 
   '@types/chai@5.2.3':
@@ -11442,7 +11544,7 @@ snapshots:
 
   '@types/keyv@3.1.4':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@types/mdast@4.0.4':
     dependencies:
@@ -11454,7 +11556,7 @@ snapshots:
 
   '@types/mute-stream@0.0.4':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   '@types/nlcst@2.0.3':
     dependencies:
@@ -11470,7 +11572,7 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/node@26.6.5':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -11495,15 +11597,15 @@ snapshots:
 
   '@types/responselike@1.0.3':
     dependencies:
-      '@types/node': 26.6.5
+      '@types/node': 26.6.6
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
-  '@types/shelljs@0.10.0':
+  '@types/shelljs@0.10.1':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
       fast-glob: 3.3.3
 
   '@types/sinon@22.0.2':
@@ -11662,7 +11764,7 @@ snapshots:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/visitor-keys': 8.74.0
       debug: 4.4.3(supports-color@8.1.1)
-      minimatch: 11.0.10
+      minimatch: 11.0.12
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -11796,7 +11898,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+      vitest: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -11807,13 +11909,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))':
+  '@vitest/mocker@4.1.12(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -12211,6 +12313,10 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
+  brace-expansion@5.1.4:
+    dependencies:
+      balanced-match: 4.0.4
+
   braces@3.0.3:
     dependencies:
       fill-range: 7.1.1
@@ -12249,7 +12355,7 @@ snapshots:
     dependencies:
       '@npmcli/fs': 6.0.0
       fs-minipass: 3.0.3
-      glob: 14.0.6
+      glob: 14.0.7
       lru-cache: 11.5.3
       minipass: 7.1.3
       minipass-collect: 2.0.1
@@ -12587,9 +12693,9 @@ snapshots:
       object-assign: 4.1.1
       vary: 1.1.2
 
-  cosmiconfig-typescript-loader@6.3.0(@types/node@26.6.6)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript@5.9.3):
+  cosmiconfig-typescript-loader@6.3.0(@types/node@26.6.12)(cosmiconfig@9.0.2(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
       cosmiconfig: 9.0.2(typescript@5.9.3)
       jiti: 2.6.1
       typescript: 5.9.3
@@ -13364,7 +13470,7 @@ snapshots:
     dependencies:
       csprng: 0.1.2
       faye-websocket: 0.12.0
-      tough-cookie: 6.1.0
+      tough-cookie: 6.1.1
       tunnel-agent: 0.6.0
 
   fd-package-json@2.0.0:
@@ -13449,6 +13555,14 @@ snapshots:
   form-data-encoder@2.1.4: {}
 
   form-data@4.0.6:
+    dependencies:
+      asynckit: 0.4.0
+      combined-stream: 1.0.8
+      es-set-tostringtag: 2.1.0
+      hasown: 2.0.4
+      mime-types: 2.1.35
+
+  form-data@4.0.7:
     dependencies:
       asynckit: 0.4.0
       combined-stream: 1.0.8
@@ -13594,15 +13708,15 @@ snapshots:
       minipass: 7.1.3
       path-scurry: 2.0.2
 
-  glob@14.0.6:
+  glob@14.0.7:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
-  glob@14.0.7:
+  glob@14.0.9:
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.12
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -14191,16 +14305,16 @@ snapshots:
 
   inline-style-parser@0.2.9: {}
 
-  inquirer@14.2.5(@types/node@26.6.6):
+  inquirer@14.2.5(@types/node@26.6.12):
     dependencies:
       '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@26.6.6)
-      '@inquirer/prompts': 8.8.1(@types/node@26.6.6)
-      '@inquirer/type': 4.2.1(@types/node@26.6.6)
+      '@inquirer/core': 12.1.1(@types/node@26.6.12)
+      '@inquirer/prompts': 8.8.1(@types/node@26.6.12)
+      '@inquirer/type': 4.2.1(@types/node@26.6.12)
       mute-stream: 3.0.0
       run-async: 4.0.6
     optionalDependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   ip-address@10.7.4: {}
 
@@ -14365,7 +14479,7 @@ snapshots:
   jsdoc-type-pratt-parser@9.2.2:
     dependencies:
       '@types/estree': 1.0.10
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
 
   jsesc@3.1.0: {}
 
@@ -14429,6 +14543,13 @@ snapshots:
       readable-stream: 2.3.8
       setimmediate: 1.0.5
 
+  jszip@3.10.2:
+    dependencies:
+      lie: 3.3.0
+      pako: 1.0.11
+      readable-stream: 2.3.8
+      setimmediate: 1.0.5
+
   just-diff-apply@5.5.0: {}
 
   just-diff@5.2.0: {}
@@ -14462,7 +14583,7 @@ snapshots:
     dependencies:
       readable-stream: 2.3.8
 
-  lerna@10.1.3(@types/node@26.6.6)(supports-color@8.1.1)(typescript@5.9.3):
+  lerna@10.1.3(@types/node@26.6.12)(supports-color@8.1.1)(typescript@5.9.3):
     dependencies:
       '@npmcli/arborist': 10.0.4(supports-color@8.1.1)
       '@npmcli/package-json': 8.0.1
@@ -14487,7 +14608,7 @@ snapshots:
       import-local: 3.2.0
       ini: 7.0.0
       init-package-json: 9.0.0
-      inquirer: 14.2.5(@types/node@26.6.6)
+      inquirer: 14.2.5(@types/node@26.6.12)
       js-yaml: 5.5.0
       libnpmaccess: 11.0.0(supports-color@8.1.1)
       libnpmpublish: 12.0.1(supports-color@8.1.1)
@@ -14712,6 +14833,8 @@ snapshots:
   lru-cache@11.5.3: {}
 
   lru-cache@11.5.4: {}
+
+  lru-cache@11.6.0: {}
 
   lru-cache@7.18.3: {}
 
@@ -15365,6 +15488,11 @@ snapshots:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.2
 
+  minimatch@11.0.12:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.4
+
   minimatch@11.0.8:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -15553,7 +15681,7 @@ snapshots:
 
   npm-packlist@11.3.2:
     dependencies:
-      glob: 14.0.6
+      glob: 14.0.7
       ignore-walk: 9.0.1
       proc-log: 7.0.0
 
@@ -15729,7 +15857,7 @@ snapshots:
 
   obug@3.0.0: {}
 
-  oclif@4.24.0(@types/node@26.6.6)(supports-color@7.2.0):
+  oclif@4.24.0(@types/node@26.6.12)(supports-color@7.2.0):
     dependencies:
       '@aws-sdk/client-cloudfront': 3.1123.0
       '@aws-sdk/client-s3': 3.1123.0
@@ -15738,7 +15866,7 @@ snapshots:
       '@inquirer/select': 2.5.0
       '@oclif/core': 4.14.0
       '@oclif/plugin-help': 6.3.0
-      '@oclif/plugin-not-found': 3.3.0(@types/node@26.6.6)
+      '@oclif/plugin-not-found': 3.3.0(@types/node@26.6.12)
       '@oclif/plugin-warn-if-update-available': 3.2.0(supports-color@7.2.0)
       ansis: 3.17.0
       async-retry: 1.3.3
@@ -16016,7 +16144,7 @@ snapshots:
 
   path-scurry@3.0.3:
     dependencies:
-      lru-cache: 11.5.4
+      lru-cache: 11.6.0
       minipass: 7.1.3
 
   path-to-regexp@6.3.0: {}
@@ -16116,7 +16244,7 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier@3.9.10: {}
+  prettier@3.10.2: {}
 
   pretty-ms@9.3.1:
     dependencies:
@@ -17100,15 +17228,15 @@ snapshots:
 
   tldts-core@7.4.11: {}
 
-  tldts-core@7.6.4: {}
+  tldts-core@7.6.8: {}
 
   tldts@7.4.11:
     dependencies:
       tldts-core: 7.4.11
 
-  tldts@7.6.4:
+  tldts@7.6.8:
     dependencies:
-      tldts-core: 7.6.4
+      tldts-core: 7.6.8
 
   tmp@0.2.7: {}
 
@@ -17133,9 +17261,9 @@ snapshots:
     dependencies:
       tldts: 7.4.11
 
-  tough-cookie@6.1.0:
+  tough-cookie@6.1.1:
     dependencies:
-      tldts: 7.6.4
+      tldts: 7.6.8
 
   traverse@0.3.9: {}
 
@@ -17168,14 +17296,14 @@ snapshots:
       tslib: 2.8.1
       typescript: 5.9.3
 
-  ts-node@10.9.2(@types/node@26.6.6)(typescript@5.9.3):
+  ts-node@10.9.2(@types/node@26.6.12)(typescript@5.9.3):
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       '@tsconfig/node10': 1.0.13
       '@tsconfig/node12': 1.0.11
       '@tsconfig/node14': 1.0.3
       '@tsconfig/node16': 1.0.4
-      '@types/node': 26.6.6
+      '@types/node': 26.6.12
       acorn: 8.18.0
       acorn-walk: 8.3.5
       arg: 4.1.3
@@ -17451,6 +17579,21 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
+  vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1):
+    dependencies:
+      lightningcss: 1.33.0
+      picomatch: 4.0.7
+      postcss: 8.5.34
+      rolldown: 1.3.4
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@types/node': 26.6.12
+      esbuild: 0.28.2
+      fsevents: 2.3.3
+      jiti: 2.6.1
+      napi-windows-process-start-time: 0.1.0
+      yaml: 2.9.1
+
   vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
@@ -17470,10 +17613,10 @@ snapshots:
     optionalDependencies:
       vite: 8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
 
-  vitest@4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)):
+  vitest@4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+      '@vitest/mocker': 4.1.12(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -17490,7 +17633,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 8.4.1(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 26.6.6
