@@ -40,7 +40,7 @@ sf plugins install @simplysf/simply-sobject
 | [`simply-apex`](/plugins/simply-apex/)               | Executing anonymous Apex, purging debug logs, and managing trace flags    |
 | [`simply-community`](/plugins/simply-community/)     | Publishing Salesforce Communities (Experience Cloud sites)                |
 | [`simply-data`](/plugins/simply-data/)               | Uploading and downloading files in a Salesforce org                       |
-| [`simply-document`](/plugins/simply-document/)       | Generating project documentation and change reports                       |
+| [`simply-document`](/document/)                      | Generating project documentation and change reports                       |
 | [`simply-flow`](/plugins/simply-flow/)               | Deleting Flows and pruning obsolete Flow versions for destructive deploys |
 | [`simply-package`](/plugins/simply-package/)         | Package dependencies and versions, and installed package components       |
 | [`simply-permissions`](/plugins/simply-permissions/) | Analyzing and building permission sets                                    |
