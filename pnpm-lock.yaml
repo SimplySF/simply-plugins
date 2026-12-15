@@ -123,7 +123,7 @@ importers:
         specifier: workspace:^3.1.0
         version: link:../simply-data
       '@simplysf/simply-document':
-        specifier: workspace:^0.6.4
+        specifier: workspace:^0.6.5
         version: link:../simply-document
       '@simplysf/simply-flow':
         specifier: workspace:^0.5.15
