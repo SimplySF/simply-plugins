@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.5.15](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-flow%400.5.14...%40simplysf%2Fsimply-flow%400.5.15) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump @simplysf/simply-flow-core from 0.2.18 to 0.2.21 ([#195](https://github.com/SimplySF/simply-plugins/issues/195)) ([6b363df](https://github.com/SimplySF/simply-plugins/commit/6b363df548c4212cfb60c3a51412837662466ed3))
+
 ## [0.5.14](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-flow%400.5.13...%40simplysf%2Fsimply-flow%400.5.14) (2026-12-07)
 
 ### Bug Fixes
