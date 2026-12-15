@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.1.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.2...%40simplysf%2Fsimply-permissions%405.1.3) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump all simply-plugins-core dependencies to latest ([#200](https://github.com/SimplySF/simply-plugins/issues/200)) ([e6f9fff](https://github.com/SimplySF/simply-plugins/commit/e6f9fffe7615159151fa7cfed2dc016be52c803d))
+
 ## [5.1.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.1...%40simplysf%2Fsimply-permissions%405.1.2) (2026-12-14)
 
 ### Bug Fixes

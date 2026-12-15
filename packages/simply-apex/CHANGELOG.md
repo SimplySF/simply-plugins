@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.13](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-apex%402.0.12...%40simplysf%2Fsimply-apex%402.0.13) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump all simply-plugins-core dependencies to latest ([#200](https://github.com/SimplySF/simply-plugins/issues/200)) ([e6f9fff](https://github.com/SimplySF/simply-plugins/commit/e6f9fffe7615159151fa7cfed2dc016be52c803d))
+
 ## [2.0.12](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-apex%402.0.11...%40simplysf%2Fsimply-apex%402.0.12) (2026-12-07)
 
 ### Bug Fixes

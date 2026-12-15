@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.6.6](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-document%400.6.5...%40simplysf%2Fsimply-document%400.6.6) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump all simply-plugins-core dependencies to latest ([#200](https://github.com/SimplySF/simply-plugins/issues/200)) ([e6f9fff](https://github.com/SimplySF/simply-plugins/commit/e6f9fffe7615159151fa7cfed2dc016be52c803d))
+
 ## [0.6.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-document%400.6.4...%40simplysf%2Fsimply-document%400.6.5) (2026-12-15)
 
 **Note:** Version bump only for package @simplysf/simply-document
