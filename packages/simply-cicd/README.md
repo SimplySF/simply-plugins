@@ -1280,7 +1280,9 @@ DESCRIPTION
 
   Validates the deployment config file (explicit, or derived from --source-branch-name) and, if --deploy-rules-file is
   given, the deployment rules file. A missing file is skipped with a warning; a malformed or schema-invalid file fails
-  the command.
+  the command. When both files are given, the config is also checked against the rules as a deploy would check it, so a
+  rule that names an `sfdx-project.json` dependency missing from the config fails the command. A missing config file
+  counts as an empty config for this check.
 
 EXAMPLES
   $ sf simply cicd deploy happy-soup validate --source-branch-name release/uat
@@ -1619,6 +1621,9 @@ DESCRIPTION
 
   Validates `config/deploy.json` (or the path given by --deploy-config-file) and, if --deploy-rules-file is given, the
   deployment rules file. A missing file is skipped with a warning; a malformed or schema-invalid file fails the command.
+  When both files are given, the config is also checked against the rules as a deploy would check it, so a rule that
+  names an `sfdx-project.json` dependency missing from the config fails the command. A missing config file counts as an
+  empty config for this check.
 
 EXAMPLES
   $ sf simply cicd deploy project validate
@@ -1650,8 +1655,10 @@ GLOBAL FLAGS
 DESCRIPTION
   Validate deployment configuration files against their JSON schemas.
 
-  Validates the deployment config file (`deploy.json`) and deployment rules file independently against their schemas. A
-  missing file is skipped with a warning; a malformed or schema-invalid file fails the command.
+  Validates the deployment config file (`deploy.json`) and deployment rules file against their schemas. A missing file
+  is skipped with a warning; a malformed or schema-invalid file fails the command. When both files are given, the config
+  is also checked against the rules as a deploy would check it, so a rule that names an `sfdx-project.json` dependency
+  missing from the config fails the command. A missing config file counts as an empty config for this check.
 
   This is the generic form of the command, with no namespace-specific default file paths — see `deploy project validate`
   and `deploy happy-soup validate` for versions with sensible defaults for those deployment styles.
