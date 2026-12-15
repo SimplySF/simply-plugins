@@ -138,7 +138,7 @@ importers:
         specifier: workspace:^1.10.0
         version: link:../simply-project
       '@simplysf/simply-schema':
-        specifier: workspace:^0.4.7
+        specifier: workspace:^0.4.8
         version: link:../simply-schema
       '@simplysf/simply-settings':
         specifier: workspace:^0.3.13
