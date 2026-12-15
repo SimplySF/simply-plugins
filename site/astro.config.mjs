@@ -10,6 +10,12 @@ const base = '/simply-plugins';
 export default defineConfig({
   site: 'https://simplysf.github.io',
   base,
+  // A plugin page that grew into its own section (see SECTIONED_PLUGINS in
+  // scripts/sync-command-reference.mjs) keeps its old URL working. Astro adds `base` to the old
+  // path but not to the destination.
+  redirects: {
+    '/plugins/simply-document': `${base}/document/`,
+  },
   markdown: {
     remarkPlugins: [remarkBaseLinks(base)],
   },
@@ -40,7 +46,15 @@ export default defineConfig({
             { label: 'Apex', slug: 'plugins/simply-apex' },
             { label: 'Community', slug: 'plugins/simply-community' },
             { label: 'Data', slug: 'plugins/simply-data' },
-            { label: 'Document', slug: 'plugins/simply-document' },
+            {
+              label: 'Document',
+              collapsed: true,
+              items: [
+                { label: 'Overview', slug: 'document' },
+                { label: 'Guides', items: [{ autogenerate: { directory: 'document/guides' } }] },
+                { label: 'Reference', items: [{ autogenerate: { directory: 'document/reference' } }] },
+              ],
+            },
             { label: 'Flow', slug: 'plugins/simply-flow' },
             { label: 'Package', slug: 'plugins/simply-package' },
             { label: 'Permissions', slug: 'plugins/simply-permissions' },
