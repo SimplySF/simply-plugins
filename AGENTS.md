@@ -53,3 +53,11 @@ The docs site (`site/`) rebuilds its command-reference pages from each package's
 from what's actually live. Adding a brand-new package additionally needs two manual registrations
 nothing regenerates for you: an entry in `OTHER_PLUGIN_DIRS` in
 `site/scripts/sync-command-reference.mjs`, and a sidebar entry in `site/astro.config.mjs`.
+
+A plugin with user-facing guides, not just a command reference, gets its own section instead, as
+`simply-document` (`site/src/content/docs/document/`) and `simply-cicd` do: hand-written overview
+and `guides/`, and a generated `reference/`. Register it in `SECTIONED_PLUGINS` rather than
+`OTHER_PLUGIN_DIRS`; its `readmeSections` copies reference material that follows the README's
+commands block (such as a template's data shape) onto the site, so it's written once, in the README.
+When an existing plugin page moves into a section, add a redirect from its old URL in
+`site/astro.config.mjs`.

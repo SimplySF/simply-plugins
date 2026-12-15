@@ -75,7 +75,7 @@ FLAG DESCRIPTIONS
     available partials.
 ```
 
-_See code: [lib/commands/simply/document/diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.4/packages/simply-document/lib/commands/simply/document/diff.js)_
+_See code: [lib/commands/simply/document/diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.5/packages/simply-document/lib/commands/simply/document/diff.js)_
 
 ## `sf simply document erd`
 
@@ -123,7 +123,7 @@ EXAMPLES
   $ sf simply document erd --directory force-app --output-file erd.md --title "Billing data model"
 ```
 
-_See code: [lib/commands/simply/document/erd.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.4/packages/simply-document/lib/commands/simply/document/erd.js)_
+_See code: [lib/commands/simply/document/erd.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.5/packages/simply-document/lib/commands/simply/document/erd.js)_
 
 ## `sf simply document generate`
 
@@ -169,18 +169,24 @@ FLAG DESCRIPTIONS
     for the data shape.
 ```
 
-_See code: [lib/commands/simply/document/generate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.4/packages/simply-document/lib/commands/simply/document/generate.js)_
+_See code: [lib/commands/simply/document/generate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.6.5/packages/simply-document/lib/commands/simply/document/generate.js)_
 <!-- commandsstop -->
 
 ## Custom Templates
 
 Both commands render a built-in [Handlebars](https://handlebarsjs.com/) template by default. Pass `--template-file` to render your own template instead — it's compiled against the exact same Handlebars instance as the built-in template, so it can use any partial or helper the built-in template uses, and receives the exact same data.
 
-A template file is just Handlebars source (typically saved with an `.hbs` extension, though the extension itself doesn't matter — the file is read as plain text). Nothing is auto-escaped as Confluence storage format or any other target; you control the entire output, so a custom template can produce plain HTML, Markdown, or anything else Handlebars can produce as text.
+A template file is just Handlebars source (typically saved with an `.hbs` extension, though the extension itself doesn't matter — the file is read as plain text). You control the entire output, so a custom template can produce HTML, Markdown, or any other text.
+
+Handlebars HTML-escapes every `{{value}}`: `&`, `<`, `>`, `"`, `'`, `` ` ``, and `=` become entities. That's right for HTML and Confluence storage format. For any other output, such as Markdown, use triple braces, `{{{value}}}`, to write a value as it is.
+
+Only the Handlebars built-in helpers (`if`, `unless`, `each`, `with`, `lookup`, `log`) and the helpers and partials named below are available. A template can't register its own.
 
 ### `sf simply document diff --template-file`
 
 The data passed to the template is a plain object keyed by **component type**, where each value is an array of changed-component records. A key is present only if at least one changed file mapped to that component type — check for a key's existence with `{{#if someKey}}` before iterating it, the same way the built-in template does.
+
+There's one entry per changed file, so a component made of several files can appear more than once: an Apex class and its `-meta.xml` are two entries (`MyClass` and `MyClass.cls-meta`), and each changed field file is an entry for its object.
 
 Each entry in a component type's array has this shape:
 
@@ -280,7 +286,7 @@ A field in `customFields` has this shape:
 | `unique`          | string? | `"true"`/`"false"`.                                                                                                                                                          |
 | `miniDescription` | string? | Same convention as the object's `miniDescription`.                                                                                                                           |
 
-A `loud` helper is pre-registered and available to your template — it upper-cases a string, handy for rendering the `"true"`/`"false"` string fields above the way the built-in template does (`{{#if this.required}}{{loud this.required}}{{else}}FALSE{{/if}}`):
+A `loud` helper is pre-registered and available to your template — it upper-cases a string, handy for rendering the `"true"`/`"false"` string fields above the way the built-in template does (`{{#if this.required}}{{loud this.required}}{{else}}FALSE{{/if}}`). It fails the render on a missing value, so guard an optional field with `{{#if}}` before passing it to `loud`. Note that `{{#if}}` is true for the string `"false"`, since any non-empty string is: test a `"true"`/`"false"` field by rendering it, not with `{{#if}}`.
 
 ```handlebars
 <h1>My Custom Technical Design Document</h1>
@@ -288,7 +294,7 @@ A `loud` helper is pre-registered and available to your template — it upper-ca
 <h2>Apex Classes</h2>
 <ul>
   {{#each apexClasses}}
-    <li>{{this.name}} ({{loud this.status}})</li>
+    <li>{{this.name}}{{#if this.status}} ({{loud this.status}}){{/if}}</li>
   {{/each}}
 </ul>
 
