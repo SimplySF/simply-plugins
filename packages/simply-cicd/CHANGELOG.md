@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.34.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.34.2...%40simplysf%2Fsimply-cicd%400.34.3) (2026-12-16)
+
+### Bug Fixes
+
+- **simply-cicd:** only require a deploy config entry for a dependency the MR changes ([#201](https://github.com/SimplySF/simply-plugins/issues/201)) ([e3019f4](https://github.com/SimplySF/simply-plugins/commit/e3019f4b4e2c891653f07b3652cec5f4368d4ea9))
+
 ## [0.34.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.34.1...%40simplysf%2Fsimply-cicd%400.34.2) (2026-12-15)
 
 ### Bug Fixes
