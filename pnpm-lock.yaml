@@ -280,8 +280,8 @@ importers:
         specifier: ^2.0.12
         version: 2.0.12
       '@simplysf/simply-cicd-core':
-        specifier: ^0.22.1
-        version: 0.22.1(supports-color@8.1.1)
+        specifier: ^0.23.0
+        version: 0.23.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2981,8 +2981,8 @@ packages:
     resolution: {integrity: sha512-4i+ctKADQZ9+HAVMIk9RZGkVOOKByb4l7lQutk8rYQLU3b3Jez6QJRTLTYixPjgcXo8KvJSpvcRWeuUR/tK2CA==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-cicd-core@0.22.1':
-    resolution: {integrity: sha512-EkMsE6a40aFBrL2yvNUPGrhM8/bmdVFoH5FuXSOpHpQpHplyu9p2Co4u/xoyp2i4L/GVQDmkHrH8aLGqqABxeQ==}
+  '@simplysf/simply-cicd-core@0.23.0':
+    resolution: {integrity: sha512-oBfRpNSofePR/hN5RCrNYpaAuv6/d8+kTgE9bwR10kKBkWqwRQQtcXpvpgWMEhe1fTialHL0NUdyp5U82mPh4Q==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-community-core@0.2.34':
@@ -11142,7 +11142,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-cicd-core@0.22.1(supports-color@8.1.1)':
+  '@simplysf/simply-cicd-core@0.23.0(supports-color@8.1.1)':
     dependencies:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6

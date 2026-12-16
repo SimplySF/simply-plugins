@@ -482,9 +482,10 @@ DESCRIPTION
 
   Validates the deployment config file (explicit, or derived from --source-branch-name) and, if --deploy-rules-file is
   given, the deployment rules file. A missing file is skipped with a warning; a malformed or schema-invalid file fails
-  the command. When both files are given, the config is also checked against the rules as a deploy would check it, so a
-  rule that names an `sfdx-project.json` dependency missing from the config fails the command. A missing config file
-  counts as an empty config for this check.
+  the command. When both files are given, the config is also checked against the rules as a deploy would check it. In a
+  merge or pull request pipeline, a rule also fails the command when it names an `sfdx-project.json` dependency that the
+  request adds or changes the version of, but that is missing from the config. A missing config file counts as an empty
+  config for this check.
 
 EXAMPLES
   $ sf simply cicd deploy happy-soup validate --source-branch-name release/uat
