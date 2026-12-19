@@ -172,8 +172,8 @@ importers:
         specifier: ^0.15.4
         version: 0.15.4(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -243,8 +243,8 @@ importers:
         specifier: ^0.4.17
         version: 0.4.17(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -317,8 +317,8 @@ importers:
         specifier: ^0.2.34
         version: 0.2.34(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -354,8 +354,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-data-core':
         specifier: ^0.4.1
         version: 0.4.1
@@ -428,8 +428,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-flow-core':
         specifier: ^0.2.21
         version: 0.2.21
@@ -468,8 +468,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-package-core':
         specifier: ^0.8.1
         version: 0.8.1(supports-color@8.1.1)
@@ -511,8 +511,8 @@ importers:
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-permissions-core':
         specifier: ^0.11.6
         version: 0.11.6(supports-color@8.1.1)
@@ -573,8 +573,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.10.0
-        version: 1.10.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -613,8 +613,8 @@ importers:
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-schema-core':
         specifier: ^0.2.6
         version: 0.2.6
@@ -696,8 +696,8 @@ importers:
         specifier: ^0.4.17
         version: 0.4.17(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-package-core':
         specifier: ^0.8.1
         version: 0.8.1(supports-color@8.1.1)
@@ -730,8 +730,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.7.0
-        version: 1.7.0
+        specifier: ^1.13.3
+        version: 1.13.3
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
@@ -2234,10 +2234,6 @@ packages:
     resolution: {integrity: sha512-EejRrqFmn5No4lCiHYPlN5UFRCLo7gEoflNNisxca8AMZFzEO+sdj/aUHGzjzXf4a9K2cbXNZ+4eL4lkiIEsGw==}
     engines: {node: '>=22'}
 
-  '@jsforce/jsforce-node@3.13.1':
-    resolution: {integrity: sha512-vpHhwc+Wcufk9vARzL4oxYSzg8ndNButSn88D6pMImjns7/NTkwPZ9qQwD2F/P4c+A0lwTyDl4Alry0BMgFsTg==}
-    engines: {node: '>=22'}
-
   '@jsforce/jsforce-node@3.13.4':
     resolution: {integrity: sha512-qAaK03OwByrCfSNj4Rz/1kLOZtHFaLujqvlEMCG+I+8ypT3FcBKX/1xNnYCp399ThrmSIyKk+LRwwpCJSXNe1Q==}
     engines: {node: '>=22'}
@@ -2989,16 +2985,8 @@ packages:
     resolution: {integrity: sha512-ElIrWFivny6oGsbuLqU6CbZFnzwoYEYqgQokuPP1AIUP/dRNvxNNbzKzX1r6yXMm9VH6Cfaof16FaGl7kkGY1A==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-core@1.10.0':
-    resolution: {integrity: sha512-UAT253DUSbiOLXF4Ox2VBpF6eKab1VDXLqWU8PqqW2A5Jxk9kCzUwE8bk1yHpiImMPxlTb8ROH4TOGGmVIM+jg==}
-    engines: {node: '>=22.0.0'}
-
   '@simplysf/simply-core@1.13.3':
     resolution: {integrity: sha512-eJ8oqIWBT6s/SvkKomZfPaHanGz4evmhexqNwvitoPRIUfhhPwKM7DcZt+RV+wXBkn65jrLqTHtN9D4gnjFgHQ==}
-    engines: {node: '>=22.0.0'}
-
-  '@simplysf/simply-core@1.7.0':
-    resolution: {integrity: sha512-/y+Vm2SAS+K/BAm1HKRnUnzrhJI9ikO4zkxjOR9tVcI7hNPozQv3v1wyaC55YxSNR72m1VjsEch5wPy8qUi9wQ==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-data-core@0.4.1':
@@ -4907,10 +4895,6 @@ packages:
   faye@1.4.1:
     resolution: {integrity: sha512-Cg/khikhqlvumHO3efwx2tps2ZgQRjUMrO24G0quz7MMzRYYaEjU224YFXOeuPIvanRegIchVxj6pmHK1W0ikA==}
     engines: {node: '>=0.8.0'}
-
-  faye@1.4.3:
-    resolution: {integrity: sha512-MVbPkUDW31a8tWgdGppHrkuV8+/9eq5u5T5AnrS95HU52YJyy9sx1DYGY7xRL0u/suckuctgxRMunTXIDdxRTg==}
-    engines: {node: '>=14'}
 
   faye@1.5.1:
     resolution: {integrity: sha512-2I62UFeZDfAgwm/GgfPlNmMTc5vG39L7fwe0U2mfRTu4nuLEd7WXtvdyi+N2a6OCu6mpcX9vLIvlu9E8GrZNKA==}
@@ -7988,10 +7972,6 @@ packages:
     resolution: {integrity: sha512-YQ3WlbqjYMmNpdvDH64jAgLjxuAR9+649calDWhbshYaeQGO2bR4nI94ORJmwI3J9YhoKQnpyGOK+0zlWS5N5Q==}
     engines: {node: '>=22.19.0'}
 
-  undici@8.12.4:
-    resolution: {integrity: sha512-8Mx+uNKKER2bA4AdtedkqRbwUCIJFr2nJckXRe5yrDqzePqwLP7VNcctN8/XdmDSbF7mS+jJKIszlL+vbam1VA==}
-    engines: {node: '>=22.19.0'}
-
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
@@ -10017,20 +9997,7 @@ snapshots:
       faye: 1.4.1
       form-data: 4.0.6
       multistream: 3.1.0
-      undici: 8.12.4
-      xml2js: 0.6.2
-
-  '@jsforce/jsforce-node@3.13.1':
-    dependencies:
-      '@sindresorhus/is': 4.6.0
-      base64url: 3.0.1
-      cross-spawn: 7.1.2
-      csv-parse: 7.0.3
-      csv-stringify: 6.9.0
-      faye: 1.4.3
-      form-data: 4.0.6
-      multistream: 3.1.0
-      undici: 8.12.4
+      undici: 8.14.1
       xml2js: 0.6.2
 
   '@jsforce/jsforce-node@3.13.4':
@@ -11172,17 +11139,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-core@1.10.0':
-    dependencies:
-      '@jsforce/jsforce-node': 3.13.1
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      csv-parse: 7.0.3
-      csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.1
-      undici: 8.12.4
-      zod: 4.6.7
-
   '@simplysf/simply-core@1.13.3':
     dependencies:
       '@jsforce/jsforce-node': 3.13.4
@@ -11193,17 +11149,6 @@ snapshots:
       csv-stringify: 6.9.0
       fast-xml-parser: 5.12.1
       undici: 8.14.1
-      zod: 4.6.7
-
-  '@simplysf/simply-core@1.7.0':
-    dependencies:
-      '@jsforce/jsforce-node': 3.13.1
-      '@salesforce/core': 8.32.6
-      '@salesforce/kit': 3.2.6
-      csv-parse: 7.0.3
-      csv-stringify: 6.9.0
-      fast-xml-parser: 5.12.1
-      undici: 8.12.4
       zod: 4.6.7
 
   '@simplysf/simply-data-core@0.4.1':
@@ -13346,13 +13291,6 @@ snapshots:
       csprng: 0.1.2
       faye-websocket: 0.11.4
       safe-buffer: 5.2.1
-      tough-cookie: 6.0.2
-      tunnel-agent: 0.6.0
-
-  faye@1.4.3:
-    dependencies:
-      csprng: 0.1.2
-      faye-websocket: 0.11.4
       tough-cookie: 6.0.2
       tunnel-agent: 0.6.0
 
@@ -17279,8 +17217,6 @@ snapshots:
   undici@7.30.1: {}
 
   undici@8.10.1: {}
-
-  undici@8.12.4: {}
 
   undici@8.14.1: {}
 
