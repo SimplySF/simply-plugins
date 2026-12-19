@@ -30,8 +30,8 @@ importers:
         specifier: ^5.3.99
         version: 5.3.99(supports-color@8.1.1)
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@types/debug':
         specifier: ^4.1.12
         version: 4.1.13
@@ -182,8 +182,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -216,8 +216,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -256,8 +256,8 @@ importers:
         specifier: ^8.4.39
         version: 8.4.39
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -290,8 +290,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -327,8 +327,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -373,8 +373,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -407,8 +407,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -441,8 +441,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -484,8 +484,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -527,8 +527,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -589,8 +589,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -635,8 +635,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -669,8 +669,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@salesforce/source-deploy-retrieve':
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
@@ -746,8 +746,8 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0
       '@salesforce/plugin-command-reference':
-        specifier: ^3.1.163
-        version: 3.1.163(@types/node@26.6.12)(supports-color@8.1.1)
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
@@ -1870,6 +1870,10 @@ packages:
     resolution: {integrity: sha512-WwCc5T9554vU/M3W6mztOJvZK/5RgMwQsGlSZSZpKA/H2IfsTWIPdn1WiS8+HHjhe3H0IsmQCXUlDbvGM6vvuA==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
+  '@inquirer/ansi@2.1.2':
+    resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+
   '@inquirer/checkbox@4.3.2':
     resolution: {integrity: sha512-VXukHf0RR1doGe6Sm4F0Em7SWYLTHSsbGfJdS9Ja2bX5/D5uwVOEjr07cncLROdBvmnvCATYEWlHqYmXv2IlQA==}
     engines: {node: '>=18'}
@@ -1919,6 +1923,15 @@ packages:
       '@types/node':
         optional: true
 
+  '@inquirer/confirm@6.4.2':
+    resolution: {integrity: sha512-4vqBFW+CLfZRwfA5DHAPMvpR3KA7JEoWEpiqkQFAEKKodc60R5I4P2Cus0dKP5hQokkhzvp3plGuhqHY0gvq7A==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
   '@inquirer/core@10.3.2':
     resolution: {integrity: sha512-43RTuEbfP8MbKzedNqBrlhhNKVwoK//vUFNW3Q3vZ88BLcrs4kYpGg+B2mm5p2K/HfygoCxuKwJJiv8PbGmE0A==}
     engines: {node: '>=18'}
@@ -1939,6 +1952,15 @@ packages:
 
   '@inquirer/core@12.1.1':
     resolution: {integrity: sha512-JrVSjoB/+B4le+A/0GyZGv/oIK30KgGNUA0eVtEMNQLUmdpizfyXM0zglUZnwTtHLjpKGRlU/q6Iv5z2GYQw9w==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@inquirer/core@12.1.2':
+    resolution: {integrity: sha512-nKOyNA7cimSDAxFP0P4kl4cOpt1FsGghAlh/PQBoHoz4tKmg9PWhlGD2OEJMuZevR3g8X4SVNrIo7Z6iRzCC4Q==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -2083,6 +2105,15 @@ packages:
       '@types/node':
         optional: true
 
+  '@inquirer/password@5.3.2':
+    resolution: {integrity: sha512-xSC9tCfl9jogTm40DM9aTZn9AeOdgy1lHr05Fa+JF0VzvOS1q1nQwrLEkyJNMaBw0K3gXzckAL5w+KEwz3syvA==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
   '@inquirer/prompts@7.10.1':
     resolution: {integrity: sha512-Dx/y9bCQcXLI5ooQ5KyvA4FTgeo2jYj/7plWfV5Ak5wDPKQZgudKez2ixyfz7tKXzcJciTxqLeK7R9HItwiByg==}
     engines: {node: '>=18'}
@@ -2196,6 +2227,15 @@ packages:
 
   '@inquirer/type@4.3.1':
     resolution: {integrity: sha512-WzfM7UPG5F8fhKPey5pTkAZQrGcGjOHbm6YLotuDdiuAkXEHiHSZh59yNeZs4RyrMHcZEZrl+GOcuLzzfLKJqg==}
+    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
+    peerDependencies:
+      '@types/node': '>=18'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  '@inquirer/type@4.3.2':
+    resolution: {integrity: sha512-8qv52TJcz1pUvUcZ4VFJ2xSQQEI3DVbCUJFfVORQ6qAqgb8XaUuNZaZ6ET3D8p9ZBv2dWvNAKPamXNYk+o2vig==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -2538,8 +2578,8 @@ packages:
     resolution: {integrity: sha512-QCJIZoVJxV7jywgVAUlsQwl3dr3Sa21kfi5z9KrYolbexWJUtFSEtMoNiBWojD05mYycLnB50gp/VxlGdaOCRA==}
     engines: {node: '>=18.0.0'}
 
-  '@oclif/core@5.1.15':
-    resolution: {integrity: sha512-Zf0yyME+Nsw32WAIBqkUz26dmLKRnE0yfDpvZnAH2XBdw+tONV1k7ZtHTWDhFTRZ2ZqpbPkxSmnE4zCaDrx79w==}
+  '@oclif/core@5.1.18':
+    resolution: {integrity: sha512-+xOC24L+EkmOD6dag7+8YVwg3gBZMLwGfy5AvUB8u3tCyAy1y4oeg0xRczAHbNHeLdGLhmQNnDX5oBP6a7UHKg==}
     engines: {node: '>=22.0.0'}
 
   '@oclif/plugin-command-snapshot@5.4.0':
@@ -2828,20 +2868,16 @@ packages:
     resolution: {integrity: sha512-ZR973WoqCgi6cR58WhgokbHVZOaADNKHiuM1FAwS5pTLQnC91xYi04i2e/gpAX2AUf7Ya6zjbusYtZNpSyKKAQ==}
     engines: {node: '>=18.0.0'}
 
-  '@salesforce/core@9.6.0':
-    resolution: {integrity: sha512-zaKpx/G5ECPPTAD/V9qHsYEXA7Q74KmuUHUyKNMDZts5L6j4SwcJOIjSkOSQQNstQQt0sbaVuY8vEUne+xYjKw==}
-    engines: {node: '>=22.0.0'}
-
   '@salesforce/core@9.8.0':
     resolution: {integrity: sha512-nCo+f5ZsP81Y3GFHMftXjn4Cx0nHzpS9QBDyaKRhXXAOtO1rOazlzFRuN9zclwwg2qRQiiLypZ1TwxHxUmvKYA==}
     engines: {node: '>=22.0.0'}
 
+  '@salesforce/core@9.8.2':
+    resolution: {integrity: sha512-ShZhQjZVNyE9B+fMdclomyIAtD6Nw92eUKOsrvcArccGOyHL0jk9MQr02wPBYt6duWD//PAU5U1KBQcSk1ZeYQ==}
+    engines: {node: '>=22.0.0'}
+
   '@salesforce/kit@3.2.6':
     resolution: {integrity: sha512-O8S4LWerHa9Zosqh+IoQjgLtpxMOfObRxaRnUdRV4MLtFUi+bQxQiyFvve6eEaBaMP1b1xVDQpvSvQ+PXEDGFQ==}
-
-  '@salesforce/kit@4.0.10':
-    resolution: {integrity: sha512-LXCswafab7AYmpaEvjHmpI3Ueg4dk9c/vFfHSEenVyx/dF1ABlxmf8kpVyox6iRBBh3RvM5/LkQMtXUv7iSd7w==}
-    engines: {node: '>=22.0.0'}
 
   '@salesforce/kit@4.0.12':
     resolution: {integrity: sha512-ffGwY7wznLNh0L6y4e4OE1ed2n2sA9lRKqGsdUlY6fo05XIMlXXl0IT6XH5fwP9SIRhV3j9zTF4mdyABZ/Pv9A==}
@@ -2851,8 +2887,8 @@ packages:
     resolution: {integrity: sha512-D6a1B4A/OGGpsNgn0IMWYXuDng3mQqXDxr6+sbnuQZWYd1Llp3mnsWffJ21qU+JcyHoshVDubvyMXKM5pQR3eQ==}
     engines: {node: '>=18.0.0'}
 
-  '@salesforce/plugin-command-reference@3.1.163':
-    resolution: {integrity: sha512-anq392VEiME7XH7tyNi78yfSWDsKyJjgNXqY4CsMJbiR2Cy0i0MEjX2OUnihCFCDlFvFEYxnVBF/ztQJRLrbzA==}
+  '@salesforce/plugin-command-reference@3.1.171':
+    resolution: {integrity: sha512-FYgv/M4iNikl8+FsDC1Fikoz3oA+6Jc9JaTKJF6FoyYjB1/XQP5AuBRjRMlZyVIoJ0ZZXsD+VMqIdhUfb97FLQ==}
     engines: {node: '>=22.0.0'}
 
   '@salesforce/schemas@1.10.3':
@@ -2863,8 +2899,8 @@ packages:
     resolution: {integrity: sha512-amfPBfdlgYoM9LCQewtoLWOe29kY7urLnYH1a5G7QLWN74tJeXEkvc1OyM18n+f2MHmpK0/ICAg5Wq276HwxHQ==}
     engines: {node: '>=18.0.0'}
 
-  '@salesforce/sf-plugins-core@13.0.9':
-    resolution: {integrity: sha512-gNM70OJSItqNRYxNFlWK8JsoBTukulTj0WvzfdOPVapMRUgq88Rm/gGnrRML3qB3J/B1tgj0qLGwJM9+mGdFPA==}
+  '@salesforce/sf-plugins-core@13.0.15':
+    resolution: {integrity: sha512-C8v/SIJE9/VYefdR2SwCGGAFDuO3NxyLhra4KIeOoX3tBZZwf1mzIvZhVYilsgmSRj1iGmoJfr/RBComfZkjlw==}
     engines: {node: '>=22.0.0'}
 
   '@salesforce/source-deploy-retrieve@12.37.2':
@@ -3242,8 +3278,8 @@ packages:
   '@types/react@18.3.31':
     resolution: {integrity: sha512-vfEqpXTvwT91yhmwdfouStN2hSKwTvyRs8qpLfADyrq/kxDw0hZM7Wk9Ug1FELj8hIby+S/+kQCSRFF32nv2Qw==}
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
@@ -4599,8 +4635,8 @@ packages:
   es-toolkit@1.52.0:
     resolution: {integrity: sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==}
 
-  es-toolkit@1.53.2:
-    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   esast-util-from-estree@2.0.0:
     resolution: {integrity: sha512-4CyanoAudUSBAn5K13H4JhsMH6L9ZP7XbLVe/dKybkxMO7eDyLsT8UHl9TRNrU2Gr9nz+FovfSIjuXWJ81uVwQ==}
@@ -4878,6 +4914,9 @@ packages:
 
   fast-wrap-ansi@0.2.2:
     resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
   fast-xml-builder@1.3.1:
     resolution: {integrity: sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==}
@@ -6414,6 +6453,10 @@ packages:
 
   minimatch@11.0.12:
     resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.13:
+    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
 
   minimatch@11.0.8:
@@ -8383,8 +8426,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -9634,6 +9677,8 @@ snapshots:
 
   '@inquirer/ansi@2.1.1': {}
 
+  '@inquirer/ansi@2.1.2': {}
+
   '@inquirer/checkbox@4.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
@@ -9686,6 +9731,13 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
+  '@inquirer/confirm@6.4.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
   '@inquirer/core@10.3.2(@types/node@26.6.12)':
     dependencies:
       '@inquirer/ansi': 1.0.2
@@ -9731,6 +9783,19 @@ snapshots:
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
+      mute-stream: 3.0.0
+      signal-exit: 4.1.0
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/core@12.1.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/figures': 2.1.1
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+      cli-width: 4.1.0
+      fast-string-width: 3.0.2
+      fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
@@ -9867,6 +9932,14 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
+  '@inquirer/password@5.3.2(@types/node@26.6.12)':
+    dependencies:
+      '@inquirer/ansi': 2.1.2
+      '@inquirer/core': 12.1.2(@types/node@26.6.12)
+      '@inquirer/type': 4.3.2(@types/node@26.6.12)
+    optionalDependencies:
+      '@types/node': 26.6.12
+
   '@inquirer/prompts@7.10.1(@types/node@26.6.12)':
     dependencies:
       '@inquirer/checkbox': 4.3.2(@types/node@26.6.12)
@@ -9981,6 +10054,10 @@ snapshots:
       '@types/node': 26.6.12
 
   '@inquirer/type@4.3.1(@types/node@26.6.12)':
+    optionalDependencies:
+      '@types/node': 26.6.12
+
+  '@inquirer/type@4.3.2(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
@@ -10504,7 +10581,7 @@ snapshots:
       wrap-ansi: 7.0.0
       wsl-utils: 0.4.0
 
-  '@oclif/core@5.1.15':
+  '@oclif/core@5.1.18':
     dependencies:
       ansi-escapes: 4.3.2
       ansis: 3.17.0
@@ -10515,7 +10592,7 @@ snapshots:
       get-package-type: 0.1.0
       indent-string: 4.0.0
       lilconfig: 3.1.5
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       semver: 7.8.6
       string-width: 4.2.3
       supports-color: 8.1.1
@@ -10580,10 +10657,10 @@ snapshots:
 
   '@oclif/table@1.0.8':
     dependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
       change-case: 5.4.4
       cli-truncate: 4.0.0
-      ink: 7.1.1(@types/react@19.3.3)(react@19.3.1)
+      ink: 7.1.1(@types/react@19.3.4)(react@19.3.1)
       natural-orderby: 3.0.2
       object-hash: 3.0.0
       react: 19.3.1
@@ -10834,7 +10911,7 @@ snapshots:
       ts-retry-promise: 0.8.1
       zod: 4.5.4
 
-  '@salesforce/core@9.6.0':
+  '@salesforce/core@9.8.0':
     dependencies:
       '@jsforce/jsforce-node': 3.13.4
       '@salesforce/kit': 4.0.12
@@ -10843,7 +10920,7 @@ snapshots:
       change-case: 4.1.2
       fast-levenshtein: 3.0.0
       faye: 1.5.1
-      form-data: 4.0.6
+      form-data: 4.0.7
       js2xmlparser: 4.0.2
       jsonwebtoken: 9.0.3
       jszip: 3.10.1
@@ -10856,7 +10933,7 @@ snapshots:
       ts-retry-promise: 0.8.1
       zod: 4.6.7
 
-  '@salesforce/core@9.8.0':
+  '@salesforce/core@9.8.2':
     dependencies:
       '@jsforce/jsforce-node': 3.13.4
       '@salesforce/kit': 4.0.12
@@ -10882,10 +10959,6 @@ snapshots:
     dependencies:
       '@salesforce/ts-types': 2.0.12
 
-  '@salesforce/kit@4.0.10':
-    dependencies:
-      '@salesforce/ts-types': 3.2.4
-
   '@salesforce/kit@4.0.12':
     dependencies:
       '@salesforce/ts-types': 3.2.4
@@ -10909,12 +10982,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@salesforce/plugin-command-reference@3.1.163(@types/node@26.6.12)(supports-color@8.1.1)':
+  '@salesforce/plugin-command-reference@3.1.171(@types/node@26.6.12)(supports-color@8.1.1)':
     dependencies:
-      '@oclif/core': 5.1.15
-      '@salesforce/core': 9.6.0
-      '@salesforce/kit': 4.0.10
-      '@salesforce/sf-plugins-core': 13.0.9(@types/node@26.6.12)
+      '@oclif/core': 5.1.18
+      '@salesforce/core': 9.8.2
+      '@salesforce/kit': 4.0.12
+      '@salesforce/sf-plugins-core': 13.0.15(@types/node@26.6.12)
       '@salesforce/ts-types': 3.2.4
       chalk: 5.6.2
       debug: 4.4.3(supports-color@8.1.1)
@@ -10964,13 +11037,13 @@ snapshots:
       - react-devtools-core
       - utf-8-validate
 
-  '@salesforce/sf-plugins-core@13.0.9(@types/node@26.6.12)':
+  '@salesforce/sf-plugins-core@13.0.15(@types/node@26.6.12)':
     dependencies:
-      '@inquirer/confirm': 6.4.1(@types/node@26.6.12)
-      '@inquirer/password': 5.3.1(@types/node@26.6.12)
-      '@oclif/core': 5.1.15
+      '@inquirer/confirm': 6.4.2(@types/node@26.6.12)
+      '@inquirer/password': 5.3.2(@types/node@26.6.12)
+      '@oclif/core': 5.1.18
       '@oclif/table': 1.0.8
-      '@salesforce/core': 9.8.0
+      '@salesforce/core': 9.8.2
       '@salesforce/kit': 4.0.12
       '@salesforce/ts-types': 3.2.4
       ansis: 3.17.0
@@ -11481,7 +11554,7 @@ snapshots:
       '@types/prop-types': 15.7.15
       csstype: 3.2.3
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -12878,7 +12951,7 @@ snapshots:
 
   es-toolkit@1.52.0: {}
 
-  es-toolkit@1.53.2: {}
+  es-toolkit@1.54.0: {}
 
   esast-util-from-estree@2.0.0:
     dependencies:
@@ -13304,6 +13377,10 @@ snapshots:
       fast-string-width: 3.0.2
 
   fast-wrap-ansi@0.2.2:
+    dependencies:
+      fast-string-width: 3.0.2
+
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
@@ -14151,7 +14228,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  ink@7.1.1(@types/react@19.3.3)(react@19.3.1):
+  ink@7.1.1(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       '@alcalzone/ansi-tokenize': 0.3.2
       ansi-escapes: 7.3.0
@@ -14162,7 +14239,7 @@ snapshots:
       cli-cursor: 4.0.0
       cli-truncate: 6.2.0
       code-excerpt: 4.0.0
-      es-toolkit: 1.53.2
+      es-toolkit: 1.54.0
       indent-string: 5.0.0
       is-in-ci: 2.0.0
       patch-console: 2.0.0
@@ -14177,10 +14254,10 @@ snapshots:
       type-fest: 5.10.0
       widest-line: 6.0.0
       wrap-ansi: 10.0.2
-      ws: 8.23.1
+      ws: 8.23.2
       yoga-layout: 3.2.1
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -15373,6 +15450,11 @@ snapshots:
       brace-expansion: 5.1.2
 
   minimatch@11.0.12:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.1.4
+
+  minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.1.4
@@ -17630,7 +17712,7 @@ snapshots:
 
   ws@8.21.3: {}
 
-  ws@8.23.1: {}
+  ws@8.23.2: {}
 
   wsl-utils@0.4.0:
     dependencies:
