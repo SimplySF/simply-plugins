@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.10](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-sobject%402.1.9...%40simplysf%2Fsimply-sobject%402.1.10) (2026-12-21)
+
+**Note:** Version bump only for package @simplysf/simply-sobject
+
 ## [2.1.9](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-sobject%402.1.8...%40simplysf%2Fsimply-sobject%402.1.9) (2026-12-15)
 
 ### Bug Fixes
