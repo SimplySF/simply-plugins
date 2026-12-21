@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.10.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-project%401.10.0...%40simplysf%2Fsimply-project%401.10.1) (2026-12-21)
+
+### Bug Fixes
+
+- **simply-project:** end on the new branch when release create deletes the source ([#207](https://github.com/SimplySF/simply-plugins/issues/207)) ([a5b68c6](https://github.com/SimplySF/simply-plugins/commit/a5b68c6538fec7bfc50201770134787d551c392b))
+
 # [1.10.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-project%401.9.3...%40simplysf%2Fsimply-project%401.10.0) (2026-12-11)
 
 ### Features
