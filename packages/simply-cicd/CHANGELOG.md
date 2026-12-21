@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.34.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.34.4...%40simplysf%2Fsimply-cicd%400.34.5) (2026-12-21)
+
+### Bug Fixes
+
+- **simply-cicd:** name sfdx-project.json in the validate error when it is malformed ([#208](https://github.com/SimplySF/simply-plugins/issues/208)) ([862bf21](https://github.com/SimplySF/simply-plugins/commit/862bf21a64223f71f999140fec23f1c8638b6af8))
+
 ## [0.34.4](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-cicd%400.34.3...%40simplysf%2Fsimply-cicd%400.34.4) (2026-12-21)
 
 **Note:** Version bump only for package @simplysf/simply-cicd
