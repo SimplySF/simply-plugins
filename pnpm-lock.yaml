@@ -579,8 +579,8 @@ importers:
         specifier: workspace:^1.4.1
         version: link:../simply-plugin-kit
       '@simplysf/simply-project-core':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: ^0.5.1
+        version: 0.5.1
       glob:
         specifier: ^13.0.7
         version: 13.0.7
@@ -3025,8 +3025,8 @@ packages:
     resolution: {integrity: sha512-1/BGdX0XAXvS/4ql/pGBmtVGyXQPtFSL4Lrq2Zonhvw9GJN/9372fZ0JtbtJBgVs7vR/CFP9RMYi9rMgnOHDLg==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-project-core@0.5.0':
-    resolution: {integrity: sha512-LLvlTSzc9gXStZeKTL+8Eeb5zmEL1GSnth7S5c1KoEZguWZ9M3fGBC+OVslTOQg1FNs9yIINXuhcejjr4f3y7A==}
+  '@simplysf/simply-project-core@0.5.1':
+    resolution: {integrity: sha512-7EKJVXwST9hSoRgcQg85hFjadvj9VUhK+8rT3pInncYVp3XsBtNMsRpxIdWKmkWNT4/0C0ZxNn3nhbHtbDFjCw==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-report@1.0.9':
@@ -11246,7 +11246,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-project-core@0.5.0':
+  '@simplysf/simply-project-core@0.5.1':
     dependencies:
       '@simplysf/simply-core': 1.13.3
       chalk: 5.6.2
