@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.14](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-community%400.7.13...%40simplysf%2Fsimply-community%400.7.14) (2026-12-21)
+
+**Note:** Version bump only for package @simplysf/simply-community
+
 ## [0.7.13](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-community%400.7.12...%40simplysf%2Fsimply-community%400.7.13) (2026-12-15)
 
 ### Bug Fixes
