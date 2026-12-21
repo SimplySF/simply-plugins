@@ -37,7 +37,7 @@
     "@salesforce/core": "^8.30.0",
     "@simplysf/simply-aep-core": "^0.15.4",
     "@simplysf/simply-apex-core": "^0.4.17",
-    "@simplysf/simply-core": "^1.7.0",
+    "@simplysf/simply-core": "^1.13.3",
     "@simplysf/simply-package-core": "^0.8.1",
     "zod": "^4.6.7"
   },
