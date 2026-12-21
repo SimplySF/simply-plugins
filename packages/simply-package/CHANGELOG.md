@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.5.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-package%404.5.2...%40simplysf%2Fsimply-package%404.5.3) (2026-12-21)
+
+### Bug Fixes
+
+- **deps:** bump @simplysf/simply-core from 1.7.0 to 1.13.3 ([#204](https://github.com/SimplySF/simply-plugins/issues/204)) ([eda10b6](https://github.com/SimplySF/simply-plugins/commit/eda10b656b2e8ec0ca1875d5d6ae3dc681f093bc))
+
 ## [4.5.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-package%404.5.1...%40simplysf%2Fsimply-package%404.5.2) (2026-12-21)
 
 **Note:** Version bump only for package @simplysf/simply-package
