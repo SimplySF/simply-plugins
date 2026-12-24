@@ -149,7 +149,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
 
-# wireit
+# wireit (no longer used; ignores what older checkouts left behind)
 .wireit
 
 # build
@@ -160,3 +160,6 @@ lib
 
 # Nx cache
 .nx/
+
+# turborepo
+.turbo

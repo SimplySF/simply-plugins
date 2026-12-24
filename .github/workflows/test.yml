@@ -2,10 +2,20 @@ name: tests
 on:
   push:
     branches-ignore: [main]
+  # On main, run after the release instead of on the push. A release bumps versions, which changes
+  # the cache key of nearly every package, and new branches start from the release commit. Running
+  # here saves a Turborepo cache for that commit, which every new branch can then read.
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
 
 jobs:
   linux-unit-tests:
@@ -20,12 +30,18 @@ jobs:
       - uses: pnpm/setup@v2
 
       - uses: actions/setup-node@v7
+        id: node
         with:
           node-version: ${{ matrix.node_version }}
           cache: pnpm
 
-      - uses: google/wireit@setup-github-actions-caching/v2
-        continue-on-error: true
+      # One entry per commit, falling back to the newest earlier one. The Node version is part of the
+      # key because Turborepo does not include it in its own hashes.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
@@ -36,6 +52,10 @@ jobs:
 
   windows-unit-tests:
     runs-on: windows-latest
+    env:
+      # Without SHELL, oclif starts PowerShell to detect the shell each time it loads. That takes about
+      # 17s inside a Turborepo task, and the snapshot and command reference tasks all load oclif.
+      SHELL: cmd.exe
     strategy:
       matrix:
         node_version: ['lts/*', 'lts/-1']
@@ -48,12 +68,18 @@ jobs:
       - uses: pnpm/setup@v2
 
       - uses: actions/setup-node@v7
+        id: node
         with:
           node-version: ${{ matrix.node_version }}
           cache: pnpm
 
-      - uses: google/wireit@setup-github-actions-caching/v2
-        continue-on-error: true
+      # One entry per commit, falling back to the newest earlier one. The Node version is part of the
+      # key because Turborepo does not include it in its own hashes.
+      - uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-${{ steps.node.outputs.node-version }}-
 
       - run: pnpm install --frozen-lockfile --ignore-scripts
 
@@ -62,10 +88,7 @@ jobs:
       - name: Verify command and tool snapshots are committed
         run: git diff --exit-code -- "**/command-snapshot.json" "**/tool-snapshot.json"
 
-      # Left uncapped, lerna runs a package per core and wireit runs each package's tsc, eslint,
-      # vitest and ts-node tasks side by side, which starves the small Windows runner badly enough
-      # that tests taking ~100ms locally hit the 30s vitest timeout.
+      # At most two packages run vitest at once, as before Turborepo. Each vitest starts its own workers,
+      # so its default of one task per core would overload this small runner.
       - name: pnpm test
-        run: pnpm exec lerna run test --concurrency 2
-        env:
-          WIREIT_PARALLEL: 2
+        run: pnpm test --concurrency=2

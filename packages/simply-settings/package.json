@@ -84,128 +84,21 @@
     "access": "public"
   },
   "scripts": {
-    "build": "wireit",
-    "compile": "wireit",
+    "build": "turbo run compile command-snapshot lint",
+    "command-snapshot": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" snapshot:generate && prettier --write command-snapshot.json",
+    "compile": "tsc -p . --pretty --incremental",
     "fix-license": "eslint src test --fix --rule \"header/header: [2]\"",
-    "format": "wireit",
-    "lint": "wireit",
+    "format": "prettier --write \"+(src|test|schemas)/**/*.+(ts|js|json)|command-snapshot.json\"",
+    "lint": "eslint src test --color --cache --cache-location .eslintcache",
     "readme": "oclif readme --no-aliases",
-    "test": "wireit",
+    "test": "turbo run test:compile test:only test:command-reference test:json-schema lint",
+    "test:command-reference": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" commandreference:generate --erroronwarnings",
+    "test:compile": "tsc -p \"./test\" --pretty",
     "test:coverage": "vitest run --coverage --project simply-settings",
+    "test:json-schema": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" schema:compare",
     "test:nuts": "vitest run --config ../../vitest.nuts.config.ts --project simply-settings",
-    "test:only": "wireit",
+    "test:only": "vitest run --project simply-settings",
     "test:watch": "vitest watch --project simply-settings",
     "version": "pnpm run readme"
-  },
-  "wireit": {
-    "build": {
-      "dependencies": [
-        "command-snapshot",
-        "compile",
-        "lint"
-      ]
-    },
-    "compile": {
-      "command": "tsc -p . --pretty --incremental",
-      "files": [
-        "src/**/*.ts",
-        "**/tsconfig.json",
-        "../../tsconfig.json",
-        "messages/**"
-      ],
-      "output": [
-        "lib/**",
-        "*.tsbuildinfo"
-      ],
-      "clean": "if-file-deleted"
-    },
-    "format": {
-      "command": "prettier --write \"+(src|test|schemas)/**/*.+(ts|js|json)|command-snapshot.json\"",
-      "files": [
-        "src/**/*.ts",
-        "test/**/*.ts",
-        "schemas/**/*.json",
-        "command-snapshot.json",
-        ".prettier*"
-      ],
-      "output": []
-    },
-    "lint": {
-      "command": "eslint src test --color --cache --cache-location .eslintcache",
-      "files": [
-        "src/**/*.ts",
-        "test/**/*.ts",
-        "messages/**",
-        "**/.eslint*",
-        "**/tsconfig.json",
-        "../../eslint.config.mjs",
-        "../../tsconfig.json"
-      ],
-      "output": []
-    },
-    "test": {
-      "dependencies": [
-        "test:compile",
-        "test:only",
-        "test:command-reference",
-        "lint",
-        "test:json-schema"
-      ]
-    },
-    "test:command-reference": {
-      "command": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" commandreference:generate --erroronwarnings",
-      "files": [
-        "src/**/*.ts",
-        "messages/**",
-        "package.json"
-      ],
-      "output": [
-        "tmp/root"
-      ]
-    },
-    "command-snapshot": {
-      "command": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" snapshot:generate && prettier --write command-snapshot.json",
-      "files": [
-        "src/**/*.ts"
-      ],
-      "output": [
-        "command-snapshot.json"
-      ],
-      "dependencies": [
-        "compile"
-      ]
-    },
-    "test:json-schema": {
-      "command": "node --loader ts-node/esm --no-warnings=ExperimentalWarning \"./bin/dev.js\" schema:compare",
-      "files": [
-        "src/**/*.ts",
-        "schemas"
-      ],
-      "output": []
-    },
-    "test:compile": {
-      "command": "tsc -p \"./test\" --pretty",
-      "files": [
-        "test/**/*.ts",
-        "**/tsconfig.json",
-        "../../tsconfig.json"
-      ],
-      "output": []
-    },
-    "test:only": {
-      "command": "vitest run --project simply-settings",
-      "env": {
-        "FORCE_COLOR": "2"
-      },
-      "files": [
-        "test/**/*.ts",
-        "src/**/*.ts",
-        "**/tsconfig.json",
-        "../../tsconfig.json",
-        "vitest.config.ts",
-        "!*.nut.ts"
-      ],
-      "output": []
-    }
   }
 }

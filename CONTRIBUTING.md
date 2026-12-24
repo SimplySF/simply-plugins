@@ -48,12 +48,12 @@ repo and are ordinary published npm dependencies here — there is no workspace-
 the two repos. Bumping one of them is like bumping any other dependency; see
 [Adding a Dependency](#adding-a-dependency).
 
-There's also a top-level [`site/`](site) directory — the [Astro Starlight](https://starlight.astro.build/) documentation site, deployed to GitHub Pages. It's part of the pnpm workspace (so `pnpm install` at the root sets it up too), but it's not a `packages/*` entry, so Lerna never versions, publishes, or runs `build`/`test`/`lint` scripts against it. See [`site/README` conventions below](#documentation-site) for how to work on it.
+There's also a top-level [`site/`](site) directory — the [Astro Starlight](https://starlight.astro.build/) documentation site, deployed to GitHub Pages. It's part of the pnpm workspace (so `pnpm install` at the root sets it up too), but it's not a `packages/*` entry, so Lerna never versions or publishes it, and the root `build`/`test`/`lint` commands don't touch it. See [`site/README` conventions below](#documentation-site) for how to work on it.
 
 Tooling:
 
 - **Package manager:** pnpm workspaces
-- **Task orchestration:** Lerna v10 (independent versioning) + Wireit (per-package build caching)
+- **Task orchestration:** Turborepo (runs and caches build, lint, and test tasks) + Lerna v10 (independent versioning and publishing)
 - **Language:** TypeScript (ESM)
 - **Node:** ^22.13.0 || ^24.0.0 || ^26.0.0 (required by Lerna 10; the published CLI plugins themselves only require >=22.0.0)
 
@@ -94,13 +94,13 @@ sf plugins
 Run from the repo root to target all packages:
 
 ```sh
-pnpm run build       # lerna run build (compile + lint)
-pnpm run compile     # lerna run compile
-pnpm run lint        # lerna run lint
-pnpm run test        # lerna run test
-pnpm run test:only   # lerna run test:only
-pnpm run format      # lerna run format
-pnpm run reset       # clear node_modules, the lockfile, and all wireit/TS/ESLint caches
+pnpm run build       # compile, regenerate command/tool snapshots, and lint every package
+pnpm run compile     # compile only
+pnpm run lint        # lint only
+pnpm run test        # type-check and run tests, check the command reference and JSON schemas, and lint
+pnpm run test:only   # run tests only
+pnpm run format      # format src, test, and command snapshots
+pnpm run reset       # clear node_modules, the lockfile, and all Turborepo/TS/ESLint caches
 pnpm run reset:install  # same as reset, then reinstall dependencies
 ```
 
@@ -111,6 +111,12 @@ cd packages/simply-data
 pnpm run build
 pnpm test
 ```
+
+`build` and `test` also compile the packages this one depends on. The single-step scripts (`compile`, `lint`, `test:only`, `command-snapshot`, and so on) run only that step in this package, so they need its dependencies compiled already.
+
+Task results are cached in `.turbo/cache`, so a task reruns only when its package, a package it depends on, or the shared root config changes. The rules are in [`turbo.json`](turbo.json). To ignore the cache for one run, add `--force`, e.g. `pnpm run build --force`. If you delete a source file, its old output stays in `lib/` until you delete `lib/` and `tsconfig.tsbuildinfo` (or run `pnpm run reset`). For a deleted command that matters, because the old output is still picked up as a command.
+
+Turborepo sends anonymous usage data by default. CI turns that off; to do the same locally, run `pnpm exec turbo telemetry disable`.
 
 ## Adding a Dependency
 
@@ -178,10 +184,10 @@ Lerna never moves a `0.x` package to `1.0.0` by itself. When one is ready, set i
 
 - Keep pull requests focused on a single change where possible.
 - If the change has a design document in [`docs/design/`](docs/design/README.md), update it to match what actually shipped, including its `Status` line and its row in the index. A design doc that quietly disagrees with the code is worse than none.
-- Make sure `pnpm run build` and `pnpm test` pass before opening the PR. CI runs both across every package; the pre-push hook runs the same checks but scoped to packages changed since the last release tag (see [Git Hooks](#git-hooks)), so a passing push doesn't guarantee a passing PR if your branch touches a root-level config file (e.g. `tsconfig.json`, `eslint.config.mjs`) that no single package's directory reflects.
+- Make sure `pnpm run build` and `pnpm test` pass before opening the PR. CI runs both across every package; the pre-push hook runs the same checks but scoped to packages changed since `main` (see [Git Hooks](#git-hooks)). A passing push doesn't guarantee a passing PR, because CI also covers Windows and a second Node version.
 - Aim for high test coverage on new code.
 - Update the relevant package's README/command docs if you changed a command's flags or behavior. `packages/simply-data` regenerates its README command docs automatically on version bump (`oclif readme` runs from its `version` script); every other plugin package requires running `pnpm run readme` manually in that package and committing the result.
-- `command-snapshot.json` (used to flag accidental breaking changes to commands/flags) regenerates automatically as part of each package's `pnpm run build` — just commit whatever changes. CI re-verifies with `git diff --exit-code` after `pnpm run build`, so a stale, uncommitted snapshot fails the build. This includes `packages/simply`'s own `command-snapshot.json` when you change a plugin bundled into `@simplysf/simply` (see the orchestrator's `oclif.plugins` list): its wireit `command-snapshot` task cross-depends on every bundled plugin's `compile` task, so a root `pnpm run build` (or `pnpm run build` from within `packages/simply`) picks up dependency flag changes and regenerates it without any extra step.
+- `command-snapshot.json` (used to flag accidental breaking changes to commands/flags) regenerates automatically as part of each package's `pnpm run build` — just commit whatever changes. CI re-verifies with `git diff --exit-code` after `pnpm run build`, so a stale, uncommitted snapshot fails the build. This includes `packages/simply`'s own `command-snapshot.json` when you change a plugin bundled into `@simplysf/simply` (see the orchestrator's `oclif.plugins` list): its `command-snapshot` task waits for every bundled plugin's `compile` task and reruns when one changes, so a root `pnpm run build` (or `pnpm run build` from within `packages/simply`) picks up dependency flag changes and regenerates it without any extra step.
 
 ## Versioning and Publishing
 
@@ -207,20 +213,20 @@ If a version was tagged and released but npm publish failed for one or more pack
 
 ## CI
 
-| Workflow      | Trigger                                               | What it does                                                                                                                                                                            |
-| ------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `test.yml`    | Push to non-main branches                             | Runs `pnpm run build` + `pnpm test` on Linux (lts/_, lts/-1) and Windows (lts/_)                                                                                                        |
-| `release.yml` | Push to `main` or `prerelease/**`, or manual dispatch | Runs `pnpm run build` + `pnpm test`, then bumps versions, tags, creates GitHub releases, and publishes to npm in one step (see [Versioning and Publishing](#versioning-and-publishing)) |
+| Workflow      | Trigger                                                  | What it does                                                                                                                                                                                                  |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `test.yml`    | Push to non-main branches; on `main`, after each release | Runs `pnpm run build` + `pnpm test` on Linux and Windows (lts/\*, lts/-1). The run on `main` saves the Turborepo cache that new branches start from                                                           |
+| `release.yml` | Push to `main` or `prerelease/**`, or manual dispatch    | Runs `pnpm run build` + `pnpm test` without a saved cache, then bumps versions, tags, creates GitHub releases, and publishes to npm in one step (see [Versioning and Publishing](#versioning-and-publishing)) |
 
 ## Git Hooks
 
-| Hook         | Command                                                                                       |
-| ------------ | --------------------------------------------------------------------------------------------- |
-| `pre-commit` | `lint-staged` — runs `prettier --write` on staged files                                       |
-| `commit-msg` | `commitlint` — enforces conventional commit format                                            |
-| `pre-push`   | `lerna run build --since --include-dependents && lerna run test --since --include-dependents` |
+| Hook         | Command                                                 |
+| ------------ | ------------------------------------------------------- |
+| `pre-commit` | `lint-staged` — runs `prettier --write` on staged files |
+| `commit-msg` | `commitlint` — enforces conventional commit format      |
+| `pre-push`   | `pnpm run build --affected && pnpm test --affected`     |
 
-`pre-push` only builds/tests packages changed since the last release tag (plus their transitive
+`pre-push` only builds/tests packages changed since `main` (plus their transitive
 dependents) to keep the hook fast locally — CI (`test.yml`) always runs `pnpm run build` + `pnpm test`
 across every package, so nothing changed here reduces what actually gates a merge.
 
