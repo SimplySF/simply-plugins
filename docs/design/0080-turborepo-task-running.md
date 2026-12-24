@@ -80,9 +80,14 @@ the shared root config. `CHANGELOG.md` and `README.md` are left out.
   needs no extra step.
 - **`pre-push` runs `build` and then `test`, not one combined command.** Turborepo works out cache
   keys when a run starts, so a combined run could test against a snapshot it was rewriting.
-- **Windows CI runs `pnpm test --concurrency=2`.** Lerna and Wireit were capped there at 2 packages
-  with 2 scripts each, so at most two packages ran vitest at once. Turborepo's default of one task per
-  core allowed four, and 11 `simply-schema` tests hit the 30s timeout.
+- **Windows sets `SHELL`.** When it's unset, oclif starts PowerShell to detect the shell each time it
+  loads, which is once per `Command.run()` in a test. Under Turborepo, which hides undeclared
+  environment variables from tasks, that took about 17s a time and tests hit the 30s timeout. Which
+  hidden variable slows PowerShell down wasn't tracked down. `vitest.setup.ts` sets `SHELL` for tests,
+  and `test.yml` sets it for the other tasks. Building locally on Windows without it still works, but
+  the snapshot tasks are slower.
+- **Windows CI runs `pnpm test --concurrency=2`**, so at most two packages run vitest at once, as
+  before.
 - **`docs.yml` is unchanged.** The site is built from READMEs, not compiled packages.
 
 In CI, `test.yml` restores and saves a cache per OS, Node version, and commit. It also runs on `main`

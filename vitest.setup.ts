@@ -31,3 +31,10 @@ if (typeof console.Console !== 'function') {
 for (const name of Object.keys(process.env).filter((key) => key.startsWith('GIT_'))) {
   delete process.env[name];
 }
+
+// Every `Command.run()` loads oclif's config, which on Windows starts PowerShell to detect the shell
+// unless SHELL is set. That costs seconds per test, and about 17s each when Turborepo runs the tests
+// with its filtered environment, enough to hit the timeouts.
+if (process.platform === 'win32') {
+  process.env.SHELL ??= 'cmd.exe';
+}

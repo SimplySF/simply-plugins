@@ -52,6 +52,10 @@ jobs:
 
   windows-unit-tests:
     runs-on: windows-latest
+    env:
+      # Without SHELL, oclif starts PowerShell to detect the shell each time it loads. That takes about
+      # 17s inside a Turborepo task, and the snapshot and command reference tasks all load oclif.
+      SHELL: cmd.exe
     strategy:
       matrix:
         node_version: ['lts/*', 'lts/-1']
@@ -84,8 +88,7 @@ jobs:
       - name: Verify command and tool snapshots are committed
         run: git diff --exit-code -- "**/command-snapshot.json" "**/tool-snapshot.json"
 
-      # Turborepo's default of one task per core lets four packages run vitest side by side, each with
-      # its own workers. That starves this small runner badly enough that tests taking ~100ms locally
-      # hit the 30s vitest timeout.
+      # At most two packages run vitest at once, as before Turborepo. Each vitest starts its own workers,
+      # so its default of one task per core would overload this small runner.
       - name: pnpm test
         run: pnpm test --concurrency=2
