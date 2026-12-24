@@ -108,43 +108,43 @@ importers:
         specifier: ^4.11.2
         version: 4.14.0
       '@simplysf/simply-aep':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-aep
       '@simplysf/simply-analytics':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-analytics
       '@simplysf/simply-apex':
-        specifier: workspace:^2.1.0
+        specifier: workspace:^2.1.1
         version: link:../simply-apex
       '@simplysf/simply-community':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-community
       '@simplysf/simply-data':
-        specifier: workspace:^3.2.0
+        specifier: workspace:^3.2.1
         version: link:../simply-data
       '@simplysf/simply-document':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-document
       '@simplysf/simply-flow':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-flow
       '@simplysf/simply-package':
-        specifier: workspace:^4.6.0
+        specifier: workspace:^4.6.1
         version: link:../simply-package
       '@simplysf/simply-permissions':
-        specifier: workspace:^5.2.0
+        specifier: workspace:^5.2.1
         version: link:../simply-permissions
       '@simplysf/simply-project':
-        specifier: workspace:^1.11.0
+        specifier: workspace:^1.11.1
         version: link:../simply-project
       '@simplysf/simply-schema':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-schema
       '@simplysf/simply-settings':
-        specifier: workspace:^1.0.0
+        specifier: workspace:^1.0.1
         version: link:../simply-settings
       '@simplysf/simply-sobject':
-        specifier: workspace:^2.2.0
+        specifier: workspace:^2.2.1
         version: link:../simply-sobject
       debug:
         specifier: ^4.4.3
@@ -175,7 +175,7 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -209,7 +209,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -246,7 +246,7 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -283,7 +283,7 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -320,7 +320,7 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -360,7 +360,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       csv-parse:
         specifier: ^7.0.3
@@ -434,7 +434,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
     devDependencies:
       '@oclif/plugin-command-snapshot':
@@ -474,7 +474,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       fast-xml-parser:
         specifier: ^5.12.1
@@ -517,7 +517,7 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       zod:
         specifier: ^4.6.7
@@ -576,7 +576,7 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       '@simplysf/simply-project-core':
         specifier: ^1.0.1
@@ -659,7 +659,7 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       '@simplysf/simply-settings-core':
         specifier: ^1.0.1
@@ -733,7 +733,7 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-plugin-kit':
-        specifier: workspace:^1.4.1
+        specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       '@simplysf/simply-sobject-core':
         specifier: ^1.0.1

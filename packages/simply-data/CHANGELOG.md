@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.2.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-data@3.2.0...@simplysf/simply-data@3.2.1) (2026-12-24)
+
+**Note:** Version bump only for package @simplysf/simply-data
+
 # [3.2.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-data%403.1.2...%40simplysf%2Fsimply-data%403.2.0) (2026-12-24)
 
 ### Features

@@ -1,7 +1,7 @@
 {
   "name": "@simplysf/simply-analytics",
   "description": "Salesforce report and dashboard utilities, starting with converting a report into SOQL",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "@ClayChipps",
   "homepage": "https://github.com/SimplySF/simply-plugins",
   "bugs": "https://github.com/SimplySF/simply-plugins/issues",
@@ -65,7 +65,7 @@
     "@salesforce/core": "^8.30.0",
     "@salesforce/sf-plugins-core": "^12.2.16",
     "@simplysf/simply-analytics-core": "^1.0.1",
-    "@simplysf/simply-plugin-kit": "workspace:^1.4.1"
+    "@simplysf/simply-plugin-kit": "workspace:^1.4.2"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",
