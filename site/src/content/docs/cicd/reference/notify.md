@@ -204,10 +204,10 @@ USAGE
     <value>] [--target-package-version <value>] [--teams-webhook-url <value>...] [--debug]
 
 FLAGS
-  -o, --target-org=<value>                      [env: SIMPLY_CICD_ALIAS] Alias or username of the org to query for the
-                                                previously installed package version. Must already be authenticated.
-  -v, --target-dev-hub=<value>                  [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the Dev Hub
-                                                used to look up target package version information. Must already be
+  -o, --target-org=<value>                      [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to query for
+                                                the previously installed package version. Must already be authenticated.
+  -v, --target-dev-hub=<value>                  [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used
+                                                to look up target package version information. Must already be
                                                 authenticated.
       --after-script                            Run the after-deployment notification logic.
       --alm-base-url=<value>                    [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL

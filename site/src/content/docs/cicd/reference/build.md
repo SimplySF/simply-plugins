@@ -142,8 +142,8 @@ USAGE
     [--always-create-package] [--code-coverage-minimum <value>] [--package-release-branch-prefix <value>]
 
 FLAGS
-  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the
-                                               Dev Hub used for packaging operations like package version creation. Must
+  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev
+                                               Hub used for packaging operations like package version creation. Must
                                                already be authenticated.
       --always-create-package                  Create a package version even when this isn't a release-branch build.
       --ci-commit-ref-name=<value>             (required) [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name
@@ -561,8 +561,8 @@ USAGE
     [--utam-version <value>] [--dry-run] [--out <value>] [--env-file <value>]
 
 FLAGS
-  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the
-                                               Dev Hub that owns the package version. Must already be authenticated.
+  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev
+                                               Hub that owns the package version. Must already be authenticated.
       --ci-commit-ref-name=<value>             [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name being built.
                                                With --package-release-branch-prefix, reproduces the suffix
                                                `create-package-version` put on the git tag, so the npm version mirrors

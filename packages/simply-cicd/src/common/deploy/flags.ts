@@ -17,7 +17,7 @@
 import { Messages } from '@salesforce/core';
 import { Flags } from '@salesforce/sf-plugins-core';
 import { listVcsProviderKinds, type VcsProviderKind } from '@simplysf/simply-cicd-core';
-import { getDefaultTargetOrg, targetOrgFlagOptions } from '../orgFlags.js';
+import { targetOrgOrDefaultFlagOptions } from '../orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy');
@@ -33,11 +33,8 @@ const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.dep
  */
 export const orgAuthFlags = {
   'target-org': Flags.string({
-    ...targetOrgFlagOptions,
+    ...targetOrgOrDefaultFlagOptions,
     summary: messages.getMessage('flags.target-org.summary'),
-    parse: async (input) => (input.trim() ? input : getDefaultTargetOrg()),
-    default: async () => getDefaultTargetOrg(),
-    noCacheDefault: true,
   }),
 };
 

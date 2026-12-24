@@ -14,8 +14,8 @@ USAGE
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -64,8 +64,8 @@ USAGE
     [--upgrade-type DeprecateOnly|Mixed|Delete]
 
 FLAGS
-  -o, --target-org=<value>                     [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must
-                                               already be authenticated. Defaults to your default org.
+  -o, --target-org=<value>                     [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
+                                               Must already be authenticated. Defaults to your default org.
       --ci-job-token=<value>                   (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to
                                                authenticate read-only repository clones.
       --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -128,8 +128,8 @@ USAGE
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -177,8 +177,8 @@ USAGE
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -226,8 +226,8 @@ USAGE
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -275,8 +275,8 @@ USAGE
     [--deploy-rules-file <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.

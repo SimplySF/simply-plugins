@@ -14,11 +14,17 @@
  * limitations under the License.
  */
 
-import { ConfigAggregator } from '@salesforce/core';
-import { deployHappySoup, deployProject, projectNotifyBeforeScript } from '@simplysf/simply-cicd-core';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ConfigAggregator, Lifecycle } from '@salesforce/core';
+import {
+  deployHappySoup,
+  deployProject,
+  projectNotifyBeforeScript,
+  publishUtamPageObjects,
+} from '@simplysf/simply-cicd-core';
+import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import DeployHappySoupInstallPackaged from '../../src/commands/simply/cicd/deploy/happy-soup/install-packaged.js';
 import DeployProjectPostDeploy from '../../src/commands/simply/cicd/deploy/project/post-deploy.js';
+import BuildPublishUtamPageObjects from '../../src/commands/simply/cicd/build/publish-utam-page-objects.js';
 import NotifyProject from '../../src/commands/simply/cicd/notify/project.js';
 
 vi.mock('@simplysf/simply-cicd-core', async (importOriginal) => ({
@@ -26,6 +32,7 @@ vi.mock('@simplysf/simply-cicd-core', async (importOriginal) => ({
   deployHappySoup: vi.fn(),
   deployProject: vi.fn(),
   projectNotifyBeforeScript: vi.fn(),
+  publishUtamPageObjects: vi.fn(),
 }));
 
 /** Points `@salesforce/core` at a default target org (`undefined`: none is set). */
@@ -34,10 +41,19 @@ function stubDefaultTargetOrg(value: string | undefined): void {
 }
 
 describe('--target-org and --target-dev-hub', () => {
+  let emitWarning: MockInstance<Lifecycle['emitWarning']>;
+
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.stubEnv('SIMPLY_CICD_ALIAS', undefined);
-    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', undefined);
+    for (const name of [
+      'SIMPLY_CICD_TARGET_ORG',
+      'SIMPLY_CICD_TARGET_DEV_HUB',
+      'SIMPLY_CICD_ALIAS',
+      'SIMPLY_CICD_PACKAGING_DEVHUB',
+    ]) {
+      vi.stubEnv(name, undefined);
+    }
+    emitWarning = vi.spyOn(Lifecycle.prototype, 'emitWarning').mockResolvedValue(undefined);
     stubDefaultTargetOrg(undefined);
   });
 
@@ -71,15 +87,69 @@ describe('--target-org and --target-dev-hub', () => {
     expect(warnings).toContainEqual(expect.stringMatching(/--packaging-devhub.*deprecated.*--target-dev-hub/s));
   });
 
-  it('keeps reading the original environment variables', async () => {
-    vi.stubEnv('SIMPLY_CICD_ALIAS', 'env-org');
-    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', 'env-hub');
+  it('reads the environment variables without a warning, ahead of the deprecated ones', async () => {
+    vi.stubEnv('SIMPLY_CICD_TARGET_ORG', 'env-org');
+    vi.stubEnv('SIMPLY_CICD_TARGET_DEV_HUB', 'env-hub');
+    vi.stubEnv('SIMPLY_CICD_ALIAS', 'old-org');
+    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', 'old-hub');
 
     await DeployHappySoupInstallPackaged.run([]);
 
     expect(deployHappySoup).toHaveBeenCalledWith(
       expect.objectContaining({ alias: 'env-org', packagingDevhub: 'env-hub' }),
     );
+    expect(emitWarning).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['unset', undefined],
+    ['empty', ''],
+    ['only spaces', '  '],
+  ])('reads the deprecated variables, warning about each, when the new ones are %s', async (_, value) => {
+    vi.stubEnv('SIMPLY_CICD_TARGET_ORG', value);
+    vi.stubEnv('SIMPLY_CICD_TARGET_DEV_HUB', value);
+    vi.stubEnv('SIMPLY_CICD_ALIAS', 'old-org');
+    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', 'old-hub');
+    stubDefaultTargetOrg('default-org');
+
+    await DeployHappySoupInstallPackaged.run([]);
+
+    expect(deployHappySoup).toHaveBeenCalledWith(
+      expect.objectContaining({ alias: 'old-org', packagingDevhub: 'old-hub' }),
+    );
+    expect(emitWarning.mock.calls.flat().sort()).toEqual([
+      'SIMPLY_CICD_ALIAS is deprecated and will be removed in the next major version. Set SIMPLY_CICD_TARGET_ORG (or pass --target-org) instead.',
+      'SIMPLY_CICD_PACKAGING_DEVHUB is deprecated and will be removed in the next major version. Set SIMPLY_CICD_TARGET_DEV_HUB (or pass --target-dev-hub) instead.',
+    ]);
+  });
+
+  it('prefers the flags to every variable', async () => {
+    vi.stubEnv('SIMPLY_CICD_TARGET_ORG', 'env-org');
+    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', 'old-hub');
+
+    await DeployHappySoupInstallPackaged.run(['--target-org', 'my-org', '--target-dev-hub', 'my-hub']);
+
+    expect(deployHappySoup).toHaveBeenCalledWith(
+      expect.objectContaining({ alias: 'my-org', packagingDevhub: 'my-hub' }),
+    );
+    expect(emitWarning).not.toHaveBeenCalled();
+  });
+
+  it('accepts a deprecated variable for a required --target-dev-hub, and still requires one', async () => {
+    await expect(BuildPublishUtamPageObjects.run([])).rejects.toThrow(/target-dev-hub/);
+
+    vi.stubEnv('SIMPLY_CICD_PACKAGING_DEVHUB', 'old-hub');
+    await BuildPublishUtamPageObjects.run([]);
+
+    expect(publishUtamPageObjects).toHaveBeenCalledWith(expect.objectContaining({ packagingDevhub: 'old-hub' }));
+  });
+
+  it('reads the deprecated variable in notify project', async () => {
+    vi.stubEnv('SIMPLY_CICD_ALIAS', 'old-org');
+
+    await NotifyProject.run(['--before-script', '--enabled', '--teams-webhook-url', 'https://example.com/hook']);
+
+    expect(projectNotifyBeforeScript).toHaveBeenCalledWith(expect.objectContaining({ alias: 'old-org' }));
   });
 
   it.each([
@@ -96,8 +166,9 @@ describe('--target-org and --target-dev-hub', () => {
     expect(deployProject).toHaveBeenCalledWith(expect.objectContaining({ alias: 'default-org' }));
   });
 
-  it('uses the default org when SIMPLY_CICD_ALIAS is set but empty', async () => {
-    vi.stubEnv('SIMPLY_CICD_ALIAS', '');
+  it.each(['', '  '])('uses the default org when both variables are blank: %j', async (value) => {
+    vi.stubEnv('SIMPLY_CICD_TARGET_ORG', value);
+    vi.stubEnv('SIMPLY_CICD_ALIAS', value);
     stubDefaultTargetOrg('default-org');
 
     await DeployHappySoupInstallPackaged.run([]);

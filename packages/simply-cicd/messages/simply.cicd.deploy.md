@@ -66,3 +66,7 @@ Path to the deployment configuration file. If not provided, derived from --sourc
 # flags.source-branch-name.summary
 
 The source branch name for the deployment, used to derive the deployment config file path if --deploy-config-file is not provided.
+
+# warning.deprecatedEnvVar
+
+%s is deprecated and will be removed in the next major version. Set %s (or pass --%s) instead.

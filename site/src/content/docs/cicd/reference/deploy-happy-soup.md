@@ -15,8 +15,8 @@ USAGE
     [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -121,12 +121,12 @@ USAGE
     All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete] [-v <value>]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
-  -v, --target-dev-hub=<value>        [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the Dev Hub used to look
-                                      up package version information for upgraded packages. Must already be
-                                      authenticated. Omitted entirely (with a warning) when not provided, skipping
-                                      origin lookup for upgraded packages.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+  -v, --target-dev-hub=<value>        [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used to look up
+                                      package version information for upgraded packages. Must already be authenticated.
+                                      Omitted entirely (with a warning) when not provided, skipping origin lookup for
+                                      upgraded packages.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
       --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
                                       deployment progress file.
@@ -264,8 +264,8 @@ USAGE
     [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -317,8 +317,8 @@ USAGE
     [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -370,8 +370,8 @@ USAGE
     [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
-                                      be authenticated. Defaults to your default org.
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
       --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
                                       read-only repository clones.
       --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
@@ -423,8 +423,8 @@ USAGE
     [--vcs-provider github|gitlab]
 
 FLAGS
-  -o, --target-org=<value>                    [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must
-                                              already be authenticated. Defaults to your default org.
+  -o, --target-org=<value>                    [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
+                                              Must already be authenticated. Defaults to your default org.
       --ci-merge-request-iid=<value>          (required) [env: SIMPLY_CICD_CI_MERGE_REQUEST_IID] The merge request's
                                               internal ID (IID), used to build the merge request link in the tag
                                               message.
