@@ -38,7 +38,7 @@ describe('build publish-utam-page-objects', () => {
   });
 
   it('should delegate with the defaults every pipeline gets', async () => {
-    const result = await BuildPublishUtamPageObjects.run(['--packaging-devhub', 'packaging-devhub']);
+    const result = await BuildPublishUtamPageObjects.run(['--target-dev-hub', 'packaging-devhub']);
 
     expect(result).toEqual(published);
     expect(publishUtamPageObjects).toHaveBeenCalledWith({
@@ -61,7 +61,7 @@ describe('build publish-utam-page-objects', () => {
 
   it('should pass every flag through', async () => {
     await BuildPublishUtamPageObjects.run([
-      '--packaging-devhub',
+      '--target-dev-hub',
       'packaging-devhub',
       '--subscriber-package-version-id',
       '04t000000000000AAA',
@@ -107,14 +107,14 @@ describe('build publish-utam-page-objects', () => {
 
   it('should reject an unsupported --npm-access', async () => {
     await expect(
-      BuildPublishUtamPageObjects.run(['--packaging-devhub', 'packaging-devhub', '--npm-access', 'internal']),
+      BuildPublishUtamPageObjects.run(['--target-dev-hub', 'packaging-devhub', '--npm-access', 'internal']),
     ).rejects.toThrow();
   });
 
   it('should return the skip result unchanged', async () => {
     vi.mocked(publishUtamPageObjects).mockResolvedValue({ skipped: true, published: false });
 
-    const result = await BuildPublishUtamPageObjects.run(['--packaging-devhub', 'packaging-devhub', '--disabled']);
+    const result = await BuildPublishUtamPageObjects.run(['--target-dev-hub', 'packaging-devhub', '--disabled']);
 
     expect(result).toEqual({ skipped: true, published: false });
     expect(publishUtamPageObjects).toHaveBeenCalledWith(expect.objectContaining({ disabled: true }));

@@ -29,13 +29,13 @@ describe('deploy project run-apex-tests', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployProjectRunApexTests.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployProjectRunApexTests.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployProject with the correct stage', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 
-    await DeployProjectRunApexTests.run(['--ci-job-token', 'tok', '--alias', 'my-org', '--test-suite', 'MySuite']);
+    await DeployProjectRunApexTests.run(['--ci-job-token', 'tok', '--target-org', 'my-org', '--test-suite', 'MySuite']);
 
     expect(deployProject).toHaveBeenCalledWith(
       expect.objectContaining({ stage: 'run-apex-tests', ciJobToken: 'tok', alias: 'my-org', testSuite: 'MySuite' }),

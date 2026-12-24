@@ -22,9 +22,9 @@ Source trigger of the CI pipeline (e.g. merge_request_event). When set to merge_
 
 URL of the CI pipeline, used as the package version's description.
 
-# flags.packaging-devhub.summary
+# flags.target-dev-hub.summary
 
-Alias of the Dev Hub used for packaging operations like package version creation. Must already be authenticated.
+Alias or username of the Dev Hub used for packaging operations like package version creation. Must already be authenticated.
 
 # flags.always-create-package.summary
 
@@ -40,4 +40,4 @@ Prefix identifying release branches. Determines whether this build creates a pac
 
 # examples
 
-- <%= config.bin %> <%= command.id %> --ci-commit-ref-name main --ci-commit-sha a1b2c3d --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/pipelines/123 --ci-project-path group/project --project-access-token glpat-... --packaging-devhub my-packaging-devhub
+- <%= config.bin %> <%= command.id %> --ci-commit-ref-name main --ci-commit-sha a1b2c3d --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/pipelines/123 --ci-project-path group/project --project-access-token glpat-... --target-dev-hub my-packaging-devhub

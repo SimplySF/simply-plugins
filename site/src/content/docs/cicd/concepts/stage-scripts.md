@@ -35,7 +35,7 @@ Then, for every deployment that has a matching script:
 ./bin/<script>.sh --target-org <alias> --test-level <level> [--tests <tests>]
 ```
 
-- **`--target-org`** — the value passed to the stage command's `--alias` flag (an empty string if none was given).
+- **`--target-org`** — the value passed to the stage command's `--target-org` flag, or the alias or username of your default org if none was given.
 - **`--test-level`** — the deployment's own `testLevel` (an optional per-entry override in `deploy.json`'s `deployments[]`; see [Project vs. Happy Soup](/cicd/concepts/happy-soup-vs-project/)), falling back to the stage command's `--test-level` flag, falling back to `RunLocalTests`.
 - **`--tests`** — only appended when a value resolves, from the deployment's own `tests` or the stage command's `--tests` flag; omitted entirely otherwise.
 

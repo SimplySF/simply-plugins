@@ -108,7 +108,8 @@ DESCRIPTION
   The source is left alone if anyone pushed to it while the command ran, since those commits aren't on the new branch.
   If the platform refuses the deletion, for example because release branches are protected, the new branch stays in
   place, a warning says why, and the command exits 1. The output gives the commit the source was at, and the `git push`
-  that puts it back. Your local copy of the source branch is never deleted.
+  that puts it back. If you were on the source branch when it was deleted, you end on the new branch; otherwise you're
+  switched back to where you started. Your local copy of the source branch is never deleted.
 
   Your repository's commit hooks always run. The default commit message is `chore: bump version to {VERSION}`; use
   `--message` if your rules need something else, such as a ticket number. If a hook rejects the commit, nothing is
@@ -148,7 +149,7 @@ EXAMPLES
     $ sf simply project release create --type minor --message "chore: PROJ-123 bump version to {VERSION}"
 ```
 
-_See code: [lib/commands/simply/project/release/create.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.10.0/packages/simply-project/lib/commands/simply/project/release/create.js)_
+_See code: [lib/commands/simply/project/release/create.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.0/packages/simply-project/lib/commands/simply/project/release/create.js)_
 
 ## `sf simply project release roll-forward`
 
@@ -224,7 +225,7 @@ EXAMPLES
     $ sf simply project release roll-forward --no-push
 ```
 
-_See code: [lib/commands/simply/project/release/roll-forward.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.10.0/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
+_See code: [lib/commands/simply/project/release/roll-forward.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.0/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
 
 ## `sf simply project update api-version`
 
@@ -263,7 +264,7 @@ FLAG DESCRIPTIONS
     The path to the Salesforce project directory to scan for metadata files.
 ```
 
-_See code: [lib/commands/simply/project/update/api-version.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.10.0/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
+_See code: [lib/commands/simply/project/update/api-version.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.0/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
 <!-- commandsstop -->
 
 ## License

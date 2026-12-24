@@ -97,7 +97,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.31.0/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
+_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
 
 ## `sf simply cicd notify happy-soup`
 
@@ -188,7 +188,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.31.0/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
+_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
 
 ## `sf simply cicd notify project`
 
@@ -196,61 +196,62 @@ Send a project deployment notification to Microsoft Teams, with issue-tracker in
 
 ```
 USAGE
-  $ sf simply cicd notify project [--json] [--flags-dir <value>] [--after-script] [--alias <value>] [--before-script]
-    [--ci-commit-ref-name <value>] [--ci-environment-name <value>] [--ci-job-name <value>] [--ci-job-stage <value>]
-    [--ci-job-status <value>] [--ci-pipeline-id <value>] [--ci-pipeline-url <value>] [--ci-project-title <value>]
-    [--packaging-devhub <value>] [--enabled] [--alm-provider gitlab-issues|jira] [--alm-host <value>]
-    [--alm-project-path <value>] [--alm-project-key <value>] [--alm-base-url <value>] [--prev-installed-package-version
-    <value>] [--subscriber-package-version-id <value>] [--target-package-version <value>] [--teams-webhook-url
-    <value>...] [--debug]
+  $ sf simply cicd notify project [--json] [--flags-dir <value>] [--after-script] [--before-script] [--ci-commit-ref-name
+    <value>] [--ci-environment-name <value>] [--ci-job-name <value>] [--ci-job-stage <value>] [--ci-job-status <value>]
+    [--ci-pipeline-id <value>] [--ci-pipeline-url <value>] [--ci-project-title <value>] [-v <value>] [--enabled]
+    [--alm-provider gitlab-issues|jira] [--alm-host <value>] [--alm-project-path <value>] [--alm-project-key <value>]
+    [--alm-base-url <value>] [--prev-installed-package-version <value>] [--subscriber-package-version-id <value>] [-o
+    <value>] [--target-package-version <value>] [--teams-webhook-url <value>...] [--debug]
 
 FLAGS
-  --after-script                            Run the after-deployment notification logic.
-  --alias=<value>                           [env: SIMPLY_CICD_ALIAS] Alias of the target Salesforce org to query for the
-                                            previously installed package version. Must already be authenticated.
-  --alm-base-url=<value>                    [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL that an
-                                            issue reference is appended to; overrides --alm-host when set.
-  --alm-host=<value>                        [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
-                                            jira.example.com. The ALM provider builds each issue's link from it.
-  --alm-project-key=<value>                 [env: SIMPLY_CICD_ALM_PROJECT_KEY] Project key used to search commit
-                                            messages for issue references. Overrides alm.projectKeys in .sfdevrc.json
-                                            (or SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed trackers such as
-                                            Jira.
-  --alm-project-path=<value>                [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
-                                            GitLab Issues references link to. Defaults to the repository the commits
-                                            came from: CI_PROJECT_PATH, or each upgraded package's own project for
-                                            happy-soup. Ignored by Jira.
-  --alm-provider=<option>                   [env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference format to
-                                            look for in commit messages, and whose link format to use. Defaults to
-                                            alm.provider in .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
-                                            <options: gitlab-issues|jira>
-  --before-script                           Run the before-deployment setup logic (resolves and records package
-                                            versions).
-  --ci-commit-ref-name=<value>              [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this
-                                            pipeline run.
-  --ci-environment-name=<value>             [env: SIMPLY_CICD_CI_ENVIRONMENT_NAME] The name of the target CI
-                                            environment.
-  --ci-job-name=<value>                     [env: SIMPLY_CICD_CI_JOB_NAME] The name of the current CI job.
-  --ci-job-stage=<value>                    [env: SIMPLY_CICD_CI_JOB_STAGE] The stage of the current CI job (e.g.
-                                            pre-destructive, post-destructive).
-  --ci-job-status=<value>                   [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job: success,
-                                            failed, or canceled. GitHub Actions' failure and cancelled also work.
-  --ci-pipeline-id=<value>                  [env: SIMPLY_CICD_CI_PIPELINE_ID] The ID of the current CI pipeline.
-  --ci-pipeline-url=<value>                 [env: SIMPLY_CICD_CI_PIPELINE_URL] The URL of the current CI pipeline.
-  --ci-project-title=<value>                [env: SIMPLY_CICD_CI_PROJECT_TITLE] The project title shown in the
-                                            notification card's heading.
-  --debug                                   [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --enabled                                 [env: SIMPLY_CICD_ENABLED] Whether the notification is actually sent.
-                                            Defaults to false so pipelines can gate this behind their own condition.
-  --packaging-devhub=<value>                [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias of the Dev Hub used to look up
-                                            target package version information. Must already be authenticated.
-  --prev-installed-package-version=<value>  The previously installed package version. Only needed if re-running
-                                            --after-script without having run --before-script first in the same job.
-  --subscriber-package-version-id=<value>   The subscriber package version ID (04t...) being deployed, used to resolve
-                                            the target package version from the packaging DevHub.
-  --target-package-version=<value>          The target package version. Only needed if re-running --after-script without
-                                            having run --before-script first in the same job.
-  --teams-webhook-url=<value>...            One or more Teams webhook URLs to send the notification to.
+  -o, --target-org=<value>                      [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to query for
+                                                the previously installed package version. Must already be authenticated.
+  -v, --target-dev-hub=<value>                  [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used
+                                                to look up target package version information. Must already be
+                                                authenticated.
+      --after-script                            Run the after-deployment notification logic.
+      --alm-base-url=<value>                    [env: SIMPLY_CICD_ALM_BASE_URL] Deprecated: use --alm-host. Full URL
+                                                that an issue reference is appended to; overrides --alm-host when set.
+      --alm-host=<value>                        [env: SIMPLY_CICD_ALM_HOST] Hostname of the issue tracker, e.g.
+                                                jira.example.com. The ALM provider builds each issue's link from it.
+      --alm-project-key=<value>                 [env: SIMPLY_CICD_ALM_PROJECT_KEY] Project key used to search commit
+                                                messages for issue references. Overrides alm.projectKeys in
+                                                .sfdevrc.json (or SIMPLY_ALM_PROJECT_KEYS). Only used by prefix-keyed
+                                                trackers such as Jira.
+      --alm-project-path=<value>                [env: SIMPLY_CICD_ALM_PROJECT_PATH] Project (group/project) whose issues
+                                                GitLab Issues references link to. Defaults to the repository the commits
+                                                came from: CI_PROJECT_PATH, or each upgraded package's own project for
+                                                happy-soup. Ignored by Jira.
+      --alm-provider=<option>                   [env: SIMPLY_CICD_ALM_PROVIDER] The issue tracker whose reference format
+                                                to look for in commit messages, and whose link format to use. Defaults
+                                                to alm.provider in .sfdevrc.json (or SIMPLY_ALM_PROVIDER), then jira.
+                                                <options: gitlab-issues|jira>
+      --before-script                           Run the before-deployment setup logic (resolves and records package
+                                                versions).
+      --ci-commit-ref-name=<value>              [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] The git branch or tag ref for this
+                                                pipeline run.
+      --ci-environment-name=<value>             [env: SIMPLY_CICD_CI_ENVIRONMENT_NAME] The name of the target CI
+                                                environment.
+      --ci-job-name=<value>                     [env: SIMPLY_CICD_CI_JOB_NAME] The name of the current CI job.
+      --ci-job-stage=<value>                    [env: SIMPLY_CICD_CI_JOB_STAGE] The stage of the current CI job (e.g.
+                                                pre-destructive, post-destructive).
+      --ci-job-status=<value>                   [env: SIMPLY_CICD_CI_JOB_STATUS] The status of the current CI job:
+                                                success, failed, or canceled. GitHub Actions' failure and cancelled also
+                                                work.
+      --ci-pipeline-id=<value>                  [env: SIMPLY_CICD_CI_PIPELINE_ID] The ID of the current CI pipeline.
+      --ci-pipeline-url=<value>                 [env: SIMPLY_CICD_CI_PIPELINE_URL] The URL of the current CI pipeline.
+      --ci-project-title=<value>                [env: SIMPLY_CICD_CI_PROJECT_TITLE] The project title shown in the
+                                                notification card's heading.
+      --debug                                   [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --enabled                                 [env: SIMPLY_CICD_ENABLED] Whether the notification is actually sent.
+                                                Defaults to false so pipelines can gate this behind their own condition.
+      --prev-installed-package-version=<value>  The previously installed package version. Only needed if re-running
+                                                --after-script without having run --before-script first in the same job.
+      --subscriber-package-version-id=<value>   The subscriber package version ID (04t...) being deployed, used to
+                                                resolve the target package version from the packaging DevHub.
+      --target-package-version=<value>          The target package version. Only needed if re-running --after-script
+                                                without having run --before-script first in the same job.
+      --teams-webhook-url=<value>...            One or more Teams webhook URLs to send the notification to.
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -270,7 +271,7 @@ DESCRIPTION
   `canceled`.
 
 EXAMPLES
-  $ sf simply cicd notify project --before-script --ci-job-stage pre-destructive --alias my-org --enabled
+  $ sf simply cicd notify project --before-script --ci-job-stage pre-destructive --target-org my-org --enabled
 
   $ sf simply cicd notify project --after-script --ci-job-stage post-destructive --ci-job-status success --teams-webhook-url https://outlook.office.com/webhook/... --enabled
 
@@ -285,7 +286,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.31.0/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
+_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
 
 ## `sf simply cicd notify teams`
 
@@ -317,4 +318,4 @@ EXAMPLES
   $ sf simply cicd notify teams --payload '{"text":"Deployment complete"}' --webhook-url https://outlook.office.com/webhook/... --enabled
 ```
 
-_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.31.0/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_
+_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_

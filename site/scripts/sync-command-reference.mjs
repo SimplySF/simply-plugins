@@ -132,6 +132,64 @@ function syncCicdReference() {
   }
 }
 
+// --- plugins with their own docs section (overview, guides, reference), like simply-cicd's ---
+//
+// The section's overview and guides are hand-written under `<section>/`; only `<section>/reference/`
+// is generated here: the command reference, plus any README sections listed in `readmeSections`
+// (reference material that lives after the commands block, such as a template's data shape), so
+// the README stays the one place it's written.
+
+const SECTIONED_PLUGINS = [
+  {
+    dir: 'simply-document',
+    section: 'document',
+    readmeSections: [
+      {
+        heading: '## Custom Templates',
+        file: 'template-data.md',
+        title: 'Template data',
+        description:
+          'The data, partials, and helpers available to a custom --template-file for sf simply document diff and generate.',
+      },
+    ],
+  },
+];
+
+/**
+ * The body of the `heading` section of `readme`, up to the next heading of the same level, with
+ * every heading inside it promoted one level so it reads as a page of its own.
+ */
+function extractReadmeSection(readme, heading) {
+  const lines = readme.split('\n');
+  const start = lines.findIndex((line) => line.trim() === heading);
+  if (start === -1) return null;
+  const level = heading.match(/^#+/)[0];
+  const end = lines.findIndex((line, index) => index > start && new RegExp(`^${level} `).test(line));
+  return lines
+    .slice(start + 1, end === -1 ? undefined : end)
+    .map((line) => (/^#{3,} /.test(line) ? line.slice(1) : line))
+    .join('\n')
+    .trim();
+}
+
+function syncSectionedPlugin({ dir, section, readmeSections }) {
+  const { pkg, block } = readPackage(dir);
+  if (!block) throw new Error(`Could not find a commands block in packages/${dir}/README.md`);
+  const readme = fs.readFileSync(path.join(packagesDir, dir, 'README.md'), 'utf8');
+
+  const intro = `\`\`\`sh\nsf plugins install ${pkg.name}\n\`\`\`\n\n`;
+  writeFile(
+    path.join(docsDir, section, 'reference', 'commands.md'),
+    frontmatter('Commands', `Command reference for ${pkg.name}.`) + intro + splitCommands(block).join('\n\n'),
+  );
+
+  for (const { heading, file, title, description } of readmeSections) {
+    const body = extractReadmeSection(readme, heading);
+    if (!body) throw new Error(`Could not find "${heading}" in packages/${dir}/README.md`);
+    writeFile(path.join(docsDir, section, 'reference', file), frontmatter(title, description) + body);
+  }
+}
+
 // --- other plugins: one reference page each, full command block ---
 
 const OTHER_PLUGIN_DIRS = [
@@ -141,7 +199,6 @@ const OTHER_PLUGIN_DIRS = [
   'simply-apex',
   'simply-community',
   'simply-data',
-  'simply-document',
   'simply-flow',
   'simply-package',
   'simply-permissions',
@@ -164,4 +221,5 @@ function syncPluginReference(dirName) {
 }
 
 syncCicdReference();
+for (const plugin of SECTIONED_PLUGINS) syncSectionedPlugin(plugin);
 for (const dirName of OTHER_PLUGIN_DIRS) syncPluginReference(dirName);

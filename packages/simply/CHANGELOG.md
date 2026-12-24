@@ -3,6 +3,44 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.14.9](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.8...%40simplysf%2Fsimply%407.14.9) (2026-12-24)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.8](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.7...%40simplysf%2Fsimply%407.14.8) (2026-12-21)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.7](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.6...%40simplysf%2Fsimply%407.14.7) (2026-12-21)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.6](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.5...%40simplysf%2Fsimply%407.14.6) (2026-12-21)
+
+### Bug Fixes
+
+- **simply-project:** end on the new branch when release create deletes the source ([#207](https://github.com/SimplySF/simply-plugins/issues/207)) ([a5b68c6](https://github.com/SimplySF/simply-plugins/commit/a5b68c6538fec7bfc50201770134787d551c392b))
+
+## [7.14.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.4...%40simplysf%2Fsimply%407.14.5) (2026-12-15)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.4](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.3...%40simplysf%2Fsimply%407.14.4) (2026-12-15)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.2...%40simplysf%2Fsimply%407.14.3) (2026-12-15)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.1...%40simplysf%2Fsimply%407.14.2) (2026-12-15)
+
+**Note:** Version bump only for package @simplysf/simply
+
+## [7.14.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.0...%40simplysf%2Fsimply%407.14.1) (2026-12-14)
+
+**Note:** Version bump only for package @simplysf/simply
+
 # [7.14.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.13.0...%40simplysf%2Fsimply%407.14.0) (2026-12-11)
 
 ### Features

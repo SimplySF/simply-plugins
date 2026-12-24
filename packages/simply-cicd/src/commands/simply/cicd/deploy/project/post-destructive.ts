@@ -36,6 +36,6 @@ export default class DeployProjectPostDestructive extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployProjectPostDestructive);
 
-    await deployProject(toProjectStageOptions('post-destructive', flags));
+    await deployProject(toProjectStageOptions('post-destructive', { ...flags, alias: flags['target-org'] }));
   }
 }

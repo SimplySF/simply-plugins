@@ -39,8 +39,8 @@
   {
     "alias": [],
     "command": "simply:cicd:build:create-package-version",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["packaging-devhub"],
+    "flagChars": ["v"],
     "flags": [
       "always-create-package",
       "ci-commit-ref-name",
@@ -55,8 +55,8 @@
       "flags-dir",
       "json",
       "package-release-branch-prefix",
-      "packaging-devhub",
       "project-access-token",
+      "target-dev-hub",
       "vcs-host",
       "vcs-provider"
     ],
@@ -168,8 +168,8 @@
   {
     "alias": [],
     "command": "simply:cicd:build:publish-utam-page-objects",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["packaging-devhub"],
+    "flagChars": ["v"],
     "flags": [
       "ci-commit-ref-name",
       "debug",
@@ -184,8 +184,8 @@
       "npm-registry",
       "out",
       "package-release-branch-prefix",
-      "packaging-devhub",
       "subscriber-package-version-id",
+      "target-dev-hub",
       "utam-version"
     ],
     "plugin": "@simplysf/simply-cicd"
@@ -209,10 +209,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:deploy-unpackaged",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -222,6 +221,7 @@
       "json",
       "source-branch-name",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -256,17 +256,17 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:install-packaged",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias", "packaging-devhub"],
+    "flagChars": ["o", "v"],
     "flags": [
-      "alias",
       "debug",
       "deploy-progress-file",
       "deploy-rules-file",
       "flags-dir",
       "install-type",
       "json",
-      "packaging-devhub",
+      "target-dev-hub",
+      "target-org",
       "upgrade-type",
       "vcs-host",
       "vcs-provider"
@@ -300,10 +300,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:post-deploy",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -313,6 +312,7 @@
       "json",
       "source-branch-name",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -324,10 +324,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:post-destructive",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -337,6 +336,7 @@
       "json",
       "source-branch-name",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -348,10 +348,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:pre-destructive",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -361,6 +360,7 @@
       "json",
       "source-branch-name",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -372,10 +372,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:happy-soup:tag-deployment",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-merge-request-iid",
       "ci-merge-request-project-url",
       "ci-pipeline-id",
@@ -387,6 +386,7 @@
       "flags-dir",
       "json",
       "project-access-token",
+      "target-org",
       "vcs-host",
       "vcs-provider"
     ],
@@ -410,10 +410,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:deploy-unpackaged",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -422,6 +421,7 @@
       "flags-dir",
       "json",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -433,10 +433,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:install-packaged",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -446,6 +445,7 @@
       "install-type",
       "json",
       "subscriber-package-version-id",
+      "target-org",
       "upgrade-type",
       "vcs-host",
       "vcs-provider"
@@ -455,10 +455,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:post-deploy",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -467,6 +466,7 @@
       "flags-dir",
       "json",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -478,10 +478,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:post-destructive",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -490,6 +489,7 @@
       "flags-dir",
       "json",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -501,10 +501,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:pre-destructive",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -513,6 +512,7 @@
       "flags-dir",
       "json",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -524,10 +524,9 @@
   {
     "alias": [],
     "command": "simply:cicd:deploy:project:run-apex-tests",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias"],
+    "flagChars": ["o"],
     "flags": [
-      "alias",
       "ci-job-token",
       "debug",
       "deploy-config-file",
@@ -536,6 +535,7 @@
       "flags-dir",
       "json",
       "start-from",
+      "target-org",
       "test-level",
       "test-suite",
       "tests",
@@ -676,11 +676,10 @@
   {
     "alias": [],
     "command": "simply:cicd:notify:project",
-    "flagAliases": [],
-    "flagChars": [],
+    "flagAliases": ["alias", "packaging-devhub"],
+    "flagChars": ["o", "v"],
     "flags": [
       "after-script",
-      "alias",
       "alm-base-url",
       "alm-host",
       "alm-project-key",
@@ -699,9 +698,10 @@
       "enabled",
       "flags-dir",
       "json",
-      "packaging-devhub",
       "prev-installed-package-version",
       "subscriber-package-version-id",
+      "target-dev-hub",
+      "target-org",
       "target-package-version",
       "teams-webhook-url"
     ],

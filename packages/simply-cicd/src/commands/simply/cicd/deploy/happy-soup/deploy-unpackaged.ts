@@ -36,6 +36,6 @@ export default class DeployHappySoupDeployUnpackaged extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployHappySoupDeployUnpackaged);
 
-    await deployHappySoup(toHappySoupStageOptions('deploy-unpackaged', flags));
+    await deployHappySoup(toHappySoupStageOptions('deploy-unpackaged', { ...flags, alias: flags['target-org'] }));
   }
 }

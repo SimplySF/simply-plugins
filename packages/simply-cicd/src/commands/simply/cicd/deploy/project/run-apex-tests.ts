@@ -60,7 +60,7 @@ export default class DeployProjectRunApexTests extends SfCommand<void> {
     await deployProject({
       stage: 'run-apex-tests',
       ciJobToken: flags['ci-job-token'],
-      alias: flags.alias,
+      alias: flags['target-org'],
       debug: flags.debug,
       deployConfigFile: flags['deploy-config-file'],
       deployProgressFile: flags['deploy-progress-file'],

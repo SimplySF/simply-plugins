@@ -18,6 +18,7 @@ import { Messages } from '@salesforce/core';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import { type NpmAccess, publishUtamPageObjects, type PublishUtamPageObjectsResult } from '@simplysf/simply-cicd-core';
 import { debugFlag, disabledFlag } from '../../../../common/build/flags.js';
+import { targetDevHubFlagOptions } from '../../../../common/orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.build.publish-utam-page-objects');
@@ -32,10 +33,10 @@ export default class BuildPublishUtamPageObjects extends SfCommand<PublishUtamPa
     ...SfCommand.baseFlags,
     ...debugFlag,
     ...disabledFlag,
-    'packaging-devhub': Flags.string({
-      summary: messages.getMessage('flags.packaging-devhub.summary'),
+    'target-dev-hub': Flags.string({
+      ...targetDevHubFlagOptions,
+      summary: messages.getMessage('flags.target-dev-hub.summary'),
       required: true,
-      env: 'SIMPLY_CICD_PACKAGING_DEVHUB',
     }),
     'subscriber-package-version-id': Flags.string({
       summary: messages.getMessage('flags.subscriber-package-version-id.summary'),
@@ -85,7 +86,7 @@ export default class BuildPublishUtamPageObjects extends SfCommand<PublishUtamPa
     const { flags } = await this.parse(BuildPublishUtamPageObjects);
 
     return publishUtamPageObjects({
-      packagingDevhub: flags['packaging-devhub'],
+      packagingDevhub: flags['target-dev-hub'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
       npmPackageName: flags['npm-package-name'],
       npmRegistry: flags['npm-registry'],

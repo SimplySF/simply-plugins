@@ -12,4 +12,4 @@ Path to the deployment configuration file.
 
 # examples
 
-- <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --alias my-org
+- <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --target-org my-org

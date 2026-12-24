@@ -36,7 +36,7 @@ const baseArgs = [
   'group/project',
   '--project-access-token',
   'secret-token',
-  '--packaging-devhub',
+  '--target-dev-hub',
   'packaging-devhub',
 ];
 

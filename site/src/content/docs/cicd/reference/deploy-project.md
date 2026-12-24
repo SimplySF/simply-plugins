@@ -9,31 +9,32 @@ Run the deploy-unpackaged stage of a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project deploy-unpackaged --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy project deploy-unpackaged --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--start-from <value>]
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
-                                  deployment configuration file.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
+                                      deployment configuration file.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -46,10 +47,10 @@ DESCRIPTION
   deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy project deploy-unpackaged --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project deploy-unpackaged --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/deploy-unpackaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/deploy-unpackaged.js)_
 
 ## `sf simply cicd deploy project install-packaged`
 
@@ -57,34 +58,35 @@ Install packaged dependencies and the project's own package into the target org.
 
 ```
 USAGE
-  $ sf simply cicd deploy project install-packaged --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--vcs-host <value>]
+  $ sf simply cicd deploy project install-packaged --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab] [--debug] [--deploy-config-file <value>] [--deploy-progress-file <value>]
     [--deploy-rules-file <value>] [--subscriber-package-version-id <value>] [--install-type All|Delta|Upgrade]
     [--upgrade-type DeprecateOnly|Mixed|Delete]
 
 FLAGS
-  --alias=<value>                          (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>                   (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to
-                                           authenticate read-only repository clones.
-  --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>             [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to
-                                           the deployment configuration file.
-  --deploy-progress-file=<value>           [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path
-                                           to the deployment progress file.
-  --deploy-rules-file=<value>              [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path
-                                           to the deployment rules file.
-  --install-type=<option>                  [default: Upgrade] The type of dependency installation to perform.
-                                           <options: All|Delta|Upgrade>
-  --subscriber-package-version-id=<value>  The subscriber package version ID (04t...) to install. If not provided, the
-                                           ID is looked up from the git tag annotation at HEAD.
-  --upgrade-type=<option>                  [default: Mixed] Upgrade type for the dependency installs and the project's
-                                           own package install; available only for unlocked packages.
-                                           <options: DeprecateOnly|Mixed|Delete>
-  --vcs-host=<value>                       [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
-                                           gitlab.com).
-  --vcs-provider=<option>                  [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
-                                           platform to talk to.
-                                           <options: github|gitlab>
+  -o, --target-org=<value>                     [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
+                                               Must already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>                   (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to
+                                               authenticate read-only repository clones.
+      --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>             [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path
+                                               to the deployment configuration file.
+      --deploy-progress-file=<value>           [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE]
+                                               Path to the deployment progress file.
+      --deploy-rules-file=<value>              [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE]
+                                               Path to the deployment rules file.
+      --install-type=<option>                  [default: Upgrade] The type of dependency installation to perform.
+                                               <options: All|Delta|Upgrade>
+      --subscriber-package-version-id=<value>  The subscriber package version ID (04t...) to install. If not provided,
+                                               the ID is looked up from the git tag annotation at HEAD.
+      --upgrade-type=<option>                  [default: Mixed] Upgrade type for the dependency installs and the
+                                               project's own package install; available only for unlocked packages.
+                                               <options: DeprecateOnly|Mixed|Delete>
+      --vcs-host=<value>                       [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
+                                               gitlab.com).
+      --vcs-provider=<option>                  [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The
+                                               source-control-hosting platform to talk to.
+                                               <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -98,7 +100,7 @@ DESCRIPTION
   git tag pointing at HEAD.
 
 EXAMPLES
-  $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --target-org my-org
 
 FLAG DESCRIPTIONS
   --upgrade-type=DeprecateOnly|Mixed|Delete
@@ -113,7 +115,7 @@ FLAG DESCRIPTIONS
     prompt in a pipeline, it is auto-approved.
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/install-packaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/install-packaged.js)_
 
 ## `sf simply cicd deploy project post-deploy`
 
@@ -121,31 +123,32 @@ Run the post-deploy stage of a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project post-deploy --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy project post-deploy --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--start-from <value>]
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
-                                  deployment configuration file.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
+                                      deployment configuration file.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -158,10 +161,10 @@ DESCRIPTION
   progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy project post-deploy --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project post-deploy --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/post-deploy.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/post-deploy.js)_
 
 ## `sf simply cicd deploy project post-destructive`
 
@@ -169,31 +172,32 @@ Run the post-destructive stage of a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project post-destructive --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy project post-destructive --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--start-from <value>]
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
-                                  deployment configuration file.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
+                                      deployment configuration file.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -206,10 +210,10 @@ DESCRIPTION
   deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy project post-destructive --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project post-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/post-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/post-destructive.js)_
 
 ## `sf simply cicd deploy project pre-destructive`
 
@@ -217,31 +221,32 @@ Run the pre-destructive stage of a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project pre-destructive --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy project pre-destructive --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--start-from <value>]
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
-                                  deployment configuration file.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
+                                      deployment configuration file.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -254,10 +259,10 @@ DESCRIPTION
   progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy project pre-destructive --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project pre-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/pre-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/pre-destructive.js)_
 
 ## `sf simply cicd deploy project run-apex-tests`
 
@@ -265,31 +270,32 @@ Run Apex tests against the target org for a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project run-apex-tests --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--vcs-host <value>]
+  $ sf simply cicd deploy project run-apex-tests --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab] [--debug] [--deploy-config-file <value>] [--deploy-progress-file <value>]
     [--deploy-rules-file <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
-                                  deployment configuration file.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [default: config/deploy.json, env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the
+                                      deployment configuration file.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -301,10 +307,10 @@ DESCRIPTION
   Authenticates to the target org and runs its Apex tests, if any exist in the project's package directories.
 
 EXAMPLES
-  $ sf simply cicd deploy project run-apex-tests --ci-job-token $CI_JOB_TOKEN --alias my-org
+  $ sf simply cicd deploy project run-apex-tests --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/run-apex-tests.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/run-apex-tests.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/run-apex-tests.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/run-apex-tests.js)_
 
 ## `sf simply cicd deploy project validate`
 
@@ -332,6 +338,10 @@ DESCRIPTION
 
   Validates `config/deploy.json` (or the path given by --deploy-config-file) and, if --deploy-rules-file is given, the
   deployment rules file. A missing file is skipped with a warning; a malformed or schema-invalid file fails the command.
+  When both files are given, the config is also checked against the rules as a deploy would check it. In a merge or pull
+  request pipeline, a rule also fails the command when it names an `sfdx-project.json` dependency that the request adds
+  or changes the version of, but that is missing from the config. A missing config file counts as an empty config for
+  this check.
 
 EXAMPLES
   $ sf simply cicd deploy project validate
@@ -339,4 +349,4 @@ EXAMPLES
   $ sf simply cicd deploy project validate --deploy-config-file config/deploy.json --deploy-rules-file config/deploy-rules.json
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/validate.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/validate.js)_

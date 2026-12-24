@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.2.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.5...%40simplysf%2Fsimply-permissions%405.2.0) (2026-12-24)
+
+### Features
+
+- **simply-cicd:** add --target-org and --target-dev-hub, and move to the 1.x core libraries ([#210](https://github.com/SimplySF/simply-plugins/issues/210)) ([76d5d25](https://github.com/SimplySF/simply-plugins/commit/76d5d251f73f8ad82f2a263155ddd6bb03a94cef))
+
+## [5.1.5](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.4...%40simplysf%2Fsimply-permissions%405.1.5) (2026-12-21)
+
+### Bug Fixes
+
+- **deps:** bump @simplysf/simply-core from 1.7.0 to 1.13.3 ([#204](https://github.com/SimplySF/simply-plugins/issues/204)) ([eda10b6](https://github.com/SimplySF/simply-plugins/commit/eda10b656b2e8ec0ca1875d5d6ae3dc681f093bc))
+
+## [5.1.4](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.3...%40simplysf%2Fsimply-permissions%405.1.4) (2026-12-21)
+
+**Note:** Version bump only for package @simplysf/simply-permissions
+
+## [5.1.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.2...%40simplysf%2Fsimply-permissions%405.1.3) (2026-12-15)
+
+### Bug Fixes
+
+- **deps:** bump all simply-plugins-core dependencies to latest ([#200](https://github.com/SimplySF/simply-plugins/issues/200)) ([e6f9fff](https://github.com/SimplySF/simply-plugins/commit/e6f9fffe7615159151fa7cfed2dc016be52c803d))
+
+## [5.1.2](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.1...%40simplysf%2Fsimply-permissions%405.1.2) (2026-12-14)
+
+### Bug Fixes
+
+- **simply-permissions:** keep field permissions the config names under View All Fields ([#198](https://github.com/SimplySF/simply-plugins/issues/198)) ([cd8c111](https://github.com/SimplySF/simply-plugins/commit/cd8c111a24dc732b9cbb07982dfb27f51a337874))
+
 ## [5.1.1](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-permissions%405.1.0...%40simplysf%2Fsimply-permissions%405.1.1) (2026-12-07)
 
 **Note:** Version bump only for package @simplysf/simply-permissions

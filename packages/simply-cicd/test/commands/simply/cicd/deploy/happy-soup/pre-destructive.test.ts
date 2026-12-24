@@ -29,7 +29,7 @@ describe('deploy happy-soup pre-destructive', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupPreDestructive.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployHappySoupPreDestructive.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
@@ -38,7 +38,7 @@ describe('deploy happy-soup pre-destructive', () => {
     await DeployHappySoupPreDestructive.run([
       '--ci-job-token',
       'tok',
-      '--alias',
+      '--target-org',
       'my-org',
       '--source-branch-name',
       'release/uat',
