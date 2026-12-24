@@ -357,8 +357,8 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-data-core':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^2.0.0
+        version: 2.0.0
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
@@ -3175,8 +3175,12 @@ packages:
     resolution: {integrity: sha512-egDLD7jQGtOcEs6O7/toaKvbntgQSUsUGBclQeXjvwSkRXhcDnTKDwgF9a6hxovW2bo/thQVyGTZk3nX525eig==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-data-core@1.0.1':
-    resolution: {integrity: sha512-aDfm3BxY5BSpin7Yz0XE8nf5AoaOFqqtZvHnhC4w/B9D1p+jd7/AXY6pxP6iT+ler3f36TqmGtdvtkqVbmYmiA==}
+  '@simplysf/simply-core@1.15.0':
+    resolution: {integrity: sha512-ryeZ5CS5h8AXVyvDaul55ndFHdqmX7pMiXAlAM4Ht0Abo9GpS8E7wio3CUzTQi5mZ7U3BgBQhEFEPoEqlQbybg==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-data-core@2.0.0':
+    resolution: {integrity: sha512-oIKDczAP18S+CGVbROA+/TNcWxQX1eDM+04p95Yq85zu4usKamQDxHCh0ZgPjWggVQMa3STsGfgxpN7etqmb4g==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-document-core@1.0.1':
@@ -11454,10 +11458,22 @@ snapshots:
       undici: 8.14.1
       zod: 4.6.7
 
-  '@simplysf/simply-data-core@1.0.1':
+  '@simplysf/simply-core@1.15.0':
+    dependencies:
+      '@jsforce/jsforce-node': 3.13.4
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@simplysf/simply-gitlab-core': 0.15.0
+      csv-parse: 7.0.3
+      csv-stringify: 6.9.0
+      fast-xml-parser: 5.12.1
+      undici: 8.14.1
+      zod: 4.6.7
+
+  '@simplysf/simply-data-core@2.0.0':
     dependencies:
       '@salesforce/core': 8.32.6
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.15.0
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
 
