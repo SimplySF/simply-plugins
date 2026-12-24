@@ -15,6 +15,10 @@
  */
 
 import { Console } from 'node:console';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll } from 'vitest';
 
 // Vitest replaces the global `console` with its own console-like object for capturing test
 // output, but that replacement doesn't carry over Node's `Console` class. `patch-console` (used
@@ -38,3 +42,25 @@ for (const name of Object.keys(process.env).filter((key) => key.startsWith('GIT_
 if (process.platform === 'win32') {
   process.env.SHELL ??= 'cmd.exe';
 }
+
+// `@salesforce/core`'s TestContext keeps aliases in one fixed file under the temp directory, and
+// rewrites it in place. With test files sharing that directory, one can read the aliases while
+// another has the file half-written, and fail with "Unexpected end of JSON input". Give each test
+// file a temp directory of its own.
+const tempVariables = ['TMPDIR', 'TEMP', 'TMP'];
+const originalTemp = tempVariables.map((name) => [name, process.env[name]] as const);
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-plugins-test-'));
+for (const name of tempVariables) {
+  process.env[name] = tempDir;
+}
+afterAll(() => {
+  for (const [name, value] of originalTemp) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
+  try {
+    fs.rmSync(tempDir, { recursive: true, force: true, maxRetries: 3 });
+  } catch {
+    // Windows can still hold a file open here. It's only a temp directory, so leave it.
+  }
+});
