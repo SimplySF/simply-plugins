@@ -29,7 +29,7 @@ describe('deploy project post-deploy', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployProjectPostDeploy.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployProjectPostDeploy.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployProject with the correct stage', async () => {
@@ -38,7 +38,7 @@ describe('deploy project post-deploy', () => {
     await DeployProjectPostDeploy.run([
       '--ci-job-token',
       'tok',
-      '--alias',
+      '--target-org',
       'my-org',
       '--vcs-host',
       'gitlab.example.com',

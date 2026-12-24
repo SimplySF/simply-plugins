@@ -29,13 +29,13 @@ describe('deploy happy-soup post-destructive', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupPostDestructive.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployHappySoupPostDestructive.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
     vi.mocked(deployHappySoup).mockResolvedValue(undefined);
 
-    await DeployHappySoupPostDestructive.run(['--ci-job-token', 'tok', '--alias', 'my-org', '--debug']);
+    await DeployHappySoupPostDestructive.run(['--ci-job-token', 'tok', '--target-org', 'my-org', '--debug']);
 
     expect(deployHappySoup).toHaveBeenCalledWith(
       expect.objectContaining({ stage: 'post-destructive', ciJobToken: 'tok', alias: 'my-org', debug: true }),

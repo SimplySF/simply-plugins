@@ -57,7 +57,7 @@ create-package-version:
       --ci-pipeline-id $CI_PIPELINE_ID --ci-pipeline-url $CI_PIPELINE_URL
       --ci-project-path $CI_PROJECT_PATH --ci-pipeline-source $CI_PIPELINE_SOURCE
       --project-access-token $PROJECT_ACCESS_TOKEN
-      --packaging-devhub packaging-devhub
+      --target-dev-hub packaging-devhub
       --package-release-branch-prefix release/
   artifacts:
     reports:
@@ -75,7 +75,7 @@ publish-utam-page-objects:
     - npm config set -- "${CI_API_V4_URL#https:}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}"
   script:
     - sf simply cicd build publish-utam-page-objects
-      --packaging-devhub packaging-devhub
+      --target-dev-hub packaging-devhub
       --ci-commit-ref-name $CI_COMMIT_REF_NAME
       --package-release-branch-prefix release/
   variables:
@@ -183,7 +183,7 @@ The example above targets GitLab's project-level npm registry. For npmjs.com, a 
 ```bash
 npm config set -- "//registry.npmjs.org/:_authToken=${NPM_TOKEN}"
 sf simply cicd build publish-utam-page-objects \
-  --packaging-devhub packaging-devhub \
+  --target-dev-hub packaging-devhub \
   --npm-registry https://registry.npmjs.org/ \
   --npm-access public
 ```
@@ -194,7 +194,7 @@ sf simply cicd build publish-utam-page-objects \
 
 ```bash
 sf simply cicd build publish-utam-page-objects \
-  --packaging-devhub packaging-devhub \
+  --target-dev-hub packaging-devhub \
   --subscriber-package-version-id 04t... \
   --dry-run
 ```

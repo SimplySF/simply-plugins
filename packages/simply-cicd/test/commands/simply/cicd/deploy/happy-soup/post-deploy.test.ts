@@ -29,13 +29,20 @@ describe('deploy happy-soup post-deploy', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupPostDeploy.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployHappySoupPostDeploy.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
     vi.mocked(deployHappySoup).mockResolvedValue(undefined);
 
-    await DeployHappySoupPostDeploy.run(['--ci-job-token', 'tok', '--alias', 'my-org', '--vcs-provider', 'gitlab']);
+    await DeployHappySoupPostDeploy.run([
+      '--ci-job-token',
+      'tok',
+      '--target-org',
+      'my-org',
+      '--vcs-provider',
+      'gitlab',
+    ]);
 
     expect(deployHappySoup).toHaveBeenCalledWith(
       expect.objectContaining({ stage: 'post-deploy', ciJobToken: 'tok', alias: 'my-org', vcsProvider: 'gitlab' }),

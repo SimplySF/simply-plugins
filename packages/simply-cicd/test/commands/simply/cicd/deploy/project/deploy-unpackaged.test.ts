@@ -29,7 +29,7 @@ describe('deploy project deploy-unpackaged', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployProjectDeployUnpackaged.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployProjectDeployUnpackaged.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployProject with the correct stage', async () => {
@@ -38,7 +38,7 @@ describe('deploy project deploy-unpackaged', () => {
     await DeployProjectDeployUnpackaged.run([
       '--ci-job-token',
       'tok',
-      '--alias',
+      '--target-org',
       'my-org',
       '--test-level',
       'RunSpecifiedTests',

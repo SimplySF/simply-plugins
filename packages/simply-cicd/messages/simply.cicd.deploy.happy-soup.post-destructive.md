@@ -8,4 +8,4 @@ Runs the `bin/postDestructive.sh` script (if present) for each configured deploy
 
 # examples
 
-- <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --alias my-org --source-branch-name release/uat
+- <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat

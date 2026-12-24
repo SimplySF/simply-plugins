@@ -20,9 +20,9 @@ Registry authentication is not this command's job: set it up before the command 
 
 Configure the package name, the compiler's type aliases, extra peer dependencies, and a project-owned compiler config under `plugins.simply.utam` in `sfdx-project.json`.
 
-# flags.packaging-devhub.summary
+# flags.target-dev-hub.summary
 
-Alias of the Dev Hub that owns the package version. Must already be authenticated.
+Alias or username of the Dev Hub that owns the package version. Must already be authenticated.
 
 # flags.subscriber-package-version-id.summary
 
@@ -72,12 +72,12 @@ Dotenv file to read SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID from when it
 
 - Publish page objects for the version this pipeline just created, reading its ID from the dotenv file:
 
-  <%= config.bin %> <%= command.id %> --packaging-devhub my-packaging-devhub
+  <%= config.bin %> <%= command.id %> --target-dev-hub my-packaging-devhub
 
 - Publish to a GitLab project registry on a release-branch build:
 
-  <%= config.bin %> <%= command.id %> --packaging-devhub my-packaging-devhub --ci-commit-ref-name release/1.2 --package-release-branch-prefix release/ --npm-registry https://gitlab.example.com/api/v4/projects/42/packages/npm/
+  <%= config.bin %> <%= command.id %> --target-dev-hub my-packaging-devhub --ci-commit-ref-name release/1.2 --package-release-branch-prefix release/ --npm-registry https://gitlab.example.com/api/v4/projects/42/packages/npm/
 
 - Compile and pack without publishing, to inspect what would be produced:
 
-  <%= config.bin %> <%= command.id %> --packaging-devhub my-packaging-devhub --subscriber-package-version-id 04tXXXXXXXXXXXXXXX --dry-run
+  <%= config.bin %> <%= command.id %> --target-dev-hub my-packaging-devhub --subscriber-package-version-id 04tXXXXXXXXXXXXXXX --dry-run
