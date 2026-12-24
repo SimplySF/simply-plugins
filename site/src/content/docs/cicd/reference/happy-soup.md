@@ -88,7 +88,7 @@ EXAMPLES
     $ sf simply cicd happy-soup release create --date 2026-10-19 --message "chore: PROJ-123 set up release {DATE}"
 ```
 
-_See code: [lib/commands/simply/cicd/happy-soup/release/create.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.33.0/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/release/create.js)_
+_See code: [lib/commands/simply/cicd/happy-soup/release/create.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/release/create.js)_
 
 ## `sf simply cicd happy-soup release stage`
 
@@ -150,7 +150,7 @@ EXAMPLES
     $ sf simply cicd happy-soup release stage
 ```
 
-_See code: [lib/commands/simply/cicd/happy-soup/release/stage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.33.0/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/release/stage.js)_
+_See code: [lib/commands/simply/cicd/happy-soup/release/stage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/release/stage.js)_
 
 ## `sf simply cicd happy-soup sync-branches`
 
@@ -229,4 +229,4 @@ EXAMPLES
       $CI_COMMIT_SHA --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --dry-run
 ```
 
-_See code: [lib/commands/simply/cicd/happy-soup/sync-branches.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.33.0/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/sync-branches.js)_
+_See code: [lib/commands/simply/cicd/happy-soup/sync-branches.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/happy-soup/sync-branches.js)_

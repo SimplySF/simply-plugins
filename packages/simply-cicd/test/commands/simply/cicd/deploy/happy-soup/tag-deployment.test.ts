@@ -44,13 +44,13 @@ describe('deploy happy-soup tag-deployment', () => {
   });
 
   it('requires the GitLab tagging flags', async () => {
-    await expect(DeployHappySoupTagDeployment.run([])).rejects.toThrow(/ci-pipeline-id/i);
+    await expect(DeployHappySoupTagDeployment.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-pipeline-id/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
     vi.mocked(deployHappySoup).mockResolvedValue(undefined);
 
-    await DeployHappySoupTagDeployment.run([...requiredFlags, '--alias', 'my-org']);
+    await DeployHappySoupTagDeployment.run([...requiredFlags, '--target-org', 'my-org']);
 
     expect(deployHappySoup).toHaveBeenCalledWith(
       expect.objectContaining({

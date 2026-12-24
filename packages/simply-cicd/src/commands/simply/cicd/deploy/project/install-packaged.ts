@@ -70,7 +70,7 @@ export default class DeployProjectInstallPackaged extends SfCommand<void> {
     await deployProject({
       stage: 'install-packaged',
       ciJobToken: flags['ci-job-token'],
-      alias: flags.alias,
+      alias: flags['target-org'],
       debug: flags.debug,
       deployConfigFile: flags['deploy-config-file'],
       deployProgressFile: flags['deploy-progress-file'],

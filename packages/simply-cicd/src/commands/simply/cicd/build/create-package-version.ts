@@ -18,6 +18,7 @@ import { Messages } from '@salesforce/core';
 import { Flags, SfCommand } from '@salesforce/sf-plugins-core';
 import { createPackageVersion, getSkipReason, logger } from '@simplysf/simply-cicd-core';
 import { debugFlag, disabledFlag, gitOpsFlags, vcsFlags } from '../../../../common/build/flags.js';
+import { targetDevHubFlagOptions } from '../../../../common/orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.build.create-package-version');
@@ -50,10 +51,10 @@ export default class BuildCreatePackageVersion extends SfCommand<BuildCreatePack
       required: true,
       env: 'SIMPLY_CICD_CI_PIPELINE_URL',
     }),
-    'packaging-devhub': Flags.string({
-      summary: messages.getMessage('flags.packaging-devhub.summary'),
+    'target-dev-hub': Flags.string({
+      ...targetDevHubFlagOptions,
+      summary: messages.getMessage('flags.target-dev-hub.summary'),
       required: true,
-      env: 'SIMPLY_CICD_PACKAGING_DEVHUB',
     }),
     'always-create-package': Flags.boolean({
       summary: messages.getMessage('flags.always-create-package.summary'),
@@ -90,7 +91,7 @@ export default class BuildCreatePackageVersion extends SfCommand<BuildCreatePack
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectPath: flags['ci-project-path'],
       projectAccessToken: flags['project-access-token'],
-      packagingDevhub: flags['packaging-devhub'],
+      packagingDevhub: flags['target-dev-hub'],
       debug: flags.debug,
       alwaysCreatePackage: flags['always-create-package'],
       packageReleaseBranchPrefix: flags['package-release-branch-prefix'],

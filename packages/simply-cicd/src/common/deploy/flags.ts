@@ -17,20 +17,27 @@
 import { Messages } from '@salesforce/core';
 import { Flags } from '@salesforce/sf-plugins-core';
 import { listVcsProviderKinds, type VcsProviderKind } from '@simplysf/simply-cicd-core';
+import { getDefaultTargetOrg, targetOrgFlagOptions } from '../orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy');
 
 /**
  * Flags shared by every deploy command that targets a Salesforce org. `simply-cicd` never
- * authenticates orgs itself — the alias must already be authenticated (by the calling pipeline,
+ * authenticates orgs itself — the org must already be authenticated (by the calling pipeline,
  * however it chooses to do that) before the command runs.
+ *
+ * The value stays the string the caller gave, rather than the `Org` that `Flags.requiredOrg()`
+ * resolves, because stage scripts receive it as their own `--target-org`. A blank value means the
+ * default org, as omitting the flag does: pipelines pass `--target-org "$VAR"` with `VAR` unset.
  */
 export const orgAuthFlags = {
-  alias: Flags.string({
-    summary: messages.getMessage('flags.alias.summary'),
-    required: true,
-    env: 'SIMPLY_CICD_ALIAS',
+  'target-org': Flags.string({
+    ...targetOrgFlagOptions,
+    summary: messages.getMessage('flags.target-org.summary'),
+    parse: async (input) => (input.trim() ? input : getDefaultTargetOrg()),
+    default: async () => getDefaultTargetOrg(),
+    noCacheDefault: true,
   }),
 };
 

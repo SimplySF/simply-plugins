@@ -36,6 +36,6 @@ export default class DeployProjectPreDestructive extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployProjectPreDestructive);
 
-    await deployProject(toProjectStageOptions('pre-destructive', flags));
+    await deployProject(toProjectStageOptions('pre-destructive', { ...flags, alias: flags['target-org'] }));
   }
 }

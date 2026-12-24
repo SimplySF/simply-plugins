@@ -36,6 +36,6 @@ export default class DeployHappySoupPostDeploy extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployHappySoupPostDeploy);
 
-    await deployHappySoup(toHappySoupStageOptions('post-deploy', flags));
+    await deployHappySoup(toHappySoupStageOptions('post-deploy', { ...flags, alias: flags['target-org'] }));
   }
 }

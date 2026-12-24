@@ -25,12 +25,16 @@ All variables use the form `SIMPLY_CICD_<FLAG_NAME>`, uppercased with hyphens co
 
 ### Org aliases (deploy, build, notify commands)
 
-`simply-cicd` never authenticates Salesforce orgs itself — every flag below just takes an alias that must already be authenticated by the pipeline before the command runs, however it chooses to do that (`sf org login jwt`, `sf org login web`, `sf org login sfdx-url`, or the Client Credentials flow available via `@simplysf/simply-core`).
+`simply-cicd` never authenticates Salesforce orgs itself — every flag below just takes the alias or username of an org that must already be authenticated by the pipeline before the command runs, however it chooses to do that (`sf org login jwt`, `sf org login web`, `sf org login sfdx-url`, or the Client Credentials flow available via `@simplysf/simply-core`).
 
-| Flag                 | Environment variable           |
-| -------------------- | ------------------------------ |
-| `--alias`            | `SIMPLY_CICD_ALIAS`            |
-| `--packaging-devhub` | `SIMPLY_CICD_PACKAGING_DEVHUB` |
+| Flag               | Environment variable           |
+| ------------------ | ------------------------------ |
+| `--target-org`     | `SIMPLY_CICD_ALIAS`            |
+| `--target-dev-hub` | `SIMPLY_CICD_PACKAGING_DEVHUB` |
+
+These two flags were called `--alias` and `--packaging-devhub`. The old names still work, with a deprecation warning, and will be removed in the next major version. The environment variables keep their original names, so they don't follow the naming convention above.
+
+The deploy commands use your default org (`sf config set target-org`, or `--set-default` on a login) when `--target-org` and its variable are unset or empty. `notify project` doesn't: without `--target-org` it skips the installed-version lookup.
 
 See [DevHub (build commands)](#devhub-build-commands) below for the scratch-org lifecycle's `--dev-hub`/`--jwt-key-file` flags — the one place `simply-cicd` still authenticates on its own behalf.
 

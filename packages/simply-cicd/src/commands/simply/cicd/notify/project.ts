@@ -24,6 +24,7 @@ import {
   projectNotifyBeforeScript,
 } from '@simplysf/simply-cicd-core';
 import { almBaseUrlDeprecationWarning, almFlags, almOptions } from '../../../../common/notify/flags.js';
+import { targetDevHubFlagOptions, targetOrgFlagOptions } from '../../../../common/orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.notify.project');
@@ -37,7 +38,6 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
   public static readonly flags = {
     ...SfCommand.baseFlags,
     'after-script': Flags.boolean({ summary: messages.getMessage('flags.after-script.summary') }),
-    alias: Flags.string({ summary: messages.getMessage('flags.alias.summary'), env: 'SIMPLY_CICD_ALIAS' }),
     'before-script': Flags.boolean({ summary: messages.getMessage('flags.before-script.summary') }),
     'ci-commit-ref-name': Flags.string({
       summary: messages.getMessage('flags.ci-commit-ref-name.summary'),
@@ -71,9 +71,9 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
       summary: messages.getMessage('flags.ci-project-title.summary'),
       env: 'SIMPLY_CICD_CI_PROJECT_TITLE',
     }),
-    'packaging-devhub': Flags.string({
-      summary: messages.getMessage('flags.packaging-devhub.summary'),
-      env: 'SIMPLY_CICD_PACKAGING_DEVHUB',
+    'target-dev-hub': Flags.string({
+      ...targetDevHubFlagOptions,
+      summary: messages.getMessage('flags.target-dev-hub.summary'),
     }),
     enabled: Flags.boolean({
       summary: messages.getMessage('flags.enabled.summary'),
@@ -86,6 +86,10 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
     }),
     'subscriber-package-version-id': Flags.string({
       summary: messages.getMessage('flags.subscriber-package-version-id.summary'),
+    }),
+    'target-org': Flags.string({
+      ...targetOrgFlagOptions,
+      summary: messages.getMessage('flags.target-org.summary'),
     }),
     'target-package-version': Flags.string({ summary: messages.getMessage('flags.target-package-version.summary') }),
     'teams-webhook-url': Flags.string({
@@ -124,7 +128,7 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
     }
 
     const options: NotifyProjectOptions = {
-      alias: flags.alias,
+      alias: flags['target-org'],
       ciCommitRefName: flags['ci-commit-ref-name'],
       ciEnvironmentName: flags['ci-environment-name'],
       ciJobName: flags['ci-job-name'],
@@ -133,7 +137,7 @@ export default class NotifyProject extends SfCommand<NotifyProjectResult> {
       ciPipelineId: flags['ci-pipeline-id'],
       ciPipelineUrl: flags['ci-pipeline-url'],
       ciProjectTitle: flags['ci-project-title'],
-      packagingDevhub: flags['packaging-devhub'],
+      packagingDevhub: flags['target-dev-hub'],
       ...almOptions(flags, { warn: (message) => this.warn(message) }),
       prevInstalledPackageVersion: flags['prev-installed-package-version'],
       subscriberPackageVersionId: flags['subscriber-package-version-id'],

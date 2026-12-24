@@ -36,6 +36,6 @@ export default class DeployHappySoupPreDestructive extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployHappySoupPreDestructive);
 
-    await deployHappySoup(toHappySoupStageOptions('pre-destructive', flags));
+    await deployHappySoup(toHappySoupStageOptions('pre-destructive', { ...flags, alias: flags['target-org'] }));
   }
 }

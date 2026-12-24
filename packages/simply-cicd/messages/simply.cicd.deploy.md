@@ -1,6 +1,15 @@
-# flags.alias.summary
+# flags.target-org.summary
 
-Salesforce org alias.
+Alias or username of the org to deploy to. Must already be authenticated. Defaults to your default org.
+
+# error.noDefaultTargetOrg
+
+No target org was given, and no default org is set.
+
+# error.noDefaultTargetOrg.actions
+
+- Pass --target-org with the alias or username of an authenticated org.
+- Set a default org with "sf config set target-org <alias or username>", or log in with --set-default.
 
 # flags.jwt-key-file.summary
 

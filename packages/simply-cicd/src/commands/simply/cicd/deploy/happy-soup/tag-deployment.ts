@@ -78,7 +78,7 @@ export default class DeployHappySoupTagDeployment extends SfCommand<void> {
 
     await deployHappySoup({
       stage: 'tag-deployment',
-      alias: flags.alias,
+      alias: flags['target-org'],
       debug: flags.debug,
       deployProgressFile: flags['deploy-progress-file'],
       deployRulesFile: flags['deploy-rules-file'],

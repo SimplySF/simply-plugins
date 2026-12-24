@@ -9,34 +9,36 @@ Run the deploy-unpackaged stage of a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup deploy-unpackaged --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy happy-soup deploy-unpackaged --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
     <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file. If
-                                  not provided, derived from --source-branch-name.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment, used
-                                  to derive the deployment config file path if --deploy-config-file is not provided.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
+                                      be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -49,10 +51,10 @@ DESCRIPTION
   cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup deploy-unpackaged --ci-job-token $CI_JOB_TOKEN --alias my-org --source-branch-name release/uat
+  $ sf simply cicd deploy happy-soup deploy-unpackaged --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js)_
 
 ## `sf simply cicd deploy happy-soup deployment-close-out`
 
@@ -106,7 +108,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup deployment-close-out --ci-commit-ref-name main --ci-pipeline-id 123 --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --deploy-release-date 2026-01-15
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js)_
 
 ## `sf simply cicd deploy happy-soup install-packaged`
 
@@ -114,30 +116,31 @@ Install packaged dependencies into the target org for a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup install-packaged --alias <value> [--json] [--flags-dir <value>] [--vcs-host <value>] [--vcs-provider
+  $ sf simply cicd deploy happy-soup install-packaged [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>] [--vcs-provider
     github|gitlab] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--install-type
-    All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete] [--packaging-devhub <value>]
+    All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete] [-v <value>]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --install-type=<option>         [default: Upgrade] The type of dependency installation to perform.
-                                  <options: All|Delta|Upgrade>
-  --packaging-devhub=<value>      [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias of the Dev Hub used to look up package
-                                  version information for upgraded packages. Must already be authenticated. Omitted
-                                  entirely (with a warning) when not provided, skipping origin lookup for upgraded
-                                  packages.
-  --upgrade-type=<option>         [default: Mixed] Upgrade type for the dependency installs; available only for unlocked
-                                  packages.
-                                  <options: DeprecateOnly|Mixed|Delete>
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
+                                      be authenticated. Defaults to your default org.
+  -v, --target-dev-hub=<value>        [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the Dev Hub used to look
+                                      up package version information for upgraded packages. Must already be
+                                      authenticated. Omitted entirely (with a warning) when not provided, skipping
+                                      origin lookup for upgraded packages.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --install-type=<option>         [default: Upgrade] The type of dependency installation to perform.
+                                      <options: All|Delta|Upgrade>
+      --upgrade-type=<option>         [default: Mixed] Upgrade type for the dependency installs; available only for
+                                      unlocked packages.
+                                      <options: DeprecateOnly|Mixed|Delete>
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -146,13 +149,13 @@ GLOBAL FLAGS
 DESCRIPTION
   Install packaged dependencies into the target org for a happy-soup deployment.
 
-  Installs the packaged dependencies declared in `sfdx-project.json` into the target org (`--alias`), which must already
-  be authenticated. For every dependency that upgrades an already-installed package, records the previous/target version
-  and origin commit information to the deploy progress file, for `notify happy-soup` to look up related stories from
-  later.
+  Installs the packaged dependencies declared in `sfdx-project.json` into the target org (`--target-org`, or your
+  default org when omitted), which must already be authenticated. For every dependency that upgrades an
+  already-installed package, records the previous/target version and origin commit information to the deploy progress
+  file, for `notify happy-soup` to look up related stories from later.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup install-packaged --alias my-org
+  $ sf simply cicd deploy happy-soup install-packaged --target-org my-org
 
 FLAG DESCRIPTIONS
   --upgrade-type=DeprecateOnly|Mixed|Delete
@@ -166,7 +169,7 @@ FLAG DESCRIPTIONS
     prompt in a pipeline, it is auto-approved.
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js)_
 
 ## `sf simply cicd deploy happy-soup merge-release`
 
@@ -247,7 +250,7 @@ EXAMPLES
       $CI_COMMIT_SHA --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --dry-run
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/merge-release.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.29.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/merge-release.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/merge-release.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/merge-release.js)_
 
 ## `sf simply cicd deploy happy-soup post-deploy`
 
@@ -255,34 +258,36 @@ Run the post-deploy stage of a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup post-deploy --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy happy-soup post-deploy --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
     <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file. If
-                                  not provided, derived from --source-branch-name.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment, used
-                                  to derive the deployment config file path if --deploy-config-file is not provided.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
+                                      be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -295,10 +300,10 @@ DESCRIPTION
   cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup post-deploy --ci-job-token $CI_JOB_TOKEN --alias my-org --source-branch-name release/uat
+  $ sf simply cicd deploy happy-soup post-deploy --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js)_
 
 ## `sf simply cicd deploy happy-soup post-destructive`
 
@@ -306,34 +311,36 @@ Run the post-destructive stage of a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup post-destructive --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy happy-soup post-destructive --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
     <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file. If
-                                  not provided, derived from --source-branch-name.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment, used
-                                  to derive the deployment config file path if --deploy-config-file is not provided.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
+                                      be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -346,10 +353,10 @@ DESCRIPTION
   cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup post-destructive --ci-job-token $CI_JOB_TOKEN --alias my-org --source-branch-name release/uat
+  $ sf simply cicd deploy happy-soup post-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js)_
 
 ## `sf simply cicd deploy happy-soup pre-destructive`
 
@@ -357,34 +364,36 @@ Run the pre-destructive stage of a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup pre-destructive --ci-job-token <value> --alias <value> [--json] [--flags-dir <value>] [--debug]
+  $ sf simply cicd deploy happy-soup pre-destructive --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
     <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                 (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
-                                  read-only repository clones.
-  --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file. If
-                                  not provided, derived from --source-branch-name.
-  --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                  deployment progress file.
-  --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to the
-                                  deployment rules file.
-  --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment, used
-                                  to derive the deployment config file path if --deploy-config-file is not provided.
-  --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
-                                  file.
-  --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
-  --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
-                                  --test-level.
-  --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-  --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-  --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting platform
-                                  to talk to.
-                                  <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must already
+                                      be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -397,10 +406,10 @@ DESCRIPTION
   cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup pre-destructive --ci-job-token $CI_JOB_TOKEN --alias my-org --source-branch-name release/uat
+  $ sf simply cicd deploy happy-soup pre-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js)_
 
 ## `sf simply cicd deploy happy-soup tag-deployment`
 
@@ -409,33 +418,35 @@ Tag the current commit with details about a happy-soup deployment.
 ```
 USAGE
   $ sf simply cicd deploy happy-soup tag-deployment --ci-merge-request-iid <value> --ci-merge-request-project-url <value> --ci-pipeline-id <value>
-    --ci-pipeline-url <value> --ci-project-path <value> --project-access-token <value> --alias <value> [--json]
-    [--flags-dir <value>] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--vcs-host <value>]
+    --ci-pipeline-url <value> --ci-project-path <value> --project-access-token <value> [--json] [--flags-dir <value>]
+    [-o <value>] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
 
 FLAGS
-  --alias=<value>                         (required) [env: SIMPLY_CICD_ALIAS] Salesforce org alias.
-  --ci-merge-request-iid=<value>          (required) [env: SIMPLY_CICD_CI_MERGE_REQUEST_IID] The merge request's
-                                          internal ID (IID), used to build the merge request link in the tag message.
-  --ci-merge-request-project-url=<value>  (required) [env: SIMPLY_CICD_CI_MERGE_REQUEST_PROJECT_URL] The project's URL,
-                                          used to build the merge request link in the tag message.
-  --ci-pipeline-id=<value>                (required) [env: SIMPLY_CICD_CI_PIPELINE_ID] The CI pipeline ID.
-  --ci-pipeline-url=<value>               (required) [env: SIMPLY_CICD_CI_PIPELINE_URL] The CI pipeline URL, included in
-                                          the tag message if provided.
-  --ci-project-path=<value>               (required) [env: SIMPLY_CICD_CI_PROJECT_PATH] The project path (e.g.
-                                          group/project), used to build the authenticated push remote.
-  --debug                                 [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --deploy-progress-file=<value>          [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to
-                                          the deployment progress file.
-  --deploy-rules-file=<value>             [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path
-                                          to the deployment rules file.
-  --project-access-token=<value>          (required) [env: SIMPLY_CICD_PROJECT_ACCESS_TOKEN] A project access token with
-                                          write access, used to push the tag.
-  --vcs-host=<value>                      [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
-                                          gitlab.com).
-  --vcs-provider=<option>                 [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
-                                          platform to talk to.
-                                          <options: github|gitlab>
+  -o, --target-org=<value>                    [env: SIMPLY_CICD_ALIAS] Alias or username of the org to deploy to. Must
+                                              already be authenticated. Defaults to your default org.
+      --ci-merge-request-iid=<value>          (required) [env: SIMPLY_CICD_CI_MERGE_REQUEST_IID] The merge request's
+                                              internal ID (IID), used to build the merge request link in the tag
+                                              message.
+      --ci-merge-request-project-url=<value>  (required) [env: SIMPLY_CICD_CI_MERGE_REQUEST_PROJECT_URL] The project's
+                                              URL, used to build the merge request link in the tag message.
+      --ci-pipeline-id=<value>                (required) [env: SIMPLY_CICD_CI_PIPELINE_ID] The CI pipeline ID.
+      --ci-pipeline-url=<value>               (required) [env: SIMPLY_CICD_CI_PIPELINE_URL] The CI pipeline URL,
+                                              included in the tag message if provided.
+      --ci-project-path=<value>               (required) [env: SIMPLY_CICD_CI_PROJECT_PATH] The project path (e.g.
+                                              group/project), used to build the authenticated push remote.
+      --debug                                 [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-progress-file=<value>          [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE]
+                                              Path to the deployment progress file.
+      --deploy-rules-file=<value>             [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE]
+                                              Path to the deployment rules file.
+      --project-access-token=<value>          (required) [env: SIMPLY_CICD_PROJECT_ACCESS_TOKEN] A project access token
+                                              with write access, used to push the tag.
+      --vcs-host=<value>                      [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
+                                              gitlab.com).
+      --vcs-provider=<option>                 [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The
+                                              source-control-hosting platform to talk to.
+                                              <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -449,10 +460,10 @@ DESCRIPTION
   associated pipeline and merge request links. The tag is pushed to the source repository.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup tag-deployment --alias my-org --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/group/project/-/pipelines/123 --ci-project-path group/project --ci-merge-request-iid 45 --ci-merge-request-project-url https://gitlab.example.com/group/project --project-access-token $PROJECT_ACCESS_TOKEN
+  $ sf simply cicd deploy happy-soup tag-deployment --target-org my-org --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/group/project/-/pipelines/123 --ci-project-path group/project --ci-merge-request-iid 45 --ci-merge-request-project-url https://gitlab.example.com/group/project --project-access-token $PROJECT_ACCESS_TOKEN
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js)_
 
 ## `sf simply cicd deploy happy-soup validate`
 
@@ -493,4 +504,4 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup validate --deploy-config-file deployment-configs/uat.json --deploy-rules-file config/deploy-rules.json
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/validate.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/validate.js)_

@@ -16,9 +16,9 @@ Run the after-deployment notification logic.
 
 Run the before-deployment setup logic (resolves and records package versions).
 
-# flags.alias.summary
+# flags.target-org.summary
 
-Alias of the target Salesforce org to query for the previously installed package version. Must already be authenticated.
+Alias or username of the org to query for the previously installed package version. Must already be authenticated.
 
 # flags.ci-commit-ref-name.summary
 
@@ -52,9 +52,9 @@ The URL of the current CI pipeline.
 
 The project title shown in the notification card's heading.
 
-# flags.packaging-devhub.summary
+# flags.target-dev-hub.summary
 
-Alias of the Dev Hub used to look up target package version information. Must already be authenticated.
+Alias or username of the Dev Hub used to look up target package version information. Must already be authenticated.
 
 # flags.enabled.summary
 
@@ -82,7 +82,7 @@ Enable verbose debug logging.
 
 # examples
 
-- <%= config.bin %> <%= command.id %> --before-script --ci-job-stage pre-destructive --alias my-org --enabled
+- <%= config.bin %> <%= command.id %> --before-script --ci-job-stage pre-destructive --target-org my-org --enabled
 
 - <%= config.bin %> <%= command.id %> --after-script --ci-job-stage post-destructive --ci-job-status success --teams-webhook-url https://outlook.office.com/webhook/... --enabled
 

@@ -97,7 +97,7 @@ create-package-version:
       --ci-pipeline-id $CI_PIPELINE_ID --ci-pipeline-url $CI_PIPELINE_URL
       --ci-project-path $CI_PROJECT_PATH --ci-pipeline-source $CI_PIPELINE_SOURCE
       --project-access-token $PROJECT_ACCESS_TOKEN
-      --packaging-devhub packaging-devhub
+      --target-dev-hub packaging-devhub
       --package-release-branch-prefix release/
     - sf simply cicd build create-fallback-tag
       --ci-commit-ref-name $CI_COMMIT_REF_NAME --ci-pipeline-id $CI_PIPELINE_ID
@@ -118,7 +118,7 @@ publish-utam-page-objects:
     - npm config set -- "${CI_API_V4_URL#https:}/projects/${CI_PROJECT_ID}/packages/npm/:_authToken=${CI_JOB_TOKEN}"
   script:
     - sf simply cicd build publish-utam-page-objects
-      --packaging-devhub packaging-devhub
+      --target-dev-hub packaging-devhub
       --ci-commit-ref-name $CI_COMMIT_REF_NAME
       --package-release-branch-prefix release/
   variables:
@@ -212,7 +212,7 @@ The shared `.deploy-*` job templates (defined once, extended per environment) au
     START_FROM: ''
   script:
     - sf simply cicd deploy project pre-destructive
-      --alias "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
+      --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
       --start-from "${START_FROM}" --test-level "${TEST_LEVEL}"
 
 .deploy-install-packaged:
@@ -221,7 +221,7 @@ The shared `.deploy-*` job templates (defined once, extended per environment) au
   timeout: 2h
   script:
     - sf simply cicd deploy project install-packaged
-      --alias "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
+      --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
       --subscriber-package-version-id "${SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID}"
 
 # ...deploy-unpackaged, run-apex-tests, post-deploy, and post-destructive templates
@@ -298,7 +298,7 @@ The shared `.happy-soup-*` templates authenticate `${ALIAS}` the same way as the
       --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
   script:
     - sf simply cicd deploy happy-soup pre-destructive
-      --alias "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
+      --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
       --source-branch-name "${CI_COMMIT_REF_NAME}" --start-from "${START_FROM}"
   after_script:
     - sf simply cicd notify happy-soup --after-script --ci-job-stage pre-destructive
@@ -312,7 +312,7 @@ The shared `.happy-soup-*` templates authenticate `${ALIAS}` the same way as the
     - sf simply cicd notify happy-soup --before-script --ci-job-stage install-packaged
       --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
   script:
-    - sf simply cicd deploy happy-soup install-packaged --alias "${ALIAS}"
+    - sf simply cicd deploy happy-soup install-packaged --target-org "${ALIAS}"
   after_script:
     - sf simply cicd notify happy-soup --after-script --ci-job-stage install-packaged
       --ci-job-status $CI_JOB_STATUS --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
@@ -348,7 +348,7 @@ tag-deployment:
     - sf org login sfdx-url --sfdx-url-file /tmp/auth_url.txt --alias uat
   script:
     - sf simply cicd deploy happy-soup tag-deployment
-      --alias uat --ci-pipeline-id "${CI_PIPELINE_ID}" --ci-pipeline-url "${CI_PIPELINE_URL}"
+      --target-org uat --ci-pipeline-id "${CI_PIPELINE_ID}" --ci-pipeline-url "${CI_PIPELINE_URL}"
       --ci-project-path "${CI_PROJECT_PATH}" --ci-merge-request-iid "${CI_MERGE_REQUEST_IID}"
       --ci-merge-request-project-url "${CI_MERGE_REQUEST_PROJECT_URL}"
       --project-access-token "${PROJECT_ACCESS_TOKEN}"

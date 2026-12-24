@@ -29,7 +29,7 @@ describe('deploy happy-soup deploy-unpackaged', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupDeployUnpackaged.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployHappySoupDeployUnpackaged.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
@@ -38,7 +38,7 @@ describe('deploy happy-soup deploy-unpackaged', () => {
     await DeployHappySoupDeployUnpackaged.run([
       '--ci-job-token',
       'tok',
-      '--alias',
+      '--target-org',
       'my-org',
       '--deploy-config-file',
       'deployment-configs/uat.json',

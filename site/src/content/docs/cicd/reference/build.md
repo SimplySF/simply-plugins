@@ -40,7 +40,7 @@ EXAMPLES
   $ sf simply cicd build check-permission-sets
 ```
 
-_See code: [lib/commands/simply/cicd/build/check-permission-sets.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/check-permission-sets.js)_
+_See code: [lib/commands/simply/cicd/build/check-permission-sets.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/check-permission-sets.js)_
 
 ## `sf simply cicd build cleanup-scratch-orgs`
 
@@ -71,7 +71,7 @@ EXAMPLES
   $ sf simply cicd build cleanup-scratch-orgs --dev-hub my-devhub
 ```
 
-_See code: [lib/commands/simply/cicd/build/cleanup-scratch-orgs.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/cleanup-scratch-orgs.js)_
+_See code: [lib/commands/simply/cicd/build/cleanup-scratch-orgs.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/cleanup-scratch-orgs.js)_
 
 ## `sf simply cicd build create-fallback-tag`
 
@@ -128,7 +128,7 @@ EXAMPLES
   $ sf simply cicd build create-fallback-tag --ci-commit-ref-name main --ci-project-path group/project --project-access-token glpat-... --ci-pipeline-id 123
 ```
 
-_See code: [lib/commands/simply/cicd/build/create-fallback-tag.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/create-fallback-tag.js)_
+_See code: [lib/commands/simply/cicd/build/create-fallback-tag.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/create-fallback-tag.js)_
 
 ## `sf simply cicd build create-package-version`
 
@@ -137,43 +137,42 @@ Create a new package version, verify minimum code coverage, and create/push a ve
 ```
 USAGE
   $ sf simply cicd build create-package-version --ci-commit-ref-name <value> --ci-pipeline-id <value> --ci-project-path <value>
-    --project-access-token <value> --ci-commit-sha <value> --ci-pipeline-url <value> --packaging-devhub <value> [--json]
-    [--flags-dir <value>] [--vcs-host <value>] [--vcs-provider github|gitlab] [--debug] [--disabled]
-    [--ci-pipeline-source <value>] [--always-create-package] [--code-coverage-minimum <value>]
-    [--package-release-branch-prefix <value>]
+    --project-access-token <value> --ci-commit-sha <value> --ci-pipeline-url <value> -v <value> [--json] [--flags-dir
+    <value>] [--vcs-host <value>] [--vcs-provider github|gitlab] [--debug] [--disabled] [--ci-pipeline-source <value>]
+    [--always-create-package] [--code-coverage-minimum <value>] [--package-release-branch-prefix <value>]
 
 FLAGS
-  --always-create-package                  Create a package version even when this isn't a release-branch build.
-  --ci-commit-ref-name=<value>             (required) [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name being
-                                           built.
-  --ci-commit-sha=<value>                  (required) [env: SIMPLY_CICD_CI_COMMIT_SHA] Commit SHA to tag as the package
-                                           version's source.
-  --ci-pipeline-id=<value>                 (required) [env: SIMPLY_CICD_CI_PIPELINE_ID] CI pipeline ID, used to name the
-                                           temporary authenticated git remote.
-  --ci-pipeline-source=<value>             [env: SIMPLY_CICD_CI_PIPELINE_SOURCE] Source trigger of the CI pipeline (e.g.
-                                           merge_request_event). When set to merge_request_event, package creation is
-                                           skipped.
-  --ci-pipeline-url=<value>                (required) [env: SIMPLY_CICD_CI_PIPELINE_URL] URL of the CI pipeline, used as
-                                           the package version's description.
-  --ci-project-path=<value>                (required) [env: SIMPLY_CICD_CI_PROJECT_PATH] CI project's git path (e.g.
-                                           group/project), used to build the authenticated git remote URL.
-  --code-coverage-minimum=<value>          [default: 75] Minimum Apex code coverage percentage required for the new
-                                           package version.
-  --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --disabled                               [env: SIMPLY_CICD_DISABLED] Skip this job entirely, logging a warning instead
-                                           of running it.
-  --package-release-branch-prefix=<value>  Prefix identifying release branches. Determines whether this build creates a
-                                           package version and how the resulting git tag is named.
-  --packaging-devhub=<value>               (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias of the Dev Hub used for
-                                           packaging operations like package version creation. Must already be
-                                           authenticated.
-  --project-access-token=<value>           (required) [env: SIMPLY_CICD_PROJECT_ACCESS_TOKEN] Access token used to
-                                           authenticate git remote operations (tagging, pushing).
-  --vcs-host=<value>                       [env: SIMPLY_CICD_VCS_HOST] Hostname of the VCS instance hosting this
-                                           project.
-  --vcs-provider=<option>                  [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The VCS platform hosting
-                                           this project.
-                                           <options: github|gitlab>
+  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the
+                                               Dev Hub used for packaging operations like package version creation. Must
+                                               already be authenticated.
+      --always-create-package                  Create a package version even when this isn't a release-branch build.
+      --ci-commit-ref-name=<value>             (required) [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name
+                                               being built.
+      --ci-commit-sha=<value>                  (required) [env: SIMPLY_CICD_CI_COMMIT_SHA] Commit SHA to tag as the
+                                               package version's source.
+      --ci-pipeline-id=<value>                 (required) [env: SIMPLY_CICD_CI_PIPELINE_ID] CI pipeline ID, used to name
+                                               the temporary authenticated git remote.
+      --ci-pipeline-source=<value>             [env: SIMPLY_CICD_CI_PIPELINE_SOURCE] Source trigger of the CI pipeline
+                                               (e.g. merge_request_event). When set to merge_request_event, package
+                                               creation is skipped.
+      --ci-pipeline-url=<value>                (required) [env: SIMPLY_CICD_CI_PIPELINE_URL] URL of the CI pipeline,
+                                               used as the package version's description.
+      --ci-project-path=<value>                (required) [env: SIMPLY_CICD_CI_PROJECT_PATH] CI project's git path (e.g.
+                                               group/project), used to build the authenticated git remote URL.
+      --code-coverage-minimum=<value>          [default: 75] Minimum Apex code coverage percentage required for the new
+                                               package version.
+      --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --disabled                               [env: SIMPLY_CICD_DISABLED] Skip this job entirely, logging a warning
+                                               instead of running it.
+      --package-release-branch-prefix=<value>  Prefix identifying release branches. Determines whether this build
+                                               creates a package version and how the resulting git tag is named.
+      --project-access-token=<value>           (required) [env: SIMPLY_CICD_PROJECT_ACCESS_TOKEN] Access token used to
+                                               authenticate git remote operations (tagging, pushing).
+      --vcs-host=<value>                       [env: SIMPLY_CICD_VCS_HOST] Hostname of the VCS instance hosting this
+                                               project.
+      --vcs-provider=<option>                  [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The VCS platform hosting
+                                               this project.
+                                               <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -199,10 +198,10 @@ DESCRIPTION
   the environment (see `build determine-package-changes`).
 
 EXAMPLES
-  $ sf simply cicd build create-package-version --ci-commit-ref-name main --ci-commit-sha a1b2c3d --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/pipelines/123 --ci-project-path group/project --project-access-token glpat-... --packaging-devhub my-packaging-devhub
+  $ sf simply cicd build create-package-version --ci-commit-ref-name main --ci-commit-sha a1b2c3d --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/pipelines/123 --ci-project-path group/project --project-access-token glpat-... --target-dev-hub my-packaging-devhub
 ```
 
-_See code: [lib/commands/simply/cicd/build/create-package-version.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/create-package-version.js)_
+_See code: [lib/commands/simply/cicd/build/create-package-version.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/create-package-version.js)_
 
 ## `sf simply cicd build create-scratch`
 
@@ -245,7 +244,7 @@ EXAMPLES
   $ sf simply cicd build create-scratch --dev-hub my-devhub
 ```
 
-_See code: [lib/commands/simply/cicd/build/create-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/create-scratch.js)_
+_See code: [lib/commands/simply/cicd/build/create-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/create-scratch.js)_
 
 ## `sf simply cicd build delete-scratch`
 
@@ -285,7 +284,7 @@ EXAMPLES
   $ sf simply cicd build delete-scratch --dev-hub my-devhub
 ```
 
-_See code: [lib/commands/simply/cicd/build/delete-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/delete-scratch.js)_
+_See code: [lib/commands/simply/cicd/build/delete-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/delete-scratch.js)_
 
 ## `sf simply cicd build determine-package-changes`
 
@@ -319,7 +318,7 @@ EXAMPLES
   $ sf simply cicd build determine-package-changes --out changes.env
 ```
 
-_See code: [lib/commands/simply/cicd/build/determine-package-changes.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/determine-package-changes.js)_
+_See code: [lib/commands/simply/cicd/build/determine-package-changes.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/determine-package-changes.js)_
 
 ## `sf simply cicd build generate-flexipage-diff`
 
@@ -377,7 +376,7 @@ EXAMPLES
   $ sf simply cicd build generate-flexipage-diff --vcs-provider github --ci-repository my-org/my-repo --ci-pull-request-number 45 --ci-run-id 987 --from abc123 --to def456 --project-access-token ghp-...
 ```
 
-_See code: [lib/commands/simply/cicd/build/generate-flexipage-diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/generate-flexipage-diff.js)_
+_See code: [lib/commands/simply/cicd/build/generate-flexipage-diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/generate-flexipage-diff.js)_
 
 ## `sf simply cicd build generate-flow-diff`
 
@@ -435,7 +434,7 @@ EXAMPLES
   $ sf simply cicd build generate-flow-diff --vcs-provider github --ci-repository my-org/my-repo --ci-pull-request-number 45 --ci-run-id 987 --from abc123 --to def456 --project-access-token ghp-...
 ```
 
-_See code: [lib/commands/simply/cicd/build/generate-flow-diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/generate-flow-diff.js)_
+_See code: [lib/commands/simply/cicd/build/generate-flow-diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/generate-flow-diff.js)_
 
 ## `sf simply cicd build install-dependencies`
 
@@ -508,7 +507,7 @@ FLAG DESCRIPTIONS
     prompt in a pipeline, it is auto-approved.
 ```
 
-_See code: [lib/commands/simply/cicd/build/install-dependencies.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/install-dependencies.js)_
+_See code: [lib/commands/simply/cicd/build/install-dependencies.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/install-dependencies.js)_
 
 ## `sf simply cicd build lwc-jest`
 
@@ -548,7 +547,7 @@ EXAMPLES
     $ sf simply cicd build lwc-jest --lwc-jest-fail-on-test-failure
 ```
 
-_See code: [lib/commands/simply/cicd/build/lwc-jest.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/lwc-jest.js)_
+_See code: [lib/commands/simply/cicd/build/lwc-jest.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/lwc-jest.js)_
 
 ## `sf simply cicd build publish-utam-page-objects`
 
@@ -556,46 +555,47 @@ Compile the project's UTAM page objects for a package version and publish them t
 
 ```
 USAGE
-  $ sf simply cicd build publish-utam-page-objects --packaging-devhub <value> [--json] [--flags-dir <value>] [--debug] [--disabled]
+  $ sf simply cicd build publish-utam-page-objects -v <value> [--json] [--flags-dir <value>] [--debug] [--disabled]
     [--subscriber-package-version-id <value>] [--npm-package-name <value>] [--npm-registry <value>] [--npm-access
     public|restricted] [--npm-dist-tag <value>] [--ci-commit-ref-name <value>] [--package-release-branch-prefix <value>]
     [--utam-version <value>] [--dry-run] [--out <value>] [--env-file <value>]
 
 FLAGS
-  --ci-commit-ref-name=<value>             [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name being built.
-                                           With --package-release-branch-prefix, reproduces the suffix
-                                           `create-package-version` put on the git tag, so the npm version mirrors it.
-  --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-  --disabled                               [env: SIMPLY_CICD_DISABLED] Skip this job entirely, logging a warning instead
-                                           of running it.
-  --dry-run                                Compile and pack the package without publishing it, copying the tarball into
-                                           the project directory.
-  --env-file=<value>                       [default: subscriberPackageVersionId.env] Dotenv file to read
-                                           SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID from when it isn't passed as
-                                           a flag or set in the environment.
-  --npm-access=<option>                    [env: SIMPLY_CICD_NPM_ACCESS] Passed through to npm publish --access. Needed
-                                           on npmjs.com to publish a scoped package publicly.
-                                           <options: public|restricted>
-  --npm-dist-tag=<value>                   Dist-tag to publish under, overriding the one derived from the git tag's
-                                           suffix.
-  --npm-package-name=<value>               [env: SIMPLY_CICD_NPM_PACKAGE_NAME] npm package name to publish the page
-                                           objects under. Required unless `plugins.simply.utam.packageName` is set in
-                                           sfdx-project.json; the flag wins when both are present.
-  --npm-registry=<value>                   [env: SIMPLY_CICD_NPM_REGISTRY] Registry to publish to. Defaults to whatever
-                                           npm itself is configured to use. Authenticating to it is the job's
-                                           responsibility — see the description.
-  --out=<value>                            [default: subscriberPackageVersionId.env] Dotenv file to append the published
-                                           package name and version to.
-  --package-release-branch-prefix=<value>  Prefix identifying release branches. Determines whether the npm version and
-                                           dist-tag carry a branch suffix.
-  --packaging-devhub=<value>               (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias of the Dev Hub that owns
-                                           the package version. Must already be authenticated.
-  --subscriber-package-version-id=<value>  Subscriber package version ID (04t) to publish page objects for. Falls back
-                                           to SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID (or the deprecated
-                                           SUBSCRIBER_PACKAGE_VERSION_ID) in the environment, then to the same key in
-                                           --env-file.
-  --utam-version=<value>                   [default: ^3, env: SIMPLY_CICD_UTAM_VERSION] npm version spec of the UTAM
-                                           compiler to install and compile with.
+  -v, --target-dev-hub=<value>                 (required) [env: SIMPLY_CICD_PACKAGING_DEVHUB] Alias or username of the
+                                               Dev Hub that owns the package version. Must already be authenticated.
+      --ci-commit-ref-name=<value>             [env: SIMPLY_CICD_CI_COMMIT_REF_NAME] Git branch or ref name being built.
+                                               With --package-release-branch-prefix, reproduces the suffix
+                                               `create-package-version` put on the git tag, so the npm version mirrors
+                                               it.
+      --debug                                  [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --disabled                               [env: SIMPLY_CICD_DISABLED] Skip this job entirely, logging a warning
+                                               instead of running it.
+      --dry-run                                Compile and pack the package without publishing it, copying the tarball
+                                               into the project directory.
+      --env-file=<value>                       [default: subscriberPackageVersionId.env] Dotenv file to read
+                                               SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID from when it isn't passed
+                                               as a flag or set in the environment.
+      --npm-access=<option>                    [env: SIMPLY_CICD_NPM_ACCESS] Passed through to npm publish --access.
+                                               Needed on npmjs.com to publish a scoped package publicly.
+                                               <options: public|restricted>
+      --npm-dist-tag=<value>                   Dist-tag to publish under, overriding the one derived from the git tag's
+                                               suffix.
+      --npm-package-name=<value>               [env: SIMPLY_CICD_NPM_PACKAGE_NAME] npm package name to publish the page
+                                               objects under. Required unless `plugins.simply.utam.packageName` is set
+                                               in sfdx-project.json; the flag wins when both are present.
+      --npm-registry=<value>                   [env: SIMPLY_CICD_NPM_REGISTRY] Registry to publish to. Defaults to
+                                               whatever npm itself is configured to use. Authenticating to it is the
+                                               job's responsibility — see the description.
+      --out=<value>                            [default: subscriberPackageVersionId.env] Dotenv file to append the
+                                               published package name and version to.
+      --package-release-branch-prefix=<value>  Prefix identifying release branches. Determines whether the npm version
+                                               and dist-tag carry a branch suffix.
+      --subscriber-package-version-id=<value>  Subscriber package version ID (04t) to publish page objects for. Falls
+                                               back to SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID (or the
+                                               deprecated SUBSCRIBER_PACKAGE_VERSION_ID) in the environment, then to the
+                                               same key in --env-file.
+      --utam-version=<value>                   [default: ^3, env: SIMPLY_CICD_UTAM_VERSION] npm version spec of the UTAM
+                                               compiler to install and compile with.
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -649,21 +649,21 @@ DESCRIPTION
 EXAMPLES
   Publish page objects for the version this pipeline just created, reading its ID from the dotenv file:
 
-    $ sf simply cicd build publish-utam-page-objects --packaging-devhub my-packaging-devhub
+    $ sf simply cicd build publish-utam-page-objects --target-dev-hub my-packaging-devhub
 
   Publish to a GitLab project registry on a release-branch build:
 
-    $ sf simply cicd build publish-utam-page-objects --packaging-devhub my-packaging-devhub --ci-commit-ref-name \
+    $ sf simply cicd build publish-utam-page-objects --target-dev-hub my-packaging-devhub --ci-commit-ref-name \
       release/1.2 --package-release-branch-prefix release/ --npm-registry \
       https://gitlab.example.com/api/v4/projects/42/packages/npm/
 
   Compile and pack without publishing, to inspect what would be produced:
 
-    $ sf simply cicd build publish-utam-page-objects --packaging-devhub my-packaging-devhub \
+    $ sf simply cicd build publish-utam-page-objects --target-dev-hub my-packaging-devhub \
       --subscriber-package-version-id 04tXXXXXXXXXXXXXXX --dry-run
 ```
 
-_See code: [lib/commands/simply/cicd/build/publish-utam-page-objects.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/publish-utam-page-objects.js)_
+_See code: [lib/commands/simply/cicd/build/publish-utam-page-objects.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/publish-utam-page-objects.js)_
 
 ## `sf simply cicd build push-scratch`
 
@@ -705,7 +705,7 @@ EXAMPLES
   $ sf simply cicd build push-scratch --jwt-key-file ./server.key
 ```
 
-_See code: [lib/commands/simply/cicd/build/push-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/push-scratch.js)_
+_See code: [lib/commands/simply/cicd/build/push-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/push-scratch.js)_
 
 ## `sf simply cicd build test-scratch`
 
@@ -742,4 +742,4 @@ EXAMPLES
   $ sf simply cicd build test-scratch --jwt-key-file ./server.key
 ```
 
-_See code: [lib/commands/simply/cicd/build/test-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.27.0/packages/simply-cicd/lib/commands/simply/cicd/build/test-scratch.js)_
+_See code: [lib/commands/simply/cicd/build/test-scratch.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/build/test-scratch.js)_

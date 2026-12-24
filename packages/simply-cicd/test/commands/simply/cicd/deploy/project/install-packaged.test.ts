@@ -29,7 +29,7 @@ describe('deploy project install-packaged', () => {
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployProjectInstallPackaged.run([])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployProjectInstallPackaged.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployProject, defaulting install-type to Upgrade', async () => {
@@ -38,7 +38,7 @@ describe('deploy project install-packaged', () => {
     await DeployProjectInstallPackaged.run([
       '--ci-job-token',
       'tok',
-      '--alias',
+      '--target-org',
       'my-org',
       '--subscriber-package-version-id',
       '04tXXX',
@@ -59,7 +59,14 @@ describe('deploy project install-packaged', () => {
   it('accepts an explicit --upgrade-type', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 
-    await DeployProjectInstallPackaged.run(['--ci-job-token', 'tok', '--alias', 'my-org', '--upgrade-type', 'Delete']);
+    await DeployProjectInstallPackaged.run([
+      '--ci-job-token',
+      'tok',
+      '--target-org',
+      'my-org',
+      '--upgrade-type',
+      'Delete',
+    ]);
 
     expect(deployProject).toHaveBeenCalledWith(expect.objectContaining({ upgradeType: 'Delete' }));
   });
@@ -67,7 +74,14 @@ describe('deploy project install-packaged', () => {
   it('accepts an explicit --install-type', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 
-    await DeployProjectInstallPackaged.run(['--ci-job-token', 'tok', '--alias', 'my-org', '--install-type', 'Delta']);
+    await DeployProjectInstallPackaged.run([
+      '--ci-job-token',
+      'tok',
+      '--target-org',
+      'my-org',
+      '--install-type',
+      'Delta',
+    ]);
 
     expect(deployProject).toHaveBeenCalledWith(expect.objectContaining({ installType: 'Delta' }));
   });

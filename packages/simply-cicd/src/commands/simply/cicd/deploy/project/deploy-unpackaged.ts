@@ -36,6 +36,6 @@ export default class DeployProjectDeployUnpackaged extends SfCommand<void> {
   public async run(): Promise<void> {
     const { flags } = await this.parse(DeployProjectDeployUnpackaged);
 
-    await deployProject(toProjectStageOptions('deploy-unpackaged', flags));
+    await deployProject(toProjectStageOptions('deploy-unpackaged', { ...flags, alias: flags['target-org'] }));
   }
 }
