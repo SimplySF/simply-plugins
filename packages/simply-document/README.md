@@ -75,7 +75,7 @@ FLAG DESCRIPTIONS
     available partials.
 ```
 
-_See code: [lib/commands/simply/document/diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.7.0/packages/simply-document/lib/commands/simply/document/diff.js)_
+_See code: [lib/commands/simply/document/diff.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.0/packages/simply-document/lib/commands/simply/document/diff.js)_
 
 ## `sf simply document erd`
 
@@ -124,7 +124,7 @@ EXAMPLES
   $ sf simply document erd --directory force-app --output-file erd.md --title "Billing data model"
 ```
 
-_See code: [lib/commands/simply/document/erd.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.7.0/packages/simply-document/lib/commands/simply/document/erd.js)_
+_See code: [lib/commands/simply/document/erd.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.0/packages/simply-document/lib/commands/simply/document/erd.js)_
 
 ## `sf simply document generate`
 
@@ -170,7 +170,7 @@ FLAG DESCRIPTIONS
     for the data shape.
 ```
 
-_See code: [lib/commands/simply/document/generate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@0.7.0/packages/simply-document/lib/commands/simply/document/generate.js)_
+_See code: [lib/commands/simply/document/generate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.0/packages/simply-document/lib/commands/simply/document/generate.js)_
 <!-- commandsstop -->
 
 ## Custom Templates

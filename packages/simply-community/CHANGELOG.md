@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-community@0.8.0...@simplysf/simply-community@1.0.0) (2026-12-24)
+
+### Features
+
+- move the remaining 0.x plugins to a 1.0.0 baseline ([#213](https://github.com/SimplySF/simply-plugins/issues/213)) ([7a3629a](https://github.com/SimplySF/simply-plugins/commit/7a3629a00318e6ace3c149fa38d2a4246412d3d9))
+
 # [0.8.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-community%400.7.15...%40simplysf%2Fsimply-community%400.8.0) (2026-12-24)
 
 ### Features

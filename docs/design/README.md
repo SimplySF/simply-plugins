@@ -117,6 +117,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0077](0077-data-export-import.md)                                   | `simply data export`/`import`: choose the API and batch size                          | In progress                                         |
 | [0078](0078-release-create-delete-source.md)                         | Deleting the source branch after `release create` promotes the new one                | Implemented                                         |
 | [0079](0079-cicd-target-org-flags.md)                                | `--target-org` and `--target-dev-hub` for `simply cicd`                               | Implemented                                         |
+| [0080](0080-turborepo-task-running.md)                               | Turborepo for build, lint, and test tasks                                             | Implemented                                         |
 
 ## Template
 

@@ -118,8 +118,8 @@ describe('--target-org and --target-dev-hub', () => {
       expect.objectContaining({ alias: 'old-org', packagingDevhub: 'old-hub' }),
     );
     expect(emitWarning.mock.calls.flat().sort()).toEqual([
-      'SIMPLY_CICD_ALIAS is deprecated and will be removed in the next major version. Set SIMPLY_CICD_TARGET_ORG (or pass --target-org) instead.',
-      'SIMPLY_CICD_PACKAGING_DEVHUB is deprecated and will be removed in the next major version. Set SIMPLY_CICD_TARGET_DEV_HUB (or pass --target-dev-hub) instead.',
+      'SIMPLY_CICD_ALIAS is deprecated and will be removed in a future major version. Set SIMPLY_CICD_TARGET_ORG (or pass --target-org) instead.',
+      'SIMPLY_CICD_PACKAGING_DEVHUB is deprecated and will be removed in a future major version. Set SIMPLY_CICD_TARGET_DEV_HUB (or pass --target-dev-hub) instead.',
     ]);
   });
 

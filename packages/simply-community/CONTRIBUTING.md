@@ -44,13 +44,7 @@ Commit the regenerated `README.md`. The docs site derives its command reference 
 
 `command-snapshot.json` records every command and flag so that accidental breaking changes surface in review. It regenerates as part of `pnpm run build` — commit whatever changes. CI re-verifies with `git diff --exit-code`, so a stale snapshot fails the build.
 
-> **If you add, remove, or rename a flag here, also rebuild [`packages/simply`](https://github.com/SimplySF/simply-plugins/tree/main/packages/simply)'s snapshot.** `@simplysf/simply-community` is bundled into the orchestrator plugin, so its aggregated snapshot carries these flags too. The orchestrator's wireit cache only watches `packages/simply/src/**/*.ts`, so a plain `pnpm run build` there reports cached success without regenerating anything — the drift only surfaces in CI. Force it:
-
-> ```sh
-> cd ../simply
-> node --loader ts-node/esm --no-warnings=ExperimentalWarning ./bin/dev.js snapshot:generate
-> npx prettier --write command-snapshot.json
-> ```
+> **If you add, remove, or rename a flag here, [`packages/simply`](https://github.com/SimplySF/simply-plugins/tree/main/packages/simply)'s snapshot changes too.** `@simplysf/simply-community` is bundled into the orchestrator plugin, so its aggregated snapshot carries these flags. Run `pnpm run build` from the repo root, or from `packages/simply`, and commit both snapshots. A build run only in this directory doesn't update the orchestrator's.
 
 ## Tests
 

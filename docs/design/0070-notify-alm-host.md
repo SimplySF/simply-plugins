@@ -35,7 +35,7 @@ core doc 0068.
 ## Alternatives considered
 
 - **Remove `--alm-base-url` now.** That would break existing pipelines without a major release. It
-  will be removed in the next major instead.
+  will be removed in a future major instead.
 - **Keep the ALM flags duplicated in each command.** All three commands would carry the same three
   new summaries. Sharing them keeps the help text identical.
 
