@@ -108,25 +108,25 @@ importers:
         specifier: ^4.11.2
         version: 4.14.0
       '@simplysf/simply-aep':
-        specifier: workspace:^0.18.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-aep
       '@simplysf/simply-analytics':
-        specifier: workspace:^0.3.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-analytics
       '@simplysf/simply-apex':
         specifier: workspace:^2.1.0
         version: link:../simply-apex
       '@simplysf/simply-community':
-        specifier: workspace:^0.8.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-community
       '@simplysf/simply-data':
         specifier: workspace:^3.2.0
         version: link:../simply-data
       '@simplysf/simply-document':
-        specifier: workspace:^0.7.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-document
       '@simplysf/simply-flow':
-        specifier: workspace:^0.6.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-flow
       '@simplysf/simply-package':
         specifier: workspace:^4.6.0
@@ -138,10 +138,10 @@ importers:
         specifier: workspace:^1.11.0
         version: link:../simply-project
       '@simplysf/simply-schema':
-        specifier: workspace:^0.5.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-schema
       '@simplysf/simply-settings':
-        specifier: workspace:^0.4.0
+        specifier: workspace:^1.0.0-0
         version: link:../simply-settings
       '@simplysf/simply-sobject':
         specifier: workspace:^2.2.0

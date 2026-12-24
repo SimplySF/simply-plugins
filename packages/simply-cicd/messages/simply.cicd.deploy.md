@@ -69,4 +69,4 @@ The source branch name for the deployment, used to derive the deployment config 
 
 # warning.deprecatedEnvVar
 
-%s is deprecated and will be removed in the next major version. Set %s (or pass --%s) instead.
+%s is deprecated and will be removed in a future major version. Set %s (or pass --%s) instead.
