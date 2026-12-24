@@ -84,8 +84,8 @@ jobs:
       - name: Verify command and tool snapshots are committed
         run: git diff --exit-code -- "**/command-snapshot.json" "**/tool-snapshot.json"
 
-      # Turborepo runs at most one task per core across all packages. If tests start hitting the 30s
-      # vitest timeout here, lower that with `--concurrency`: starving this small runner makes tests
-      # that take ~100ms locally time out.
+      # Turborepo's default of one task per core lets four packages run vitest side by side, each with
+      # its own workers. That starves this small runner badly enough that tests taking ~100ms locally
+      # hit the 30s vitest timeout.
       - name: pnpm test
-        run: pnpm test
+        run: pnpm test --concurrency=2
