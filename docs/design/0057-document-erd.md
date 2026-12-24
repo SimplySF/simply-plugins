@@ -96,6 +96,9 @@ Mermaid's `Name["Label"]` alias syntax may not be supported by the Mermaid versi
 
 **No attributes.** No fields appear inside the object boxes, not even the relationship fields. The
 edge label already names the field, and empty boxes are what keep a 30-object diagram readable.
+_Amended by `simply-plugins-core`'s design doc 0076 (cycle-free layout): a relationship that would
+close a cycle is listed as an `FK` field in its object's box, and same-cardinality relationships
+between one pair of objects share a line._
 
 ### Known gap: standard relationships
 

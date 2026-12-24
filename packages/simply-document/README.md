@@ -103,8 +103,9 @@ DESCRIPTION
   Generate Mermaid entity relationship diagrams for a Salesforce project.
 
   Scan a Salesforce DX source directory and write Markdown with Mermaid ER diagrams showing objects and Lookup,
-  Master-Detail, and Hierarchy relationships, without field attributes. Paste each block into Gliffy via Create from
-  code → Mermaid, then use the diagram in Confluence.
+  Master-Detail, and Hierarchy relationships. A relationship that would close a cycle, such as a parent's lookup to one
+  of its own Master-Detail children, is listed as an FK field in its object's box instead of drawn. Paste each block
+  into Gliffy via Create from code → Mermaid, then use the diagram in Confluence.
 
   Standard relationships such as Contact → Account aren't in DX source and aren't shown. Referenced objects outside the
   project are included; objects with no relationships are listed separately. Custom settings, custom metadata types, and
