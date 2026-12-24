@@ -36,7 +36,6 @@ oclif.lock
 
 # -- CLEAN ALL
 node_modules
-.wireit
 .eslintcache
 *.tsbuildinfo
 

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "cacheMaxAge": "14d",
+  "concurrency": "100%",
+  "globalDependencies": ["eslint.config.mjs", "tsconfig.json", "vitest.config.ts", "vitest.setup.ts"],
+  "tasks": {
+    "compile": {
+      "dependsOn": ["^compile"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!CHANGELOG.md",
+        "!README.md",
+        "!command-snapshot.json",
+        "!test/tool-snapshot.json"
+      ],
+      "outputs": ["lib/**", "*.tsbuildinfo"],
+      "outputLogs": "new-only"
+    },
+    "command-snapshot": {
+      "dependsOn": ["compile"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.prettierrc.mjs",
+        "!CHANGELOG.md",
+        "!README.md",
+        "!command-snapshot.json"
+      ],
+      "outputs": ["command-snapshot.json"],
+      "outputLogs": "new-only"
+    },
+    "tool-snapshot": {
+      "dependsOn": ["compile"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/.prettierrc.mjs",
+        "!CHANGELOG.md",
+        "!README.md",
+        "!test/tool-snapshot.json"
+      ],
+      "outputs": ["test/tool-snapshot.json"],
+      "outputLogs": "new-only"
+    },
+    "lint": {
+      "dependsOn": ["^compile"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!CHANGELOG.md",
+        "!README.md",
+        "!command-snapshot.json",
+        "!test/tool-snapshot.json"
+      ],
+      "outputLogs": "new-only"
+    },
+    "test:compile": {
+      "dependsOn": ["compile"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!CHANGELOG.md",
+        "!README.md",
+        "!command-snapshot.json",
+        "!test/tool-snapshot.json"
+      ],
+      "outputLogs": "new-only"
+    },
+    "test:only": {
+      "dependsOn": ["compile"],
+      "inputs": ["$TURBO_DEFAULT$", "!CHANGELOG.md", "!README.md", "!command-snapshot.json"],
+      "outputLogs": "new-only"
+    },
+    "test:command-reference": {
+      "dependsOn": ["compile"],
+      "inputs": ["$TURBO_DEFAULT$", "!CHANGELOG.md", "!README.md", "!command-snapshot.json"],
+      "outputs": ["tmp/root/**"],
+      "outputLogs": "new-only"
+    },
+    "test:json-schema": {
+      "dependsOn": ["compile"],
+      "inputs": ["$TURBO_DEFAULT$", "!CHANGELOG.md", "!README.md", "!command-snapshot.json"],
+      "outputLogs": "new-only"
+    },
+    "format": {
+      "cache": false
+    }
+  }
+}

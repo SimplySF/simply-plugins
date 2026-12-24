@@ -38,11 +38,9 @@ sf plugins link .
 
 This plugin ships no commands of its own. It exists to install every bundled plugin in one step, via the `oclif.plugins` list in [`package.json`](package.json). Its `command-snapshot.json` and `README.md` therefore aggregate the commands of everything in that list, and both need regenerating whenever a bundled plugin changes a flag.
 
-Because its wireit inputs only cover `src/**/*.ts` — which holds nothing but `index.ts` — `pnpm run build` will **not** notice a bundled plugin changed a flag. Regenerate both by hand:
+`pnpm run build` compiles the bundled plugins first and regenerates the snapshot when any of them changed. The README isn't part of the build, so regenerate it by hand:
 
 ```sh
-node --loader ts-node/esm --no-warnings=ExperimentalWarning ./bin/dev.js snapshot:generate
-npx prettier --write command-snapshot.json
 pnpm run readme
 ```
 
