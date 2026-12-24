@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.15.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@7.14.9...@simplysf/simply@7.15.0) (2026-12-24)
+
+### Features
+
+- move the remaining 0.x plugins to a 1.0.0 baseline ([#213](https://github.com/SimplySF/simply-plugins/issues/213)) ([7a3629a](https://github.com/SimplySF/simply-plugins/commit/7a3629a00318e6ace3c149fa38d2a4246412d3d9))
+
 ## [7.14.9](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply%407.14.8...%40simplysf%2Fsimply%407.14.9) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply

@@ -32,7 +32,7 @@ All variables use the form `SIMPLY_CICD_<FLAG_NAME>`, uppercased with hyphens co
 | `--target-org`     | `SIMPLY_CICD_TARGET_ORG`     |
 | `--target-dev-hub` | `SIMPLY_CICD_TARGET_DEV_HUB` |
 
-These two flags were called `--alias` and `--packaging-devhub`, with the variables `SIMPLY_CICD_ALIAS` and `SIMPLY_CICD_PACKAGING_DEVHUB`. The old names still work, with a deprecation warning, and will be removed in the next major version. An old variable is only read when the flag isn't passed and the new variable is unset or empty.
+These two flags were called `--alias` and `--packaging-devhub`, with the variables `SIMPLY_CICD_ALIAS` and `SIMPLY_CICD_PACKAGING_DEVHUB`. The old names still work, with a deprecation warning, and will be removed in a future major version. An old variable is only read when the flag isn't passed and the new variable is unset or empty.
 
 The deploy commands use your default org (`sf config set target-org`, or `--set-default` on a login) when `--target-org` and its variables are unset or empty. `notify project` doesn't: without `--target-org` it skips the installed-version lookup.
 

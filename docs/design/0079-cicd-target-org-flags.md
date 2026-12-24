@@ -16,8 +16,8 @@ two sit next to each other in most pipelines.
 
 ## Decision
 
-Rename both flags, and their environment variables, to the standard names. Keep the old names as deprecated aliases until the next
-major version of `simply-cicd`. Make `--target-org` optional on the deploy commands, falling back to
+Rename both flags, and their environment variables, to the standard names. Keep the old names as deprecated aliases until a future
+major version of `simply-cicd`, not 1.0.0: that release only sets the version baseline. Make `--target-org` optional on the deploy commands, falling back to
 the default org.
 
 ## Behavior
