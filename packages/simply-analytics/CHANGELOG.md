@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.3.0](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-analytics%400.2.3...%40simplysf%2Fsimply-analytics%400.3.0) (2026-12-24)
+
+### Features
+
+- **simply-cicd:** add --target-org and --target-dev-hub, and move to the 1.x core libraries ([#210](https://github.com/SimplySF/simply-plugins/issues/210)) ([76d5d25](https://github.com/SimplySF/simply-plugins/commit/76d5d251f73f8ad82f2a263155ddd6bb03a94cef))
+
 ## [0.2.3](https://github.com/SimplySF/simply-plugins/compare/%40simplysf%2Fsimply-analytics%400.2.2...%40simplysf%2Fsimply-analytics%400.2.3) (2026-12-21)
 
 **Note:** Version bump only for package @simplysf/simply-analytics
