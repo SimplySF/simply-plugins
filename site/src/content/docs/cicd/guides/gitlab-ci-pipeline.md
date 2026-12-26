@@ -205,7 +205,7 @@ production-post-destructive:
     - when: never
 ```
 
-Stage order (`pre-destructive → pre-install → install-packaged → deploy-unpackaged → run-apex-tests → post-deploy → post-destructive` above) is a pipeline convention, not something `simply-cicd` enforces — there's no command chaining (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)), so pick whatever order makes sense for your app.
+Stage order (`pre-destructive → pre-install → install-packaged → deploy-unpackaged → run-apex-tests → post-deploy → post-destructive` above) is a pipeline convention, not something `simply-cicd` enforces — there's no command chaining (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)), so pick whatever order makes sense for your app. Leave out the jobs you have no script for, such as `pre-install`, and point `needs:` at the job before.
 
 The shared `.deploy-*` job templates (defined once, extended per environment) authenticate `${ALIAS}` from that tier's `${AUTH_URL}` in a `before_script`, then carry the actual `sf simply cicd deploy project *` calls — `simply-cicd` itself never sees `${AUTH_URL}`, only the alias the login step just created:
 
@@ -439,6 +439,12 @@ Retrying the job, or the next push to production, picks an open sync merge reque
 ## Retrying and resuming
 
 Each `.deploy-*`/`.happy-soup-*` template's `START_FROM` variable maps to `--start-from`, letting you manually restart a specific stage from a specific point without editing the pipeline — see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) for exactly how `DEPLOY_PROGRESS.json` resume semantics work. `DEPLOY_PROGRESS.json` itself needs to be a CI artifact passed between stage jobs (as shown above) since each job runs in a fresh checkout.
+
+`install-packaged` has no `START_FROM`. Retry the job after a [post-install script](/cicd/concepts/stage-scripts/#post-install-scripts) fails: packages that are already installed are skipped, and the scripts run again.
+
+## Letting the job token clone your packages
+
+Stages clone the repositories in `deployments[]` with `CI_JOB_TOKEN`, including the ones with a post-install script. GitLab lets a job token into another private project only if that project allows it: in each package's project, add the deploying project or its group under **Settings → CI/CD → [Job token permissions](https://docs.gitlab.com/ci/jobs/ci_job_token/)**. The user who starts the pipeline also needs access to that project. A project pipeline that so far only deployed its own repository needs this once you turn on `postInstall` for a dependency.
 
 ## Simplifying with environment variables
 
