@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.0.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@7.15.2...@simplysf/simply@8.0.0) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+- **simply-data:** send blank cells over REST in data import (#214)
+
+### Features
+
+- **simply-data:** send blank cells over REST in data import ([#214](https://github.com/SimplySF/simply-plugins/issues/214)) ([8ddb881](https://github.com/SimplySF/simply-plugins/commit/8ddb881d41f62ab54da1d581fe0f6bb18b48fb09))
+
 ## [7.15.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@7.15.1...@simplysf/simply@7.15.2) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply

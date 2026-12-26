@@ -120,7 +120,7 @@ importers:
         specifier: workspace:^1.0.1
         version: link:../simply-community
       '@simplysf/simply-data':
-        specifier: workspace:^3.2.1
+        specifier: workspace:^4.0.0
         version: link:../simply-data
       '@simplysf/simply-document':
         specifier: workspace:^1.0.2
