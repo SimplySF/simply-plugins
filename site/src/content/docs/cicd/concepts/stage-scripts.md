@@ -47,10 +47,26 @@ The script is invoked directly, not through a shell — its first line needs its
 
 ## Working directory, output, and exit code
 
-- **Working directory** is the repository root: for a `project` pipeline's implicit `local` deployment, that's the CI job's own checkout; for a `happy-soup` deployment, that's the fresh clone `simply-cicd` just made for that `deployments[]` entry.
+- **Working directory** is the repository root: for a `project` pipeline's implicit `local` deployment, that's the CI job's own checkout; for a `deployments[]` entry, that's the fresh clone `simply-cicd` just made for it.
 - **stdout/stderr** stream straight through to the CI job's own log — nothing is captured, buffered, or filtered.
 - **Environment** is inherited in full from the CI job's process. Every `SIMPLY_CICD_*` variable and CI-native variable (`CI_COMMIT_SHA`, etc.) visible to the `sf simply cicd` process is visible to the script too, with no extra plumbing required.
-- **Exit code** determines success or failure: a non-zero exit fails that deployment's job for that stage, which is what `DEPLOY_PROGRESS.json` then records as the point to resume from on retry (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)).
+- **Exit code** determines success or failure: a non-zero exit fails that deployment's job for that stage, which is what `DEPLOY_PROGRESS.json` then records as the point to resume from on retry (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)). Post-install scripts aren't recorded there; see [Retrying a failed script](#retrying-a-failed-script).
+
+## Pre-install scripts
+
+`bin/preInstall.sh` is for work that has to happen before any package installs. One use is moving metadata between packages: release it from the package that owns it, so that another package can take it over in `install-packaged`.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# Called as: ./bin/preInstall.sh --target-org <alias> --test-level <level>
+sf simply package component remove --target-org "$2" --package "Old Package" \
+  --manifest manifest/release.xml --no-prompt
+```
+
+A `project` pipeline runs its own `bin/preInstall.sh` with no config entry. For any other repository, set `preInstall` to `true` on its entry in the deploy config.
+
+The stage runs on every deployment, so the script must be safe to repeat. [`package component remove`](/plugins/simply-package/#sf-simply-package-component-remove) is, for components that have already left the package. It fails if the package isn't installed or a component doesn't exist in the org, so check for those first if you also deploy to new orgs.
 
 ## Post-install scripts
 
@@ -64,7 +80,16 @@ The script lives in the package's repository. Turn it on in the deploy config, o
 }
 ```
 
-`simply-cicd` clones the repository at the version being installed, or at `ref` if the entry sets one, before it installs anything. An entry that matches no dependency fails the stage, and fails `validate` too. A `project` pipeline also runs its own `bin/postInstall.sh` after it installs the project's own package, with no entry needed.
+`simply-cicd` clones the repository at the version being installed, or at `ref` if the entry sets one, before it installs anything. An entry that matches no dependency fails the stage. `validate` catches it too, when it has a rules file (`--deploy-rules-file`; `deploy happy-soup validate` has a default). In a happy-soup pipeline, `install-packaged` needs `--source-branch-name` or `--deploy-config-file` to find the config, and `--ci-job-token` to clone. A `project` pipeline also runs its own `bin/postInstall.sh` after it installs the project's own package, with no entry needed.
+
+For example, to deploy named credentials kept in the package's repository, outside the package:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# Called as: ./bin/postInstall.sh --target-org <alias> --test-level <level>
+sf project deploy start --target-org "$2" --source-dir post-install/namedCredentials
+```
 
 The script runs on every deployment, also when its package was already installed, so write it to be safe to repeat. It doesn't run when its package fails to install or is still installing; the stage stops there instead.
 
