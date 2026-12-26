@@ -19,7 +19,7 @@ import path from 'node:path';
 import { Connection, Messages } from '@salesforce/core';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { requireConnection, targetOrgFlags } from '@simplysf/simply-plugin-kit';
-import { createCsvFileWriter, loadJsonConfigSync, queryRecords } from '@simplysf/simply-core';
+import { createCsvFileWriter, loadJsonConfigSync, queryTyped } from '@simplysf/simply-core';
 import { DeduplicateConfig, DeduplicateConfigSchema } from '../../../schemas/deduplicate/deduplicateConfig.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
@@ -35,6 +35,29 @@ export type SObjectDeduplicateResult = {
   uniqueFile: string;
   modifiedFiles: string[];
 };
+
+/**
+ * @param lookupField - A lookup field's API name, such as `ContactId` or `Primary_Contact__c`.
+ * @returns The name SOQL reaches the parent record by, such as `Contact` or `Primary_Contact__r`.
+ */
+function getRelationshipName(lookupField: string): string {
+  return lookupField.endsWith('__c') ? lookupField.replace(/__c$/, '__r') : lookupField.replace(/Id$/, '');
+}
+
+/**
+ * Read one composite key field as text. `queryTyped()` gives the same value whichever API ran the
+ * query, so keys from the primary and associated queries match even when they ran on different APIs.
+ *
+ * @param record - A record from `queryTyped()`.
+ * @param fieldPath - The field, which can be on a parent, such as `Account.Name`.
+ * @returns The value as text, or `''` when it or its parent is null.
+ */
+function readKeyField(record: Record<string, unknown>, fieldPath: string): string {
+  const value = fieldPath
+    .split('.')
+    .reduce<unknown>((parent, name) => (parent as Record<string, unknown> | null | undefined)?.[name], record);
+  return String((value as string | number | boolean | null | undefined) ?? '');
+}
 
 /**
  * Query an associated object's lookup fields and write a CSV of the field updates needed to
@@ -65,11 +88,11 @@ async function deduplicateAssociatedObject(options: {
   const fieldsToQuery = [...lookupFields];
   lookupFields.forEach((lookupField) => {
     primaryObjectCompositeKeyFields.forEach((compositeKeyField) => {
-      fieldsToQuery.push(`${lookupField.replace('__c', '__r')}.${compositeKeyField}`);
+      fieldsToQuery.push(`${getRelationshipName(lookupField)}.${compositeKeyField}`);
     });
   });
 
-  const recordStream = queryRecords(connection, `SELECT Id,${fieldsToQuery.join(',')} FROM ${objectName}`);
+  const recordStream = queryTyped(connection, `SELECT Id,${fieldsToQuery.join(',')} FROM ${objectName}`);
 
   const modifiedFile = path.join(outputDir, `${objectName}_Modified.csv`);
   const writer = createCsvFileWriter(modifiedFile, ['Id', ...lookupFields]);
@@ -82,12 +105,10 @@ async function deduplicateAssociatedObject(options: {
         continue;
       }
 
-      let compositeKey = '';
-      for (const compositeKeyField of primaryObjectCompositeKeyFields) {
-        const objectKey = `${lookupField.replace('__c', '__r')}.${compositeKeyField}`;
-        compositeKey += `${associatedRecord[objectKey] ?? ''}_`;
-      }
-      compositeKey = compositeKey.slice(0, -1);
+      const relationshipName = getRelationshipName(lookupField);
+      const compositeKey = primaryObjectCompositeKeyFields
+        .map((compositeKeyField) => readKeyField(associatedRecord, `${relationshipName}.${compositeKeyField}`))
+        .join('_');
 
       const uniqueRecordId = uniquePrimaryObjectMap.get(compositeKey);
 
@@ -188,7 +209,7 @@ export default class SObjectDeduplicate extends SfCommand<SObjectDeduplicateResu
       ',',
     )} FROM ${primaryObjectApiName} ${whereClause} ORDER BY CreatedDate ASC`;
 
-    const primaryRecordStream = queryRecords(targetOrgConnection, soql);
+    const primaryRecordStream = queryTyped<Record<string, unknown> & { Id: string }>(targetOrgConnection, soql);
 
     let totalRecords = 0;
     let duplicateCount = 0;
@@ -197,17 +218,9 @@ export default class SObjectDeduplicate extends SfCommand<SObjectDeduplicateResu
     for await (const primaryRecord of primaryRecordStream) {
       totalRecords++;
 
-      let compositeKey = '';
-      const nullCompositeKeyFields: string[] = [];
-
-      for (const field of primaryObjectCompositeKeyFields) {
-        const value = primaryRecord[field];
-        compositeKey += `${value ?? ''}_`;
-        if (!value) {
-          nullCompositeKeyFields.push(field);
-        }
-      }
-      compositeKey = compositeKey.slice(0, -1);
+      const keyValues = primaryObjectCompositeKeyFields.map((field) => readKeyField(primaryRecord, field));
+      const compositeKey = keyValues.join('_');
+      const nullCompositeKeyFields = primaryObjectCompositeKeyFields.filter((_, index) => keyValues[index] === '');
 
       const recordId = primaryRecord.Id;
 

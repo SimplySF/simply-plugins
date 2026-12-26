@@ -511,8 +511,8 @@ importers:
         specifier: ^12.37.2
         version: 12.37.2(supports-color@8.1.1)
       '@simplysf/simply-core':
-        specifier: ^1.14.2
-        version: 1.14.2
+        specifier: ^1.16.0
+        version: 1.16.0
       '@simplysf/simply-permissions-core':
         specifier: ^1.0.1
         version: 1.0.1(supports-color@8.1.1)
@@ -730,8 +730,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.14.2
-        version: 1.14.2
+        specifier: ^1.16.0
+        version: 1.16.0
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
@@ -11539,7 +11539,7 @@ snapshots:
   '@simplysf/simply-permissions-core@1.0.1(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.16.0
       '@simplysf/simply-report': 1.0.10
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.1.0
@@ -11560,7 +11560,7 @@ snapshots:
 
   '@simplysf/simply-project-core@1.0.1':
     dependencies:
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.16.0
       chalk: 5.6.2
       execa: 8.0.1
       log-symbols: 7.0.1
@@ -11583,7 +11583,7 @@ snapshots:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.16.0
       fast-xml-parser: 5.12.1
       undici: 8.14.1
     transitivePeerDependencies:
