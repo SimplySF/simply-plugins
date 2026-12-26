@@ -147,7 +147,7 @@ simply-cicd 0.15 renamed the variables its commands write and read to `SIMPLY_CI
 
 ### Deploy stage
 
-Environment tiers are just repeated blocks of the same five jobs, each gated to only accept merge requests from a release branch into that tier's target branch, and each requiring manual approval per stage (`when: manual`) except the unpackaged-deploy stage itself:
+Environment tiers are just repeated blocks of the same jobs, each gated to only accept merge requests from a release branch into that tier's target branch, and each requiring manual approval per stage (`when: manual`) except the unpackaged-deploy stage itself:
 
 ```yaml
 sandbox-pre-destructive:
@@ -163,12 +163,26 @@ sandbox-pre-destructive:
     ALIAS: sandbox
     AUTH_URL: $SANDBOX_AUTH_URL
 
+sandbox-pre-install:
+  extends: .deploy-pre-install
+  environment:
+    name: sandbox
+    url: $SANDBOX_INSTANCE_URL
+  needs: [sandbox-pre-destructive]
+  rules:
+    - if: '$DEPLOY_RELEASE_BRANCH_PREFIX =~ $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME && $DEPLOY_BRANCH_SANDBOX =~ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME'
+      when: manual
+    - when: never
+  variables:
+    ALIAS: sandbox
+    AUTH_URL: $SANDBOX_AUTH_URL
+
 sandbox-install-packaged:
   extends: .deploy-install-packaged
   environment:
     name: sandbox
     url: $SANDBOX_INSTANCE_URL
-  needs: [sandbox-pre-destructive]
+  needs: [sandbox-pre-install]
   rules:
     - if: '$DEPLOY_RELEASE_BRANCH_PREFIX =~ $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME && $DEPLOY_BRANCH_SANDBOX =~ $CI_MERGE_REQUEST_TARGET_BRANCH_NAME'
       when: manual
@@ -191,7 +205,7 @@ production-post-destructive:
     - when: never
 ```
 
-Stage order (`pre-destructive → install-packaged → deploy-unpackaged → run-apex-tests → post-deploy → post-destructive` above) is a pipeline convention, not something `simply-cicd` enforces — there's no command chaining (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)), so pick whatever order makes sense for your app.
+Stage order (`pre-destructive → pre-install → install-packaged → deploy-unpackaged → run-apex-tests → post-deploy → post-destructive` above) is a pipeline convention, not something `simply-cicd` enforces — there's no command chaining (see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/)), so pick whatever order makes sense for your app.
 
 The shared `.deploy-*` job templates (defined once, extended per environment) authenticate `${ALIAS}` from that tier's `${AUTH_URL}` in a `before_script`, then carry the actual `sf simply cicd deploy project *` calls — `simply-cicd` itself never sees `${AUTH_URL}`, only the alias the login step just created:
 
@@ -224,7 +238,7 @@ The shared `.deploy-*` job templates (defined once, extended per environment) au
       --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
       --subscriber-package-version-id "${SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID}"
 
-# ...deploy-unpackaged, run-apex-tests, post-deploy, and post-destructive templates
+# ...pre-install, deploy-unpackaged, run-apex-tests, post-deploy, and post-destructive templates
 # follow the same shape (extending .deploy-authenticate too), each calling its matching
 # `sf simply cicd deploy project <stage>`.
 ```
@@ -243,6 +257,7 @@ There's no build phase — nothing gets compiled or packaged, so a happy-soup pi
 stages:
   - validate
   - pre-destructive
+  - pre-install
   - install-packaged
   - deploy-unpackaged
   - post-deploy
@@ -270,7 +285,7 @@ uat-pre-destructive:
     ALIAS: uat
     AUTH_URL: $UAT_AUTH_URL
 
-# ...install-packaged, deploy-unpackaged, post-deploy, post-destructive follow the same
+# ...pre-install, install-packaged, deploy-unpackaged, post-deploy, post-destructive follow the same
 # pattern for each environment tier — same shape as the project deploy stage above, just
 # gated on target branch alone rather than a source/target branch pair, since a happy-soup
 # deployment isn't tied to a single release branch.
@@ -312,18 +327,20 @@ The shared `.happy-soup-*` templates authenticate `${ALIAS}` the same way as the
     - sf simply cicd notify happy-soup --before-script --ci-job-stage install-packaged
       --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
   script:
-    - sf simply cicd deploy happy-soup install-packaged --target-org "${ALIAS}"
+    - sf simply cicd deploy happy-soup install-packaged
+      --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
+      --source-branch-name "${CI_COMMIT_REF_NAME}"
   after_script:
     - sf simply cicd notify happy-soup --after-script --ci-job-stage install-packaged
       --ci-job-status $CI_JOB_STATUS --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
 
-# ...deploy-unpackaged, post-deploy, and post-destructive templates follow the same shape,
-# each calling its matching `sf simply cicd deploy happy-soup <stage>`. install-packaged
-# takes no --source-branch-name/--deploy-config-file — its dependency install always runs,
-# unconditionally, regardless of the deployment config's `deployments[]` array.
+# ...pre-install, deploy-unpackaged, post-deploy, and post-destructive templates follow the
+# same shape as pre-destructive, each calling its matching `sf simply cicd deploy happy-soup
+# <stage>`. install-packaged installs every dependency whatever `deployments[]` says. It reads
+# the deployment config only for the packages that have a post-install script.
 ```
 
-`install-packaged` has no environment-tier gating of its own beyond the `needs:`/`rules:` on its job — the command itself doesn't read the deploy config, so there's nothing in `deployments[]` to skip.
+`install-packaged` has no environment-tier gating of its own beyond the `needs:`/`rules:` on its job: nothing in `deployments[]` skips an install. Without `--source-branch-name` or `--deploy-config-file` it still installs everything, but warns that it won't run any post-install scripts.
 
 Once the MR merges and the pipeline runs directly on the environment branch (a `push` pipeline, not an MR pipeline), close out the config that was actually used and tag the deployment:
 

@@ -85,4 +85,17 @@ describe('deploy project install-packaged', () => {
 
     expect(deployProject).toHaveBeenCalledWith(expect.objectContaining({ installType: 'Delta' }));
   });
+
+  it('passes the post-install script flags through', async () => {
+    vi.mocked(deployProject).mockResolvedValue(undefined);
+
+    await DeployProjectInstallPackaged.run(['--ci-job-token', 'tok', '--target-org', 'my-org', '--tests', 'MyTest']);
+
+    expect(deployProject).toHaveBeenCalledWith(
+      expect.objectContaining({
+        testLevel: 'RunLocalTests',
+        tests: 'MyTest',
+      }),
+    );
+  });
 });

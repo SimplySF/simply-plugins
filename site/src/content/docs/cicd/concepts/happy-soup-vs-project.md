@@ -23,8 +23,8 @@ There's exactly one deploy config path per environment (`config/deploy.json` by 
 
 A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (declaring every packaged dependency to install) plus a source tree of org-specific metadata that isn't packaged anywhere. Where a project pipeline promotes one package, a happy-soup pipeline **deploys multiple applications' metadata into one Salesforce environment**.
 
-- Dependencies declared in `sfdx-project.json` are always installed by `deploy happy-soup install-packaged`; unlike the stages below, this one isn't configurable per deployment.
-- Everything else (`deploy-unpackaged`, `pre-destructive`, `post-destructive`, `post-deploy`) is driven by a **`deployments` array** in the deploy config file (`deploy.json` or a dated `deployment-configs/*.json` — see below), where each entry names one application and which stages it participates in:
+- Dependencies declared in `sfdx-project.json` are always installed by `deploy happy-soup install-packaged`; unlike the stages below, this one isn't configurable per deployment. A deployment can only add a [post-install script](/cicd/concepts/stage-scripts/#post-install-scripts) to its own package, with `postInstall`.
+- Everything else (`deploy-unpackaged`, `pre-destructive`, `pre-install`, `post-destructive`, `post-deploy`) is driven by a **`deployments` array** in the deploy config file (`deploy.json` or a dated `deployment-configs/*.json` — see below), where each entry names one application and which stages it participates in:
 
   ```json
   {
@@ -35,6 +35,8 @@ A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (d
         "ref": "main",
         "unpackagedDeploy": true,
         "preDestructive": true,
+        "preInstall": true,
+        "postInstall": true,
         "postDestructive": true,
         "postDeploy": true
       },
@@ -47,9 +49,9 @@ A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (d
   }
   ```
 
-  `slug` is the VCS project path `simply-cicd` clones fresh for that deployment (skipped for the reserved name `local`, which always means "this repo, already checked out" — the same mechanism a project pipeline uses internally for its one implicit deployment). `ref` pins a branch or tag to check out; if omitted, `simply-cicd` first tries to deduce a version tag from this deployment's own dependency entry in `sfdx-project.json` (a `"<name>@<version>"` dependency resolves to git tag `v<version>`), falling back to the repo's default branch only if that lookup finds nothing. Each of the four boolean stage flags controls **only** whether that named deployment participates in that specific stage — `reporting-app` above only ever runs its unpackaged deploy, never pre/post-destructive or post-deploy.
+  `slug` is the VCS project path `simply-cicd` clones fresh for that deployment (skipped for the reserved name `local`, which always means "this repo, already checked out" — the same mechanism a project pipeline uses internally for its one implicit deployment). `ref` pins a branch or tag to check out; if omitted, `simply-cicd` first tries to deduce a version tag from this deployment's own dependency entry in `sfdx-project.json` (a `"<name>@<version>"` dependency resolves to git tag `v<version>`), falling back to the repo's default branch only if that lookup finds nothing. Each of the boolean stage flags controls **only** whether that named deployment participates in that specific stage — `reporting-app` above only ever runs its unpackaged deploy, never any of the others.
 
-- An optional **`deploy-rules.json`** enforces minimums on top of that. Each entry in its `rules` array matches a `deployments[]` entry by `deploymentName` or `deploymentSlug` (at least one is required) and lists `requireStages` — the stage flags (`unpackagedDeploy`, `preDestructive`, `postDestructive`, `postDeploy`) that matched deployment must set to `true`:
+- An optional **`deploy-rules.json`** enforces minimums on top of that. Each entry in its `rules` array matches a `deployments[]` entry by `deploymentName` or `deploymentSlug` (at least one is required) and lists `requireStages` — the stage flags (`unpackagedDeploy`, `preDestructive`, `preInstall`, `postInstall`, `postDestructive`, `postDeploy`) that matched deployment must set to `true`:
 
   ```json
   {

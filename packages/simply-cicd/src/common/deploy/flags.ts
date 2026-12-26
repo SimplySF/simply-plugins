@@ -92,6 +92,12 @@ export const deployRulesFileFlag = {
   }),
 };
 
+/** Flags for the post-install scripts that `install-packaged` runs after each package. */
+export const postInstallFlags = {
+  'test-level': testFlags['test-level'],
+  tests: testFlags.tests,
+};
+
 export const ciJobTokenFlag = {
   'ci-job-token': Flags.string({
     summary: messages.getMessage('flags.ci-job-token.summary'),

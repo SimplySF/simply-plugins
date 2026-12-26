@@ -23,6 +23,7 @@ import {
   deployProgressFileFlag,
   deployRulesFileFlag,
   orgAuthFlags,
+  postInstallFlags,
   vcsFlags,
 } from '../../../../../common/deploy/flags.js';
 
@@ -48,6 +49,7 @@ export default class DeployProjectInstallPackaged extends SfCommand<void> {
     }),
     ...deployProgressFileFlag,
     ...deployRulesFileFlag,
+    ...postInstallFlags,
     'subscriber-package-version-id': Flags.string({
       summary: messages.getMessage('flags.subscriber-package-version-id.summary'),
     }),
@@ -78,6 +80,8 @@ export default class DeployProjectInstallPackaged extends SfCommand<void> {
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
       installType: flags['install-type'],
       upgradeType: flags['upgrade-type'],
+      testLevel: flags['test-level'],
+      tests: flags.tests,
       vcsHost: flags['vcs-host'],
       vcsProvider: flags['vcs-provider'],
     });
