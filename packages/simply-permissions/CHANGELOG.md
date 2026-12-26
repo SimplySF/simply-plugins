@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [5.2.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-permissions@5.2.1...@simplysf/simply-permissions@5.2.2) (2026-12-26)
+
+### Bug Fixes
+
+- **simply-sobject:** match deduplicate keys across REST and Bulk ([#222](https://github.com/SimplySF/simply-plugins/issues/222)) ([d05f591](https://github.com/SimplySF/simply-plugins/commit/d05f591e7e71ed35f97bb3376e8e607c46c4b6e7))
+
 ## [5.2.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-permissions@5.2.0...@simplysf/simply-permissions@5.2.1) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply-permissions
