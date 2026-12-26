@@ -1,7 +1,6 @@
 # 0081 — `pre-install` stage and post-install scripts for `simply cicd deploy`
 
-**Status:** In progress (needs `simply-cicd-core` with
-[SimplySF/simply-plugins-core#378](https://github.com/SimplySF/simply-plugins-core/pull/378))
+**Status:** Implemented
 **Package:** `packages/simply-cicd`; the logic is in `simply-cicd-core` and `simply-package-core`, designed
 in their [0086](https://github.com/SimplySF/simply-plugins-core/blob/main/docs/design/0086-pre-install-and-post-install.md)
 **Date:** 2026-12-26
@@ -16,7 +15,8 @@ post-install scripts.
 ## Decision
 
 Add `pre-install` as a stage command, and run post-install scripts inside the existing
-`install-packaged` commands. Core 0086 has the rules for when a script runs and what was rejected. This doc covers only the commands.
+`install-packaged` commands. Core 0086 has the rules for when a script runs and what was rejected. This doc covers only the
+commands, which need `simply-cicd-core` 1.2.0.
 
 ## Behavior
 
