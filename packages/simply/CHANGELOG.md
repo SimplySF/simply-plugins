@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.0.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.0.1...@simplysf/simply@8.0.2) (2026-12-26)
+
+### Bug Fixes
+
+- **simply-sobject:** keep unchanged lookups in deduplicate&#x27;s CSV files ([#223](https://github.com/SimplySF/simply-plugins/issues/223)) ([01346db](https://github.com/SimplySF/simply-plugins/commit/01346db006e7882fe492dc1b3ffecc85d0369321))
+
 ## [8.0.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.0.0...@simplysf/simply@8.0.1) (2026-12-26)
 
 **Note:** Version bump only for package @simplysf/simply
