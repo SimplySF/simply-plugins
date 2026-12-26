@@ -89,23 +89,10 @@ describe('deploy project install-packaged', () => {
   it('passes the post-install script flags through', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 
-    await DeployProjectInstallPackaged.run([
-      '--ci-job-token',
-      'tok',
-      '--target-org',
-      'my-org',
-      '--rerun-post-install',
-      'core',
-      '--rerun-post-install',
-      'billing',
-      '--tests',
-      'MyTest',
-    ]);
+    await DeployProjectInstallPackaged.run(['--ci-job-token', 'tok', '--target-org', 'my-org', '--tests', 'MyTest']);
 
     expect(deployProject).toHaveBeenCalledWith(
       expect.objectContaining({
-        postInstallProgressFile: 'POST_INSTALL_PROGRESS.json',
-        rerunPostInstall: ['core', 'billing'],
         testLevel: 'RunLocalTests',
         tests: 'MyTest',
       }),

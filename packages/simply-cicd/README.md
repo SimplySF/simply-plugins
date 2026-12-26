@@ -918,48 +918,39 @@ Install packaged dependencies into the target org for a happy-soup deployment.
 USAGE
   $ sf simply cicd deploy happy-soup install-packaged [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>] [--vcs-provider
     github|gitlab] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--deploy-config-file
-    <value>] [--source-branch-name <value>] [--post-install-progress-file <value>] [--rerun-post-install <value>...]
-    [--test-level <value>] [--tests <value>] [--ci-job-token <value>] [--install-type All|Delta|Upgrade] [--upgrade-type
-    DeprecateOnly|Mixed|Delete] [-v <value>]
+    <value>] [--source-branch-name <value>] [--test-level <value>] [--tests <value>] [--ci-job-token <value>]
+    [--install-type All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete] [-v <value>]
 
 FLAGS
-  -o, --target-org=<value>                  [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
-                                            Must already be authenticated. Defaults to your default org.
-  -v, --target-dev-hub=<value>              [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used to
-                                            look up package version information for upgraded packages. Must already be
-                                            authenticated. Omitted entirely (with a warning) when not provided, skipping
-                                            origin lookup for upgraded packages.
-      --ci-job-token=<value>                [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to clone the
-                                            repositories of packages with a post-install script. Only required when
-                                            there are any to run.
-      --debug                               [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-      --deploy-config-file=<value>          [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration
-                                            file. If not provided, derived from --source-branch-name.
-      --deploy-progress-file=<value>        [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path
-                                            to the deployment progress file.
-      --deploy-rules-file=<value>           [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path
-                                            to the deployment rules file.
-      --install-type=<option>               [default: Upgrade] The type of dependency installation to perform.
-                                            <options: All|Delta|Upgrade>
-      --post-install-progress-file=<value>  [default: POST_INSTALL_PROGRESS.json, env:
-                                            SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE] Path to the file that records
-                                            post-install scripts that haven't finished.
-      --rerun-post-install=<value>...       Run this deployment's post-install script even if its package is already
-                                            installed. Can be repeated.
-      --source-branch-name=<value>          [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the
-                                            deployment, used to derive the deployment config file path if
-                                            --deploy-config-file is not provided.
-      --test-level=<value>                  [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to
-                                            run.
-      --tests=<value>                       [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
-      --upgrade-type=<option>               [default: Mixed] Upgrade type for the dependency installs; available only
-                                            for unlocked packages.
-                                            <options: DeprecateOnly|Mixed|Delete>
-      --vcs-host=<value>                    [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
-                                            gitlab.com).
-      --vcs-provider=<option>               [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
-                                            platform to talk to.
-                                            <options: github|gitlab>
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+  -v, --target-dev-hub=<value>        [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used to look up
+                                      package version information for upgraded packages. Must already be authenticated.
+                                      Omitted entirely (with a warning) when not provided, skipping origin lookup for
+                                      upgraded packages.
+      --ci-job-token=<value>          [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to clone the repositories of
+                                      packages with a post-install script. Only required when there are any to run.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --install-type=<option>         [default: Upgrade] The type of dependency installation to perform.
+                                      <options: All|Delta|Upgrade>
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --upgrade-type=<option>         [default: Mixed] Upgrade type for the dependency installs; available only for
+                                      unlocked packages.
+                                      <options: DeprecateOnly|Mixed|Delete>
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -973,11 +964,11 @@ DESCRIPTION
   already-installed package, records the previous/target version and origin commit information to the deploy progress
   file, for `notify happy-soup` to look up related stories from later.
 
-  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly
-  installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the
-  deployment config to use it. This needs --source-branch-name or --deploy-config-file, and --ci-job-token to clone the
-  repository. If a script fails, the stage stops, and a retry runs the script again before it installs anything else, as
-  long as --post-install-progress-file was kept.
+  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package and before
+  the next one. It runs on every deployment, also when the package is already installed, so it must be safe to repeat.
+  Set `postInstall` to `true` on the package's entry in the deployment config to use it. This needs --source-branch-name
+  or --deploy-config-file, and --ci-job-token to clone the repository. If a script fails, the stage stops, and a retry
+  runs the script again before it installs the next package.
 
 EXAMPLES
   $ sf simply cicd deploy happy-soup install-packaged --target-org my-org
@@ -988,18 +979,6 @@ EXAMPLES
       --ci-job-token $CI_JOB_TOKEN
 
 FLAG DESCRIPTIONS
-  --post-install-progress-file=<value>  Path to the file that records post-install scripts that haven't finished.
-
-    When a post-install script fails, a retry runs it again only if it can read this file. In CI, keep it in a cache
-    that is saved even when the job fails.
-
-  --rerun-post-install=<value>...
-
-    Run this deployment's post-install script even if its package is already installed. Can be repeated.
-
-    Use it when a script failed and its progress file was lost. The name is the deployment's `name` in the deployment
-    config, or `local` for a project's own package. A blank value is ignored.
-
   --upgrade-type=DeprecateOnly|Mixed|Delete
 
     Upgrade type for the dependency installs; available only for unlocked packages.
@@ -1462,9 +1441,8 @@ Install packaged dependencies and the project's own package into the target org.
 USAGE
   $ sf simply cicd deploy project install-packaged --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab] [--debug] [--deploy-config-file <value>] [--deploy-progress-file <value>]
-    [--deploy-rules-file <value>] [--post-install-progress-file <value>] [--rerun-post-install <value>...] [--test-level
-    <value>] [--tests <value>] [--subscriber-package-version-id <value>] [--install-type All|Delta|Upgrade]
-    [--upgrade-type DeprecateOnly|Mixed|Delete]
+    [--deploy-rules-file <value>] [--test-level <value>] [--tests <value>] [--subscriber-package-version-id <value>]
+    [--install-type All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete]
 
 FLAGS
   -o, --target-org=<value>                     [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
@@ -1480,11 +1458,6 @@ FLAGS
                                                Path to the deployment rules file.
       --install-type=<option>                  [default: Upgrade] The type of dependency installation to perform.
                                                <options: All|Delta|Upgrade>
-      --post-install-progress-file=<value>     [default: POST_INSTALL_PROGRESS.json, env:
-                                               SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE] Path to the file that records
-                                               post-install scripts that haven't finished.
-      --rerun-post-install=<value>...          Run this deployment's post-install script even if its package is already
-                                               installed. Can be repeated.
       --subscriber-package-version-id=<value>  The subscriber package version ID (04t...) to install. If not provided,
                                                the ID is looked up from the git tag annotation at HEAD.
       --test-level=<value>                     [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level
@@ -1510,32 +1483,15 @@ DESCRIPTION
   prioritizing --subscriber-package-version-id if given, otherwise looking for a `04t...` package ID annotated on the
   git tag pointing at HEAD.
 
-  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly
-  installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the
-  deployment config to use it. The project's own package needs no entry. If a script fails, the stage stops, and a retry
-  runs the script again before it installs anything else, as long as --post-install-progress-file was kept.
+  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package and before
+  the next one. It runs on every deployment, also when the package is already installed, so it must be safe to repeat.
+  Set `postInstall` to `true` on the package's entry in the deployment config to use it. The project's own package needs
+  no entry. If a script fails, the stage stops, and a retry runs the script again before it installs the next package.
 
 EXAMPLES
   $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --target-org my-org
 
-  Retry after the post-install script of the "core" package failed and its progress file was lost:
-
-    $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --target-org my-org \
-      --rerun-post-install core
-
 FLAG DESCRIPTIONS
-  --post-install-progress-file=<value>  Path to the file that records post-install scripts that haven't finished.
-
-    When a post-install script fails, a retry runs it again only if it can read this file. In CI, keep it in a cache
-    that is saved even when the job fails.
-
-  --rerun-post-install=<value>...
-
-    Run this deployment's post-install script even if its package is already installed. Can be repeated.
-
-    Use it when a script failed and its progress file was lost. The name is the deployment's `name` in the deployment
-    config, or `local` for a project's own package. A blank value is ignored.
-
   --upgrade-type=DeprecateOnly|Mixed|Delete
 
     Upgrade type for the dependency installs and the project's own package install; available only for unlocked

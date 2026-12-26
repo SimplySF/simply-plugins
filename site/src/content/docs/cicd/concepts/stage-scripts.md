@@ -18,7 +18,7 @@ sidebar:
 | `post-destructive`                     | `bin/postDestructive.sh`  |
 | `post-deploy`                          | `bin/postDeploy.sh`       |
 
-`bin/preInstall.sh` and `bin/postInstall.sh` are not a per-package pair: every `preInstall.sh` runs in the `pre-install` stage, before any package installs, and whether or not a package changes.
+`bin/preInstall.sh` and `bin/postInstall.sh` are not a per-package pair: every `preInstall.sh` runs in the `pre-install` stage, before any package installs. Both run on every deployment, whether or not a package changes.
 
 Each is optional — a stage with no matching script for a given repo is a no-op for that repo. `install-packaged` itself is handled by the CLI; `bin/postInstall.sh` runs inside it, under the rules in [Post-install scripts](#post-install-scripts).
 
@@ -54,7 +54,7 @@ The script is invoked directly, not through a shell — its first line needs its
 
 ## Post-install scripts
 
-Second-generation unlocked packages can't have a post-install script of their own. `bin/postInstall.sh` fills that gap: `install-packaged` runs it right after the package installs and before the next package starts. Use it for configuration the package needs straight away, such as a named credential.
+Second-generation unlocked packages can't have a post-install script of their own. `bin/postInstall.sh` fills that gap: `install-packaged` runs it right after the package and before the next one. Use it for configuration the package needs straight away, such as a named credential.
 
 The script lives in the package's repository. Turn it on in the deploy config, on the entry named after the package's dependency in `sfdx-project.json` (`core` matches `core` and `core@2.20.2-4`):
 
@@ -66,16 +66,10 @@ The script lives in the package's repository. Turn it on in the deploy config, o
 
 `simply-cicd` clones the repository at the version being installed, or at `ref` if the entry sets one, before it installs anything. An entry that matches no dependency fails the stage, and fails `validate` too. A `project` pipeline also runs its own `bin/postInstall.sh` after it installs the project's own package, with no entry needed.
 
-The script runs only when something changed:
-
-| What happened to the package                | Script                                                    |
-| ------------------------------------------- | --------------------------------------------------------- |
-| Freshly installed, or upgraded              | Runs                                                      |
-| Already installed                           | Doesn't run, unless an earlier attempt left it unfinished |
-| The install failed, or is still in progress | Doesn't run, and the stage stops                          |
+The script runs on every deployment, also when its package was already installed, so write it to be safe to repeat. It doesn't run when its package fails to install or is still installing; the stage stops there instead.
 
 ### Retrying a failed script
 
-If a script fails, the stage stops before the next package. Its package is already installed by then, so `simply-cicd` records the unfinished script in `POST_INSTALL_PROGRESS.json` (`--post-install-progress-file`), and a retry runs it again before anything else installs. The script starts from the top, so write it to be safe to repeat.
+If a script fails, the stage stops before the next package. Retry the job: it skips the packages that are already installed, runs the script again from the top, and then carries on with the next package. Scripts that succeeded the first time run again too.
 
-The retry has to be able to read that file. In GitLab, [keep it in a cache](/cicd/guides/gitlab-ci-pipeline/#post-install-scripts). If the file is lost, pass `--rerun-post-install <name>` (`local` for a project's own package) to run the script anyway. If the script itself is wrong, release a new package version, or point the entry's `ref` at a branch or tag with the fix.
+If the script itself is wrong, release a new package version, or point the entry's `ref` at a branch or tag with the fix.

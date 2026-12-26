@@ -74,16 +74,15 @@ The `--ci-project-id`/`--ci-merge-request-iid` pair is GitLab-only and the `--ci
 
 ### Deploy file locations and test config
 
-| Flag                           | Environment variable                     |
-| ------------------------------ | ---------------------------------------- |
-| `--deploy-config-file`         | `SIMPLY_CICD_DEPLOY_CONFIG_FILE`         |
-| `--deploy-progress-file`       | `SIMPLY_CICD_DEPLOY_PROGRESS_FILE`       |
-| `--deploy-rules-file`          | `SIMPLY_CICD_DEPLOY_RULES_FILE`          |
-| `--post-install-progress-file` | `SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE` |
-| `--source-branch-name`         | `SIMPLY_CICD_SOURCE_BRANCH_NAME`         |
-| `--test-level`                 | `SIMPLY_CICD_TEST_LEVEL`                 |
-| `--test-suite`                 | `SIMPLY_CICD_TEST_SUITE`                 |
-| `--tests`                      | `SIMPLY_CICD_TESTS`                      |
+| Flag                     | Environment variable               |
+| ------------------------ | ---------------------------------- |
+| `--deploy-config-file`   | `SIMPLY_CICD_DEPLOY_CONFIG_FILE`   |
+| `--deploy-progress-file` | `SIMPLY_CICD_DEPLOY_PROGRESS_FILE` |
+| `--deploy-rules-file`    | `SIMPLY_CICD_DEPLOY_RULES_FILE`    |
+| `--source-branch-name`   | `SIMPLY_CICD_SOURCE_BRANCH_NAME`   |
+| `--test-level`           | `SIMPLY_CICD_TEST_LEVEL`           |
+| `--test-suite`           | `SIMPLY_CICD_TEST_SUITE`           |
+| `--tests`                | `SIMPLY_CICD_TESTS`                |
 
 ### `deploy happy-soup merge-release`
 

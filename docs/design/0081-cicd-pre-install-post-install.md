@@ -16,8 +16,7 @@ post-install scripts.
 ## Decision
 
 Add `pre-install` as a stage command, and run post-install scripts inside the existing
-`install-packaged` commands. Core 0086 has the rules for when a script runs, how a retry finds one that
-didn't finish, and what was rejected. This doc covers only the commands.
+`install-packaged` commands. Core 0086 has the rules for when a script runs and what was rejected. This doc covers only the commands.
 
 ## Behavior
 
@@ -26,13 +25,12 @@ They run `bin/preInstall.sh` and take the same flags as `pre-destructive`.
 
 **New flags on both `install-packaged` commands:**
 
-| Flag                           | Default                      | Meaning                                                                 |
-| ------------------------------ | ---------------------------- | ----------------------------------------------------------------------- |
-| `--post-install-progress-file` | `POST_INSTALL_PROGRESS.json` | Where unfinished scripts are recorded for a retry.                      |
-| `--rerun-post-install`         | none                         | Run a deployment's script even if its package is installed. Repeatable. |
-| `--test-level`, `--tests`      | `RunLocalTests`, none        | Passed to the scripts, as the other stages do.                          |
+| Flag                      | Default               | Meaning                                        |
+| ------------------------- | --------------------- | ---------------------------------------------- |
+| `--test-level`, `--tests` | `RunLocalTests`, none | Passed to the scripts, as the other stages do. |
 
-A blank `--rerun-post-install` is ignored, so a pipeline can always pass a variable.
+The scripts run on every deployment, also for packages that are already installed, so a plain retry repeats
+a failed one and needs no flag or CI setup.
 
 **New flags on happy-soup `install-packaged` only:** `--source-branch-name`, `--deploy-config-file` and
 `--ci-job-token`. All three are optional, because existing pipelines don't pass them. Without a config it
@@ -46,8 +44,6 @@ repository has to be cloned.
 - **A `post-install` command.** It could only run after the last package, since one job installs them all.
 - **Requiring `--ci-job-token` on happy-soup `install-packaged`**, like the other stages. That would break
   every existing happy-soup pipeline.
-- **An environment variable for `--rerun-post-install`.** It is for one run. A variable set on the project
-  would rerun the script on every deployment.
 
 ## Testing
 

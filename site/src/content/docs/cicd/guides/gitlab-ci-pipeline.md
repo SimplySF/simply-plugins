@@ -233,17 +233,10 @@ The shared `.deploy-*` job templates (defined once, extended per environment) au
   extends: .deploy-authenticate
   stage: install-packaged
   timeout: 2h
-  cache:
-    key: post-install-$CI_ENVIRONMENT_SLUG
-    paths: [POST_INSTALL_PROGRESS.json]
-    when: always
-  variables:
-    RERUN_POST_INSTALL: ''
   script:
     - sf simply cicd deploy project install-packaged
       --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
       --subscriber-package-version-id "${SIMPLY_CICD_BUILT_SUBSCRIBER_PACKAGE_VERSION_ID}"
-      --rerun-post-install "${RERUN_POST_INSTALL}"
 
 # ...pre-install, deploy-unpackaged, run-apex-tests, post-deploy, and post-destructive templates
 # follow the same shape (extending .deploy-authenticate too), each calling its matching
@@ -333,16 +326,10 @@ The shared `.happy-soup-*` templates authenticate `${ALIAS}` the same way as the
     - !reference [.deploy-authenticate, before_script]
     - sf simply cicd notify happy-soup --before-script --ci-job-stage install-packaged
       --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
-  cache:
-    key: post-install-$CI_ENVIRONMENT_SLUG
-    paths: [POST_INSTALL_PROGRESS.json]
-    when: always
-  variables:
-    RERUN_POST_INSTALL: ''
   script:
     - sf simply cicd deploy happy-soup install-packaged
       --target-org "${ALIAS}" --ci-job-token "${CI_JOB_TOKEN}"
-      --source-branch-name "${CI_COMMIT_REF_NAME}" --rerun-post-install "${RERUN_POST_INSTALL}"
+      --source-branch-name "${CI_COMMIT_REF_NAME}"
   after_script:
     - sf simply cicd notify happy-soup --after-script --ci-job-stage install-packaged
       --ci-job-status $CI_JOB_STATUS --teams-webhook-url $TEAMS_WEBHOOK_URL --enabled
@@ -452,17 +439,6 @@ Retrying the job, or the next push to production, picks an open sync merge reque
 ## Retrying and resuming
 
 Each `.deploy-*`/`.happy-soup-*` template's `START_FROM` variable maps to `--start-from`, letting you manually restart a specific stage from a specific point without editing the pipeline — see [Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) for exactly how `DEPLOY_PROGRESS.json` resume semantics work. `DEPLOY_PROGRESS.json` itself needs to be a CI artifact passed between stage jobs (as shown above) since each job runs in a fresh checkout.
-
-### Post-install scripts
-
-A retried `install-packaged` job runs a [post-install script](/cicd/concepts/stage-scripts/#post-install-scripts) that failed the first time, if it can read `POST_INSTALL_PROGRESS.json`. That is what the `cache` on the `install-packaged` templates above is for:
-
-- **`when: always`** saves the file when the job fails. By default GitLab saves a cache only on success.
-- **It has to be a cache, not an artifact.** A retried job doesn't get the artifacts of its own earlier attempt.
-- **One key per environment** keeps environments apart, and lets a new pipeline to the same environment pick the script up too.
-- **With more than one runner**, set up a [distributed cache](https://docs.gitlab.com/runner/configuration/autoscale/#distributed-runners-caching), or a retry on another runner won't find the file.
-
-If the file is lost, run the job with `RERUN_POST_INSTALL` set to the deployment's name. Leave the cache out if none of your packages has a post-install script.
 
 ## Simplifying with environment variables
 

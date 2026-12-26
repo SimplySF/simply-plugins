@@ -80,8 +80,6 @@ export default class DeployProjectInstallPackaged extends SfCommand<void> {
       subscriberPackageVersionId: flags['subscriber-package-version-id'],
       installType: flags['install-type'],
       upgradeType: flags['upgrade-type'],
-      postInstallProgressFile: flags['post-install-progress-file'],
-      rerunPostInstall: flags['rerun-post-install'],
       testLevel: flags['test-level'],
       tests: flags.tests,
       vcsHost: flags['vcs-host'],

@@ -77,10 +77,6 @@ describe('deploy happy-soup install-packaged', () => {
       'release/uat',
       '--target-org',
       'my-org',
-      '--rerun-post-install',
-      'core',
-      '--rerun-post-install',
-      'billing',
       '--tests',
       'MyTest',
     ]);
@@ -89,8 +85,6 @@ describe('deploy happy-soup install-packaged', () => {
       expect.objectContaining({
         ciJobToken: 'tok',
         sourceBranchName: 'release/uat',
-        postInstallProgressFile: 'POST_INSTALL_PROGRESS.json',
-        rerunPostInstall: ['core', 'billing'],
         testLevel: 'RunLocalTests',
         tests: 'MyTest',
       }),

@@ -60,9 +60,8 @@ Install packaged dependencies and the project's own package into the target org.
 USAGE
   $ sf simply cicd deploy project install-packaged --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab] [--debug] [--deploy-config-file <value>] [--deploy-progress-file <value>]
-    [--deploy-rules-file <value>] [--post-install-progress-file <value>] [--rerun-post-install <value>...] [--test-level
-    <value>] [--tests <value>] [--subscriber-package-version-id <value>] [--install-type All|Delta|Upgrade]
-    [--upgrade-type DeprecateOnly|Mixed|Delete]
+    [--deploy-rules-file <value>] [--test-level <value>] [--tests <value>] [--subscriber-package-version-id <value>]
+    [--install-type All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete]
 
 FLAGS
   -o, --target-org=<value>                     [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
@@ -78,11 +77,6 @@ FLAGS
                                                Path to the deployment rules file.
       --install-type=<option>                  [default: Upgrade] The type of dependency installation to perform.
                                                <options: All|Delta|Upgrade>
-      --post-install-progress-file=<value>     [default: POST_INSTALL_PROGRESS.json, env:
-                                               SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE] Path to the file that records
-                                               post-install scripts that haven't finished.
-      --rerun-post-install=<value>...          Run this deployment's post-install script even if its package is already
-                                               installed. Can be repeated.
       --subscriber-package-version-id=<value>  The subscriber package version ID (04t...) to install. If not provided,
                                                the ID is looked up from the git tag annotation at HEAD.
       --test-level=<value>                     [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level
@@ -108,32 +102,15 @@ DESCRIPTION
   prioritizing --subscriber-package-version-id if given, otherwise looking for a `04t...` package ID annotated on the
   git tag pointing at HEAD.
 
-  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly
-  installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the
-  deployment config to use it. The project's own package needs no entry. If a script fails, the stage stops, and a retry
-  runs the script again before it installs anything else, as long as --post-install-progress-file was kept.
+  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package and before
+  the next one. It runs on every deployment, also when the package is already installed, so it must be safe to repeat.
+  Set `postInstall` to `true` on the package's entry in the deployment config to use it. The project's own package needs
+  no entry. If a script fails, the stage stops, and a retry runs the script again before it installs the next package.
 
 EXAMPLES
   $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --target-org my-org
 
-  Retry after the post-install script of the "core" package failed and its progress file was lost:
-
-    $ sf simply cicd deploy project install-packaged --ci-job-token $CI_JOB_TOKEN --target-org my-org \
-      --rerun-post-install core
-
 FLAG DESCRIPTIONS
-  --post-install-progress-file=<value>  Path to the file that records post-install scripts that haven't finished.
-
-    When a post-install script fails, a retry runs it again only if it can read this file. In CI, keep it in a cache
-    that is saved even when the job fails.
-
-  --rerun-post-install=<value>...
-
-    Run this deployment's post-install script even if its package is already installed. Can be repeated.
-
-    Use it when a script failed and its progress file was lost. The name is the deployment's `name` in the deployment
-    config, or `local` for a project's own package. A blank value is ignored.
-
   --upgrade-type=DeprecateOnly|Mixed|Delete
 
     Upgrade type for the dependency installs and the project's own package install; available only for unlocked

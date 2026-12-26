@@ -6,7 +6,7 @@ Install packaged dependencies and the project's own package into the target org.
 
 Installs the packaged dependencies declared in `sfdx-project.json`, then installs the project's own main package — prioritizing --subscriber-package-version-id if given, otherwise looking for a `04t...` package ID annotated on the git tag pointing at HEAD.
 
-A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the deployment config to use it. The project's own package needs no entry. If a script fails, the stage stops, and a retry runs the script again before it installs anything else, as long as --post-install-progress-file was kept.
+A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package and before the next one. It runs on every deployment, also when the package is already installed, so it must be safe to repeat. Set `postInstall` to `true` on the package's entry in the deployment config to use it. The project's own package needs no entry. If a script fails, the stage stops, and a retry runs the script again before it installs the next package.
 
 # flags.deploy-config-file.summary
 
@@ -31,7 +31,3 @@ For package upgrades, specifies whether to mark all removed components as deprec
 # examples
 
 - <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --target-org my-org
-
-- Retry after the post-install script of the "core" package failed and its progress file was lost:
-
-  <%= config.bin %> <%= command.id %> --ci-job-token $CI_JOB_TOKEN --target-org my-org --rerun-post-install core

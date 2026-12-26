@@ -83,8 +83,6 @@ export default class DeployHappySoupInstallPackaged extends SfCommand<void> {
       deployConfigFile: flags['deploy-config-file'],
       sourceBranchName: flags['source-branch-name'],
       ciJobToken: flags['ci-job-token'],
-      postInstallProgressFile: flags['post-install-progress-file'],
-      rerunPostInstall: flags['rerun-post-install'],
       testLevel: flags['test-level'],
       tests: flags.tests,
       vcsHost: flags['vcs-host'],

@@ -6,7 +6,7 @@ Install packaged dependencies into the target org for a happy-soup deployment.
 
 Installs the packaged dependencies declared in `sfdx-project.json` into the target org (`--target-org`, or your default org when omitted), which must already be authenticated. For every dependency that upgrades an already-installed package, records the previous/target version and origin commit information to the deploy progress file, for `notify happy-soup` to look up related stories from later.
 
-A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the deployment config to use it. This needs --source-branch-name or --deploy-config-file, and --ci-job-token to clone the repository. If a script fails, the stage stops, and a retry runs the script again before it installs anything else, as long as --post-install-progress-file was kept.
+A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package and before the next one. It runs on every deployment, also when the package is already installed, so it must be safe to repeat. Set `postInstall` to `true` on the package's entry in the deployment config to use it. This needs --source-branch-name or --deploy-config-file, and --ci-job-token to clone the repository. If a script fails, the stage stops, and a retry runs the script again before it installs the next package.
 
 # flags.install-type.summary
 
