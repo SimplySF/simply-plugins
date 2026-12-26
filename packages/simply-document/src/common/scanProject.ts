@@ -213,6 +213,45 @@ export class ProjectSourceError extends Error {
   }
 }
 
+/** The top-level metadata types a technical design document covers. */
+export const DOCUMENTED_TYPES = [
+  'ApexClass',
+  'ApexPage',
+  'ApexTrigger',
+  'ApprovalProcess',
+  'AuraDefinitionBundle',
+  'CustomApplication',
+  'CustomLabels',
+  'CustomMetadata',
+  'CustomObject',
+  'Dashboard',
+  'DigitalExperienceBundle',
+  'EmailTemplate',
+  'ExperienceBundle',
+  'FlexiPage',
+  'Flow',
+  'Group',
+  'Layout',
+  'LightningComponentBundle',
+  'PermissionSet',
+  'PermissionSetGroup',
+  'Queue',
+  'Report',
+  'SharingRules',
+  'StaticResource',
+] as const;
+
+/** One of `DOCUMENTED_TYPES`. */
+export type DocumentedType = (typeof DOCUMENTED_TYPES)[number];
+
+/** The parts of an object that the document covers. They count as `CustomObject` when choosing types. */
+export const OBJECT_CHILD_TYPES: ReadonlySet<string> = new Set([
+  'CustomField',
+  'FieldSet',
+  'RecordType',
+  'ValidationRule',
+]);
+
 /** Options for `scanProject`. */
 export type ScanProjectOptions = {
   /** Called with each component's name as it is processed. */
@@ -447,7 +486,9 @@ export async function scanProject(
   }
 
   for (const [key, value] of objectMap) {
-    const customObject: RawCustomObjectXml = value.customObject ?? { name: key, label: key };
+    const customObject: RawCustomObjectXml = value.customObject ?? { name: key };
+    // An object retrieved only as its customized parts has a file, but no label in it.
+    customObject.label ??= key;
 
     if (value.customFields ?? customObject.customFields) {
       customObject.customFields = [...(value.customFields ?? []), ...(customObject.customFields ?? [])]

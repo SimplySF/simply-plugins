@@ -3,7 +3,7 @@ title: 'Template data'
 description: 'The data, partials, and helpers available to a custom --template-file for sf simply document diff and generate.'
 ---
 
-Both commands render a built-in [Handlebars](https://handlebarsjs.com/) template by default. Pass `--template-file` to render your own template instead — it's compiled against the exact same Handlebars instance as the built-in template, so it can use any partial or helper the built-in template uses, and receives the exact same data.
+`diff` and `generate` both render a built-in [Handlebars](https://handlebarsjs.com/) template by default. Pass `--template-file` to render your own template instead — it's compiled against the exact same Handlebars instance as the built-in template, so it can use any partial or helper the built-in template uses, and receives the exact same data.
 
 A template file is just Handlebars source (typically saved with an `.hbs` extension, though the extension itself doesn't matter — the file is read as plain text). You control the entire output, so a custom template can produce HTML, Markdown, or any other text.
 
@@ -116,6 +116,8 @@ A field in `customFields` has this shape:
 | `miniDescription` | string? | Same convention as the object's `miniDescription`.                                                                                                                           |
 
 A `loud` helper is pre-registered and available to your template — it upper-cases a string, handy for rendering the `"true"`/`"false"` string fields above the way the built-in template does (`{{#if this.required}}{{loud this.required}}{{else}}FALSE{{/if}}`). It fails the render on a missing value, so guard an optional field with `{{#if}}` before passing it to `loud`. Note that `{{#if}}` is true for the string `"false"`, since any non-empty string is: test a `"true"`/`"false"` field by rendering it, not with `{{#if}}`.
+
+A `lineBreaks` helper turns each line break in a value into `<br />`, so a description of several lines stays that way in HTML: `{{lineBreaks this.miniDescription}}`. It escapes the value first, and writes nothing for a missing one. Use it only for HTML output.
 
 ```handlebars
 <h1>My Custom Technical Design Document</h1>

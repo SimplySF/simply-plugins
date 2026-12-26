@@ -1,6 +1,6 @@
 # 0082 — Generate documentation from an org
 
-**Status:** Accepted
+**Status:** Implemented; pending manual check against a real org
 **Package:** `packages/simply-document` (CLI); a small addition to `simply-document-core` in
 `simply-plugins-core` for `erd` wording
 **Date:** 2026-12-26
@@ -70,6 +70,8 @@ object and every installed package, so the org source needs rules:
 an org with its own namespace, the org's own components have one too. Components of unlocked packages
 (`installedEditable`) are included, because they are usually the team's own code.
 
+`erd` only draws fields, so there a standard object needs a custom field to count.
+
 For standard and managed objects, the retrieve names the child components (`Account.Region__c`), not
 the object. Naming `Account` would also return its customizable standard fields, which have no label or
 `referenceTo` in metadata and would render as rows such as `Lookup()`.
@@ -77,8 +79,9 @@ the object. Naming `Account` would also return its customizable standard fields,
 ### Output
 
 - The HTML and Markdown have the same structure as from source.
-- `--json` for both commands gains `source: { type: 'directory' | 'org', directory?, username?, orgId? }`
-  and `warnings` for anything the org didn't return. Existing keys don't change.
+- `--json` for both commands gains `source: { type: 'directory' | 'org', directory?, username?, orgId? }`.
+  Anything the org didn't return is in the `warnings` that `sf` adds to every `--json` output. Existing keys
+  don't change.
 - The spinner names the current step: listing, retrieving (batch N of M), scanning.
 - The default `erd` title is the org's alias, or its username when it has no alias.
 - `erd` wording that says "aren't in DX source" and "not in this project" changes for an org.
@@ -96,14 +99,17 @@ The command never changes the org. The temporary directory is removed on success
 
 ## How the retrieve works
 
-1. **List** with `ComponentSet.fromConnection`, limited to the types the document covers and filtered by
-   the rules above. This costs one call per type, per child type, and per report, dashboard and email
-   template folder.
+1. **List** with `listMetadata`, limited to the types the document covers, then apply the rules above.
+   `ComponentSet.fromConnection` does this too, but treats any failed call as "none of these": without the
+   right permission it would produce an empty document and no error. This costs one call per type,
+   per child type, and per report, dashboard and email template folder.
 2. **Batch.** Salesforce limits one retrieve to 10,000 files and about 39 MB zipped, and the source
    library doesn't split requests for us. Batches start at 5,000 components. One that hits the limit is
    halved and retried.
-3. **Retrieve** in source format to the temporary directory, with `suppressEvents` so that a project's
-   retrieve hooks don't run.
+3. **Retrieve** in metadata format to the temporary directory and convert it to source format there. A
+   source-format retrieve would be shorter, but it applies the `.forceignore` of whatever project the
+   command is run from, and would leave out components without saying so. It also runs that project's
+   retrieve hooks.
 4. **Scan** the directory with `scanProject`.
 
 `ExperienceBundle` and `DigitalExperienceBundle` are documented by name only, so their names come from
@@ -112,20 +118,20 @@ step 1 and their files, often the largest in an org, are never downloaded.
 Three things found by running `scanProject` on hand-written metadata-format files and on the same files
 converted to source format:
 
-- **Metadata format doesn't work.** It would save a conversion, but the scanner returns every object with
-  no fields, record types, validation rules or field sets, and no error.
+- **The scanner can't read metadata format.** Skipping the conversion would be simpler, but it returns
+  every object with no fields, record types, validation rules or field sets, and no error.
 - **The temporary directory needs a stub `sfdx-project.json`.** Without one, converting custom labels
   throws `InvalidProjectWorkspaceError`.
 - **An object with only child components has no label.** The scanner has to fall back to the API name.
 
-## Fix first: existing bugs in the scanner
+## Existing bugs in the scanner, fixed first
 
-These affect `--directory` today, and an org would make them more visible. They restore documented
-behavior, so they go in their own bug-fix PR before this work:
+These affected `--directory`, and an org would have made them more visible. They were fixed on their own in
+[#226](https://github.com/SimplySF/simply-plugins/pull/226):
 
-- Custom labels render as one blank row, however many there are.
-- Sharing rules render with no label, API name, access level or description.
-- Layout names show encoded characters (`Big %28x%29`), and are cut at a second hyphen.
+- Custom labels rendered as one blank row, however many there are.
+- Sharing rules rendered with no label, API name, access level or description.
+- Layout names showed encoded characters (`Big %28x%29`), and were cut at a second hyphen.
 
 ## Alternatives considered
 
@@ -148,13 +154,13 @@ behavior, so they go in their own bug-fix PR before this work:
 
 1. Bug-fix PR for the three scanner bugs.
 2. `generate`, in `simply-plugins`:
-   - `src/common/retrieveOrg.ts` (new): list, filter, batch, retrieve, clean up. The filter is a pure
+   - `src/common/scanOrg.ts` (new): list, filter, batch, retrieve, clean up. The filter is a pure
      function over the listed components.
    - `src/common/documentSource.ts` (new): choose the source from the flags, shared by both commands.
    - `scanProject.ts`: label fallback.
    - `generate.ts`, messages, README, command snapshot, docs site, and the same for `packages/simply`.
 3. `erd`: a minor release of `simply-document-core` adding an optional `source` to `ErdOptions` for the
-   wording, then `erd.ts` in `simply-plugins`.
+   wording (its design doc 0087), then `erd.ts` in `simply-plugins`.
 
 ## Testing
 
@@ -166,7 +172,7 @@ behavior, so they go in their own bug-fix PR before this work:
 - **Source choice:** each row of the table above, including `--directory` with a default org configured.
 - **Same output:** the existing fixture, returned by a stubbed retrieve, renders the same HTML as
   `--directory` on it.
-- **Real org, once by hand before release:** a scratch org with a managed package, an unlocked package,
+- **Real org, once by hand:** a scratch org with a managed package, an unlocked package,
   custom labels and Experience Cloud. This confirms what can't be checked offline: which built-in
   components Salesforce lists, `manageableState` on each type, and how the size limit error is reported.
 

@@ -58,15 +58,17 @@
   "dependencies": {
     "@oclif/core": "^4.11.2",
     "@salesforce/core": "^8.30.0",
+    "@salesforce/kit": "^3.2.6",
     "@salesforce/sf-plugins-core": "^12.2.16",
     "@salesforce/source-deploy-retrieve": "^12.37.2",
     "@salesforce/ts-types": "^2.0.12",
-    "@simplysf/simply-document-core": "^1.0.1"
+    "@simplysf/simply-document-core": "^1.1.0"
   },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^5.4.0",
     "@salesforce/plugin-command-reference": "^3.1.171",
     "@vitest/coverage-v8": "^4.1.12",
+    "jszip": "^3.10.1",
     "vitest": "^4.1.12"
   },
   "publishConfig": {

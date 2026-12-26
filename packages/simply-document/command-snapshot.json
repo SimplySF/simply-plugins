@@ -11,16 +11,38 @@
     "alias": [],
     "command": "simply:document:erd",
     "flagAliases": [],
-    "flagChars": ["d"],
-    "flags": ["directory", "flags-dir", "hub", "json", "max-objects", "output-file", "title"],
+    "flagChars": ["d", "o", "w"],
+    "flags": [
+      "api-version",
+      "directory",
+      "flags-dir",
+      "hub",
+      "json",
+      "max-objects",
+      "output-file",
+      "target-org",
+      "title",
+      "wait"
+    ],
     "plugin": "@simplysf/simply-document"
   },
   {
     "alias": [],
     "command": "simply:document:generate",
     "flagAliases": [],
-    "flagChars": ["d"],
-    "flags": ["directory", "flags-dir", "json", "output-file", "output-format", "template-file"],
+    "flagChars": ["d", "o", "w"],
+    "flags": [
+      "api-version",
+      "directory",
+      "flags-dir",
+      "json",
+      "metadata",
+      "output-file",
+      "output-format",
+      "target-org",
+      "template-file",
+      "wait"
+    ],
     "plugin": "@simplysf/simply-document"
   }
 ]

@@ -18,7 +18,14 @@ import fs from 'node:fs/promises';
 import { Messages } from '@salesforce/core';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { buildTechnicalDesignDocumentHtml } from '@simplysf/simply-document-core';
-import { scanProjectWithSpinner } from '../../../common/scanProject.js';
+import {
+  describeSource,
+  type DocumentSourceResult,
+  resolveSource,
+  scanSource,
+  sourceFlags,
+} from '../../../common/documentSource.js';
+import { DOCUMENTED_TYPES } from '../../../common/scanProject.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@simplysf/simply-document', 'simply.document.generate');
@@ -27,10 +34,11 @@ const messages = Messages.loadMessages('@simplysf/simply-document', 'simply.docu
 export type DocumentGenerateResult = {
   outputFile: string;
   componentCount: number;
+  source: DocumentSourceResult;
 };
 
 /**
- * Scans a Salesforce project directory for metadata and generates a Confluence-storage-format
+ * Scans a Salesforce project directory or an org for metadata and generates a Confluence-storage-format
  * technical design document covering the data model, security model, groups/queues/permissions,
  * solution inventory, and custom code inventory.
  */
@@ -41,12 +49,13 @@ export default class DocumentGenerate extends SfCommand<DocumentGenerateResult> 
 
   public static readonly flags = {
     ...SfCommand.baseFlags,
-    directory: Flags.directory({
-      summary: messages.getMessage('flags.directory.summary'),
-      char: 'd',
-      exists: true,
-      required: true,
-    }),
+    ...sourceFlags,
+    metadata: Flags.option({
+      summary: messages.getMessage('flags.metadata.summary'),
+      description: messages.getMessage('flags.metadata.description'),
+      options: DOCUMENTED_TYPES,
+      multiple: true,
+    })(),
     'output-file': Flags.string({
       summary: messages.getMessage('flags.output-file.summary'),
       required: true,
@@ -65,13 +74,14 @@ export default class DocumentGenerate extends SfCommand<DocumentGenerateResult> 
 
   /** @returns Where the generated document was written, and how many top-level metadata items it covers. */
   public async run(): Promise<DocumentGenerateResult> {
-    const { flags } = await this.parse(DocumentGenerate);
+    const { flags, metadata } = await this.parse(DocumentGenerate);
+    const source = resolveSource(flags, metadata.flags['target-org']?.setFromDefault === true);
 
     const customTemplateSource = flags['template-file']
       ? await fs.readFile(flags['template-file'], 'utf-8')
       : undefined;
 
-    const data = await scanProjectWithSpinner(this, flags.directory);
+    const data = await scanSource(this, source, flags.metadata);
 
     this.spinner.start(messages.getMessage('info.renderingDocument'));
 
@@ -93,6 +103,7 @@ export default class DocumentGenerate extends SfCommand<DocumentGenerateResult> 
     return {
       outputFile: flags['output-file'],
       componentCount,
+      source: describeSource(source),
     };
   }
 }
