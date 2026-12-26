@@ -1,6 +1,6 @@
 # 0082 — Generate documentation from an org
 
-**Status:** Draft
+**Status:** Accepted
 **Package:** `packages/simply-document` (CLI); a small addition to `simply-document-core` in
 `simply-plugins-core` for `erd` wording
 **Date:** 2026-12-26
@@ -138,7 +138,8 @@ behavior, so they go in their own bug-fix PR before this work:
 - **A new command, such as `document org generate`.** Same output and same flags as `generate`, apart
   from the source. Rejected.
 - **Include everything the org lists.** Hundreds of untouched standard objects and every managed package
-  bury the org's own work. Rejected as the default. See open questions.
+  bury the org's own work. Rejected. An opt-in such as
+  `--include-managed` can be added if someone needs it.
 - **Put the retrieve in `simply-document-core`.** That package depends only on `handlebars`, and the
   scanner the retrieve feeds lives in the plugin. If the MCP server needs both, move them together.
   Rejected for now.
@@ -171,8 +172,6 @@ behavior, so they go in their own bug-fix PR before this work:
 
 ## Open questions
 
-- **Managed packages.** Should there be an opt-in, such as `--include-managed`? Left out until someone
-  needs it.
 - **Standard relationships in `erd`.** Diagrams from source can't show links such as Contact → Account. An
   org can report them through describe calls, so `erd --target-org` could draw the full picture. Worth a
   follow-up once the basic version works.
