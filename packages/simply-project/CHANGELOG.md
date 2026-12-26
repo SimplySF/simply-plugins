@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.11.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-project@1.11.1...@simplysf/simply-project@1.11.2) (2026-12-26)
+
+### Bug Fixes
+
+- **deps:** raise minimum core versions for the shared git runner ([#225](https://github.com/SimplySF/simply-plugins/issues/225)) ([8e545a5](https://github.com/SimplySF/simply-plugins/commit/8e545a52e122ed2b118abddfdd9a9cff162090f5))
+
 ## [1.11.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-project@1.11.0...@simplysf/simply-project@1.11.1) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply-project

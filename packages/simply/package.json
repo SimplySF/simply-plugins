@@ -1,7 +1,7 @@
 {
   "name": "@simplysf/simply",
   "description": "Salesforce CLI Plugins created by @SimplySF",
-  "version": "8.0.2",
+  "version": "8.0.3",
   "author": "@ClayChipps",
   "homepage": "https://github.com/SimplySF/simply-plugins",
   "bugs": "https://github.com/SimplySF/simply-plugins/issues",
@@ -86,7 +86,7 @@
     "@simplysf/simply-flow": "workspace:^1.0.1",
     "@simplysf/simply-package": "workspace:^4.6.1",
     "@simplysf/simply-permissions": "workspace:^5.2.2",
-    "@simplysf/simply-project": "workspace:^1.11.1",
+    "@simplysf/simply-project": "workspace:^1.11.2",
     "@simplysf/simply-schema": "workspace:^1.0.1",
     "@simplysf/simply-settings": "workspace:^1.0.1",
     "@simplysf/simply-sobject": "workspace:^2.3.0",
