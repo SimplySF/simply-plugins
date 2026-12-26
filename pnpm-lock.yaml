@@ -357,8 +357,8 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-data-core':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^2.0.0
+        version: 2.1.0
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
@@ -3183,8 +3183,8 @@ packages:
     resolution: {integrity: sha512-crNjm9SLMTF2lEs3j0iKfGVnEUHtBUEOEC08A0+y0p0i7ayPzEON5ZeIVMogncdmb6re25ZnDZwX2P8zZQUIWg==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-data-core@1.0.1':
-    resolution: {integrity: sha512-aDfm3BxY5BSpin7Yz0XE8nf5AoaOFqqtZvHnhC4w/B9D1p+jd7/AXY6pxP6iT+ler3f36TqmGtdvtkqVbmYmiA==}
+  '@simplysf/simply-data-core@2.1.0':
+    resolution: {integrity: sha512-I37HbLKSbV9IywyiJRs40Vju1T9enexcq1NhR7PcW6J3NP62Iy6exXv1wsb3vlKu8g/9k7w+1q6mJmq6p8F/eg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-document-core@1.0.1':
@@ -11497,10 +11497,10 @@ snapshots:
       undici: 8.14.1
       zod: 4.6.7
 
-  '@simplysf/simply-data-core@1.0.1':
+  '@simplysf/simply-data-core@2.1.0':
     dependencies:
       '@salesforce/core': 8.32.6
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.16.0
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
 

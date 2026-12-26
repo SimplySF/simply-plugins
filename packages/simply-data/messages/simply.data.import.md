@@ -13,7 +13,12 @@ Works like "sf data import bulk", but you choose the API, and with it how the lo
 - A batch exceeds Salesforce's 10-minute processing limit: use --api bulk with a smaller --batch-size.
 - Nothing is failing: keep the default, --api bulk2. It makes the fewest requests.
 
-The CSV's header row names the fields by API name. Relationship columns such as Account.External_Id__c work on every API. Blank cells are ignored, so they can't clear a field.
+The CSV's header row names the fields by API name. Relationship columns such as Account.External_Id__c work on every API.
+
+How a cell clears a field depends on the API:
+
+- --api bulk or bulk2: #N/A clears the field. A blank cell leaves it alone.
+- --api rest: a blank cell is sent to Salesforce as an empty value, which can clear the field. #N/A is sent as text. To leave a field alone, remove its column from the file.
 
 Results go to two CSV files in --results-dir: the successes, with sf__Id and sf__Created added, and the failures, with sf__Error added. Fix the failures file and pass it back as --file to retry them. If any record fails, the command exits with code 1 after writing both files.
 
