@@ -14,6 +14,9 @@ Project is how an individual application gets assembled; Happy Soup is how that 
 A **project** repository holds the source for a single Salesforce application. It doesn't have to be packaged at all — `deploy project *` promotes whatever this one repo produces into a sandbox environment regardless — but Simply's preference, and what the `build` topic commands are built around, is a **2GP Unlocked Package**: compile it, push it to a scratch org, test it, and create a package version from it. Either way, the shape is deliberately narrow: one repository, one app, one target at a time.
 
 1. `deploy project install-packaged` installs the packaged dependencies declared in `sfdx-project.json`, then the project's own package — resolving the version to install from `--subscriber-package-version-id`, or by reading the `04t...` ID annotated on the git tag at `HEAD` if not given explicitly. **Skip this stage entirely** if the project isn't packaged; there's no package version for it to install.
+
+   `deploy project pre-install` can run `bin/preInstall.sh` before it, and `install-packaged` itself runs `bin/postInstall.sh` after the project's package. Neither needs a config entry. To run the post-install script of a dependency as well, add that dependency to `config/deploy.json` with [`postInstall`](/cicd/concepts/stage-scripts/#post-install-scripts).
+
 2. `deploy project deploy-unpackaged` **also exists** — a project pipeline isn't limited to installing a package as-is. Anything that has to ship as source rather than inside a package (org-specific config, metadata a package intentionally excludes, or the project's entire source if it isn't packaged at all) runs through `bin/unpackagedDeploy.sh`, same as happy-soup's equivalent stage.
 3. `deploy project run-apex-tests` runs against the (already-authenticated) target org directly and runs its Apex tests, since the tests live inside the installed package. An unpackaged project has no installed package to point this at — it runs its tests via `--test-level`/`--test-suite`/`--tests` on the `deploy-unpackaged` stage instead, the same way happy-soup does.
 
@@ -80,14 +83,15 @@ To open a dated release with its config and steps files, and to start staging br
 
 ## Picking the right one
 
-|                               | Project                                                         | Happy Soup                                                                               |
-| ----------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Repository holds              | One app's source — 2GP Unlocked Package preferred, not required | Its own `sfdx-project.json` + unpackaged org metadata                                    |
-| Scope per pipeline run        | One package + its dependencies, into one sandbox                | Multiple named applications, into one environment                                        |
-| Dependency install            | `install-packaged`, always runs                                 | `install-packaged`, always runs                                                          |
-| Unpackaged/destructive stages | Single implicit `local` deployment                              | Explicit `deployments[]` array, gated per stage per app                                  |
-| Config resolution             | Fixed path (`config/deploy.json`)                               | Derived from `--source-branch-name`, archived on merge                                   |
-| Apex tests                    | `run-apex-tests` against the installed package                  | Covered by `--test-level`/`--test-suite`/`--tests` on the deploy-unpackaged stage itself |
+|                          | Project                                                         | Happy Soup                                                                               |
+| ------------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Repository holds         | One app's source — 2GP Unlocked Package preferred, not required | Its own `sfdx-project.json` + unpackaged org metadata                                    |
+| Scope per pipeline run   | One package + its dependencies, into one sandbox                | Multiple named applications, into one environment                                        |
+| Dependency install       | `install-packaged`, always runs                                 | `install-packaged`, always runs                                                          |
+| Stages that run a script | Implicit `local` deployment, plus any in `deployments[]`        | Explicit `deployments[]` array, gated per stage per app                                  |
+| Post-install scripts     | The project's own, plus dependencies with `postInstall`         | Dependencies with `postInstall`                                                          |
+| Config resolution        | Fixed path (`config/deploy.json`)                               | Derived from `--source-branch-name`, archived on merge                                   |
+| Apex tests               | `run-apex-tests` against the installed package                  | Covered by `--test-level`/`--test-suite`/`--tests` on the deploy-unpackaged stage itself |
 
 If your org receives one app's metadata — packaged or not — from its own dedicated repo, you're doing `project`. If your org is one shared environment receiving unpackaged metadata from several application repos, you're doing `happy-soup`. Don't mix flags from one topic into the other — `deploy project *` commands reject `--source-branch-name` (it doesn't exist on them), and `deploy happy-soup *` commands have no concept of `--subscriber-package-version-id`.
 
