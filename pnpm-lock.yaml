@@ -736,8 +736,8 @@ importers:
         specifier: workspace:^1.4.2
         version: link:../simply-plugin-kit
       '@simplysf/simply-sobject-core':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^1.1.0
+        version: 1.1.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -3235,8 +3235,8 @@ packages:
     resolution: {integrity: sha512-SX87GCO+AVH/Y55/ydhmtnPTUVGZWW6cGY1KLXTJcCqIQgzw5ne+bMqv6h19MpfX+w61eR1tK0Xc6vYt3M0MuQ==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-sobject-core@1.0.1':
-    resolution: {integrity: sha512-H7N7PCkWPgTkotQoUkJlMG7+R1z8/mj6f9KGVcr5vtI9kR9xbQ0OnuF7WXy/OrH1gn8OBuoOdNqP4WAP0xocgA==}
+  '@simplysf/simply-sobject-core@1.1.0':
+    resolution: {integrity: sha512-Ivmm2x9e5MJdQxL2A/GY3im0/YlBhwP12ECmQNXfpFdfrwq8LDkEp4CEg3ZZF6kTjyi/w8pIPOqc/xBFChTmRw==}
     engines: {node: '>=22.0.0'}
 
   '@sindresorhus/base62@1.0.0':
@@ -11589,10 +11589,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@simplysf/simply-sobject-core@1.0.1':
+  '@simplysf/simply-sobject-core@1.1.0':
     dependencies:
       '@salesforce/core': 8.32.6
-      '@simplysf/simply-report': 1.0.10
+      '@simplysf/simply-report': 1.0.11
       zod: 4.6.7
 
   '@sindresorhus/base62@1.0.0': {}
