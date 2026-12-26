@@ -26,7 +26,7 @@ import PermissionsAnalyze from '../../../../src/commands/simply/permissions/anal
 
 vi.mock('@simplysf/simply-core', async () => {
   const actual = await vi.importActual<typeof import('@simplysf/simply-core')>('@simplysf/simply-core');
-  return { ...actual, queryRecords: vi.fn() };
+  return { ...actual, queryTyped: vi.fn() };
 });
 
 describe('simply permissions analyze', () => {
@@ -39,7 +39,7 @@ describe('simply permissions analyze', () => {
 
   afterEach(() => {
     $$.restore();
-    vi.mocked(simplyCore.queryRecords).mockReset();
+    vi.mocked(simplyCore.queryTyped).mockReset();
   });
 
   it('should error without a default target org', async () => {
@@ -79,27 +79,27 @@ describe('simply permissions analyze', () => {
       },
     );
 
-    vi.mocked(simplyCore.queryRecords).mockImplementation(async function* (_conn, soql): AsyncGenerator<
-      Record<string, string>
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* (_conn, soql): AsyncGenerator<
+      Record<string, unknown>
     > {
       if (soql.includes('FROM ObjectPermissions')) {
         yield {
           ParentId: '0PS000000000001',
           SobjectType: 'Account',
-          PermissionsRead: 'true',
-          PermissionsCreate: 'true',
-          PermissionsEdit: 'false',
-          PermissionsDelete: 'false',
-          PermissionsViewAllRecords: 'false',
-          PermissionsModifyAllRecords: 'false',
+          PermissionsRead: true,
+          PermissionsCreate: true,
+          PermissionsEdit: false,
+          PermissionsDelete: false,
+          PermissionsViewAllRecords: false,
+          PermissionsModifyAllRecords: false,
         };
       } else if (soql.includes('FROM FieldPermissions')) {
         yield {
           ParentId: '0PS000000000001',
           SobjectType: 'Account',
           Field: 'Account.Name',
-          PermissionsRead: 'true',
-          PermissionsEdit: 'false',
+          PermissionsRead: true,
+          PermissionsEdit: false,
         };
       } else if (soql.includes('FROM PermissionSetGroupComponent')) {
         yield { PermissionSetGroupId: '0PSG00000000001', PermissionSetId: '0PS000000000002' };
@@ -122,7 +122,7 @@ describe('simply permissions analyze', () => {
 
       // ObjectPermissions + FieldPermissions + PermissionSetGroupComponent, no PermissionSet/
       // PermissionSetGroup/Package2Member queries (those stay on autoFetchQuery).
-      expect(vi.mocked(simplyCore.queryRecords)).toHaveBeenCalledTimes(3);
+      expect(vi.mocked(simplyCore.queryTyped)).toHaveBeenCalledTimes(3);
     } finally {
       fs.rmSync(outputFile, { force: true });
     }

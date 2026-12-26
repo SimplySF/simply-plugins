@@ -18,7 +18,7 @@ import fs from 'node:fs/promises';
 import { Messages } from '@salesforce/core';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { requireConnection, targetOrgFlags } from '@simplysf/simply-plugin-kit';
-import { LOCAL_PACKAGE_LABEL, queryRecords, resolvePackageNamesBySubjectId } from '@simplysf/simply-core';
+import { LOCAL_PACKAGE_LABEL, queryTyped, resolvePackageNamesBySubjectId } from '@simplysf/simply-core';
 import {
   buildPermissionsReportHtml,
   FieldPermissionEntry,
@@ -53,20 +53,6 @@ type PermissionSetGroupRecord = {
 
 /** Maximum number of IDs per `WHERE Id IN (...)` chunk for the Tooling API `Package2Member` query. */
 const ID_CHUNK_SIZE = 100;
-
-/**
- * queryRecords() always yields string-valued records (matching Bulk API v2's CSV output, even
- * when it took the REST path), but ObjectPermissions/FieldPermissions carry boolean columns, so
- * cast the "true"/"false" strings back to real booleans.
- *
- * @param record - A raw, string-valued record yielded by `queryRecords()`.
- * @returns The record with `"true"`/`"false"` string values converted to real booleans.
- */
-function castBooleanStrings(record: Record<string, string>): Record<string, unknown> {
-  return Object.fromEntries(
-    Object.entries(record).map(([key, value]) => [key, value === 'true' ? true : value === 'false' ? false : value]),
-  );
-}
 
 /** Where the report was written, and how many permission sets/groups it covers. */
 export type PermissionsAnalyzeResult = {
@@ -163,7 +149,7 @@ export default class PermissionsAnalyze extends SfCommand<PermissionsAnalyzeResu
     const psIds = permissionSetsInScope.map((r) => r.Id);
 
     if (psIds.length > 0) {
-      // queryRecords() sizes each query itself (via SELECT COUNT()) and picks REST or Bulk API v2
+      // queryTyped() sizes each query itself (via SELECT COUNT()) and picks REST or Bulk API v2
       // accordingly, so there's no need to chunk the ID list here the way the Tooling API query
       // above still has to for REST's WHERE-clause length limits.
       const idsClause = psIds.map((id) => `'${id}'`).join(',');
@@ -172,27 +158,25 @@ export default class PermissionsAnalyze extends SfCommand<PermissionsAnalyzeResu
       // other — each independently decides REST vs. Bulk and neither depends on the other.
       await Promise.all([
         (async (): Promise<void> => {
-          for await (const record of queryRecords(
+          for await (const record of queryTyped<ObjectPermissionEntry & { ParentId: string }>(
             connection,
             `SELECT ParentId, SobjectType, PermissionsRead, PermissionsCreate, PermissionsEdit, PermissionsDelete, PermissionsViewAllRecords, PermissionsModifyAllRecords FROM ObjectPermissions WHERE ParentId IN (${idsClause})`,
           )) {
-            const r = castBooleanStrings(record) as ObjectPermissionEntry & { ParentId: string };
-            if (!objectPermissions.has(r.ParentId)) {
-              objectPermissions.set(r.ParentId, []);
+            if (!objectPermissions.has(record.ParentId)) {
+              objectPermissions.set(record.ParentId, []);
             }
-            objectPermissions.get(r.ParentId)?.push(r);
+            objectPermissions.get(record.ParentId)?.push(record);
           }
         })(),
         (async (): Promise<void> => {
-          for await (const record of queryRecords(
+          for await (const record of queryTyped<FieldPermissionEntry & { ParentId: string }>(
             connection,
             `SELECT ParentId, SobjectType, Field, PermissionsRead, PermissionsEdit FROM FieldPermissions WHERE ParentId IN (${idsClause})`,
           )) {
-            const r = castBooleanStrings(record) as FieldPermissionEntry & { ParentId: string };
-            if (!fieldPermissions.has(r.ParentId)) {
-              fieldPermissions.set(r.ParentId, []);
+            if (!fieldPermissions.has(record.ParentId)) {
+              fieldPermissions.set(record.ParentId, []);
             }
-            fieldPermissions.get(r.ParentId)?.push(r);
+            fieldPermissions.get(record.ParentId)?.push(record);
           }
         })(),
       ]);
@@ -206,7 +190,7 @@ export default class PermissionsAnalyze extends SfCommand<PermissionsAnalyzeResu
     if (psgIds.length > 0) {
       const idsClause = psgIds.map((id) => `'${id}'`).join(',');
 
-      for await (const record of queryRecords(
+      for await (const record of queryTyped<{ PermissionSetGroupId: string; PermissionSetId: string }>(
         connection,
         `SELECT PermissionSetGroupId, PermissionSetId FROM PermissionSetGroupComponent WHERE PermissionSetGroupId IN (${idsClause})`,
       )) {
