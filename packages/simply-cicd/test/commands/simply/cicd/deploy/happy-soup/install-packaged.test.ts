@@ -66,4 +66,28 @@ describe('deploy happy-soup install-packaged', () => {
 
     expect(deployHappySoup).toHaveBeenCalledWith(expect.objectContaining({ packagingDevhub: 'packaging-devhub' }));
   });
+
+  it('passes the post-install script flags through', async () => {
+    vi.mocked(deployHappySoup).mockResolvedValue(undefined);
+
+    await DeployHappySoupInstallPackaged.run([
+      '--ci-job-token',
+      'tok',
+      '--source-branch-name',
+      'release/uat',
+      '--target-org',
+      'my-org',
+      '--tests',
+      'MyTest',
+    ]);
+
+    expect(deployHappySoup).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ciJobToken: 'tok',
+        sourceBranchName: 'release/uat',
+        testLevel: 'RunLocalTests',
+        tests: 'MyTest',
+      }),
+    );
+  });
 });

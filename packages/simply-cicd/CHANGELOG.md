@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-cicd@1.0.1...@simplysf/simply-cicd@1.1.0) (2026-12-26)
+
+### Features
+
+- **simply-cicd:** add pre-install commands and post-install scripts ([#215](https://github.com/SimplySF/simply-plugins/issues/215)) ([8d26f1e](https://github.com/SimplySF/simply-plugins/commit/8d26f1eb05b3967d1628d2c8112d736fb3eae39e))
+
 ## [1.0.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-cicd@1.0.0...@simplysf/simply-cicd@1.0.1) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply-cicd

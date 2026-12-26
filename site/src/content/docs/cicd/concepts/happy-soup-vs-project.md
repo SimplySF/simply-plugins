@@ -14,6 +14,9 @@ Project is how an individual application gets assembled; Happy Soup is how that 
 A **project** repository holds the source for a single Salesforce application. It doesn't have to be packaged at all — `deploy project *` promotes whatever this one repo produces into a sandbox environment regardless — but Simply's preference, and what the `build` topic commands are built around, is a **2GP Unlocked Package**: compile it, push it to a scratch org, test it, and create a package version from it. Either way, the shape is deliberately narrow: one repository, one app, one target at a time.
 
 1. `deploy project install-packaged` installs the packaged dependencies declared in `sfdx-project.json`, then the project's own package — resolving the version to install from `--subscriber-package-version-id`, or by reading the `04t...` ID annotated on the git tag at `HEAD` if not given explicitly. **Skip this stage entirely** if the project isn't packaged; there's no package version for it to install.
+
+   `deploy project pre-install` can run `bin/preInstall.sh` before it, and `install-packaged` itself runs `bin/postInstall.sh` after the project's package. Neither needs a config entry. To run the post-install script of a dependency as well, add that dependency to `config/deploy.json` with [`postInstall`](/cicd/concepts/stage-scripts/#post-install-scripts).
+
 2. `deploy project deploy-unpackaged` **also exists** — a project pipeline isn't limited to installing a package as-is. Anything that has to ship as source rather than inside a package (org-specific config, metadata a package intentionally excludes, or the project's entire source if it isn't packaged at all) runs through `bin/unpackagedDeploy.sh`, same as happy-soup's equivalent stage.
 3. `deploy project run-apex-tests` runs against the (already-authenticated) target org directly and runs its Apex tests, since the tests live inside the installed package. An unpackaged project has no installed package to point this at — it runs its tests via `--test-level`/`--test-suite`/`--tests` on the `deploy-unpackaged` stage instead, the same way happy-soup does.
 
@@ -23,8 +26,8 @@ There's exactly one deploy config path per environment (`config/deploy.json` by 
 
 A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (declaring every packaged dependency to install) plus a source tree of org-specific metadata that isn't packaged anywhere. Where a project pipeline promotes one package, a happy-soup pipeline **deploys multiple applications' metadata into one Salesforce environment**.
 
-- Dependencies declared in `sfdx-project.json` are always installed by `deploy happy-soup install-packaged`; unlike the stages below, this one isn't configurable per deployment.
-- Everything else (`deploy-unpackaged`, `pre-destructive`, `post-destructive`, `post-deploy`) is driven by a **`deployments` array** in the deploy config file (`deploy.json` or a dated `deployment-configs/*.json` — see below), where each entry names one application and which stages it participates in:
+- Dependencies declared in `sfdx-project.json` are always installed by `deploy happy-soup install-packaged`; unlike the stages below, this one isn't configurable per deployment. A deployment can only add a [post-install script](/cicd/concepts/stage-scripts/#post-install-scripts) to its own package, with `postInstall`.
+- Everything else (`deploy-unpackaged`, `pre-destructive`, `pre-install`, `post-destructive`, `post-deploy`) is driven by a **`deployments` array** in the deploy config file (`deploy.json` or a dated `deployment-configs/*.json` — see below), where each entry names one application and which stages it participates in:
 
   ```json
   {
@@ -35,6 +38,8 @@ A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (d
         "ref": "main",
         "unpackagedDeploy": true,
         "preDestructive": true,
+        "preInstall": true,
+        "postInstall": true,
         "postDestructive": true,
         "postDeploy": true
       },
@@ -47,9 +52,9 @@ A **happy-soup** repository is standalone: it has its own `sfdx-project.json` (d
   }
   ```
 
-  `slug` is the VCS project path `simply-cicd` clones fresh for that deployment (skipped for the reserved name `local`, which always means "this repo, already checked out" — the same mechanism a project pipeline uses internally for its one implicit deployment). `ref` pins a branch or tag to check out; if omitted, `simply-cicd` first tries to deduce a version tag from this deployment's own dependency entry in `sfdx-project.json` (a `"<name>@<version>"` dependency resolves to git tag `v<version>`), falling back to the repo's default branch only if that lookup finds nothing. Each of the four boolean stage flags controls **only** whether that named deployment participates in that specific stage — `reporting-app` above only ever runs its unpackaged deploy, never pre/post-destructive or post-deploy.
+  `slug` is the VCS project path `simply-cicd` clones fresh for that deployment (skipped for the reserved name `local`, which always means "this repo, already checked out" — the same mechanism a project pipeline uses internally for its one implicit deployment). `ref` pins a branch or tag to check out; if omitted, `simply-cicd` first tries to deduce a version tag from this deployment's own dependency entry in `sfdx-project.json` (a `"<name>@<version>"` dependency resolves to git tag `v<version>`), falling back to the repo's default branch only if that lookup finds nothing. Each of the boolean stage flags controls **only** whether that named deployment participates in that specific stage — `reporting-app` above only ever runs its unpackaged deploy, never any of the others.
 
-- An optional **`deploy-rules.json`** enforces minimums on top of that. Each entry in its `rules` array matches a `deployments[]` entry by `deploymentName` or `deploymentSlug` (at least one is required) and lists `requireStages` — the stage flags (`unpackagedDeploy`, `preDestructive`, `postDestructive`, `postDeploy`) that matched deployment must set to `true`:
+- An optional **`deploy-rules.json`** enforces minimums on top of that. Each entry in its `rules` array matches a `deployments[]` entry by `deploymentName` or `deploymentSlug` (at least one is required) and lists `requireStages` — the stage flags (`unpackagedDeploy`, `preDestructive`, `preInstall`, `postInstall`, `postDestructive`, `postDeploy`) that matched deployment must set to `true`:
 
   ```json
   {
@@ -78,14 +83,15 @@ To open a dated release with its config and steps files, and to start staging br
 
 ## Picking the right one
 
-|                               | Project                                                         | Happy Soup                                                                               |
-| ----------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Repository holds              | One app's source — 2GP Unlocked Package preferred, not required | Its own `sfdx-project.json` + unpackaged org metadata                                    |
-| Scope per pipeline run        | One package + its dependencies, into one sandbox                | Multiple named applications, into one environment                                        |
-| Dependency install            | `install-packaged`, always runs                                 | `install-packaged`, always runs                                                          |
-| Unpackaged/destructive stages | Single implicit `local` deployment                              | Explicit `deployments[]` array, gated per stage per app                                  |
-| Config resolution             | Fixed path (`config/deploy.json`)                               | Derived from `--source-branch-name`, archived on merge                                   |
-| Apex tests                    | `run-apex-tests` against the installed package                  | Covered by `--test-level`/`--test-suite`/`--tests` on the deploy-unpackaged stage itself |
+|                          | Project                                                         | Happy Soup                                                                               |
+| ------------------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Repository holds         | One app's source — 2GP Unlocked Package preferred, not required | Its own `sfdx-project.json` + unpackaged org metadata                                    |
+| Scope per pipeline run   | One package + its dependencies, into one sandbox                | Multiple named applications, into one environment                                        |
+| Dependency install       | `install-packaged`, always runs                                 | `install-packaged`, always runs                                                          |
+| Stages that run a script | Implicit `local` deployment, plus any in `deployments[]`        | Explicit `deployments[]` array, gated per stage per app                                  |
+| Post-install scripts     | The project's own, plus dependencies with `postInstall`         | Dependencies with `postInstall`                                                          |
+| Config resolution        | Fixed path (`config/deploy.json`)                               | Derived from `--source-branch-name`, archived on merge                                   |
+| Apex tests               | `run-apex-tests` against the installed package                  | Covered by `--test-level`/`--test-suite`/`--tests` on the deploy-unpackaged stage itself |
 
 If your org receives one app's metadata — packaged or not — from its own dedicated repo, you're doing `project`. If your org is one shared environment receiving unpackaged metadata from several application repos, you're doing `happy-soup`. Don't mix flags from one topic into the other — `deploy project *` commands reject `--source-branch-name` (it doesn't exist on them), and `deploy happy-soup *` commands have no concept of `--subscriber-package-version-id`.
 
