@@ -51,6 +51,22 @@ Path to the deployment progress file.
 
 Path to the deployment rules file.
 
+# flags.post-install-progress-file.summary
+
+Path to the file that records post-install scripts that haven't finished.
+
+# flags.post-install-progress-file.description
+
+When a post-install script fails, a retry runs it again only if it can read this file. In CI, keep it in a cache that is saved even when the job fails.
+
+# flags.rerun-post-install.summary
+
+Run this deployment's post-install script even if its package is already installed. Can be repeated.
+
+# flags.rerun-post-install.description
+
+Use it when a script failed and its progress file was lost. The name is the deployment's `name` in the deployment config, or `local` for a project's own package. A blank value is ignored.
+
 # flags.ci-job-token.summary
 
 The CI job token used to authenticate read-only repository clones.

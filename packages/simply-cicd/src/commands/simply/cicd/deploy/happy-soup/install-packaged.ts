@@ -22,8 +22,10 @@ import {
   deployProgressFileFlag,
   deployRulesFileFlag,
   orgAuthFlags,
+  postInstallFlags,
   vcsFlags,
 } from '../../../../../common/deploy/flags.js';
+import { happySoupStageFlags } from '../../../../../common/deploy/stageCommand.js';
 import { targetDevHubFlagOptions } from '../../../../../common/orgFlags.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
@@ -42,6 +44,14 @@ export default class DeployHappySoupInstallPackaged extends SfCommand<void> {
     ...debugFlag,
     ...deployProgressFileFlag,
     ...deployRulesFileFlag,
+    'deploy-config-file': happySoupStageFlags['deploy-config-file'],
+    'source-branch-name': happySoupStageFlags['source-branch-name'],
+    ...postInstallFlags,
+    // Optional, unlike on the other stages: only post-install scripts clone anything.
+    'ci-job-token': Flags.string({
+      summary: messages.getMessage('flags.ci-job-token.summary'),
+      env: 'SIMPLY_CICD_CI_JOB_TOKEN',
+    }),
     'install-type': Flags.custom<'All' | 'Delta' | 'Upgrade'>({ options: ['All', 'Delta', 'Upgrade'] })({
       summary: messages.getMessage('flags.install-type.summary'),
       default: 'Upgrade',
@@ -70,6 +80,13 @@ export default class DeployHappySoupInstallPackaged extends SfCommand<void> {
       deployRulesFile: flags['deploy-rules-file'],
       installType: flags['install-type'],
       upgradeType: flags['upgrade-type'],
+      deployConfigFile: flags['deploy-config-file'],
+      sourceBranchName: flags['source-branch-name'],
+      ciJobToken: flags['ci-job-token'],
+      postInstallProgressFile: flags['post-install-progress-file'],
+      rerunPostInstall: flags['rerun-post-install'],
+      testLevel: flags['test-level'],
+      tests: flags.tests,
       vcsHost: flags['vcs-host'],
       vcsProvider: flags['vcs-provider'],
       packagingDevhub: flags['target-dev-hub'],

@@ -33,7 +33,7 @@ const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.dep
 /**
  * Flags for a "project" deployment stage command.
  *
- * Every one of `deploy-unpackaged`, `post-deploy`, `post-destructive` and `pre-destructive`
+ * Every one of `deploy-unpackaged`, `post-deploy`, `post-destructive`, `pre-destructive` and `pre-package`
  * declares exactly this set — they differ only in which stage name they pass through.
  */
 export const projectStageFlags = {
@@ -55,7 +55,7 @@ export const projectStageFlags = {
 /**
  * Flags for a "happy-soup" deployment stage command.
  *
- * The same four stages as {@link projectStageFlags}, plus `--source-branch-name` — and its
+ * The same stages as {@link projectStageFlags}, plus `--source-branch-name` — and its
  * `--deploy-config-file` has no default, because happy-soup derives one from the branch when it
  * isn't given.
  */

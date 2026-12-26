@@ -54,7 +54,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup deploy-unpackaged --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deploy-unpackaged.js)_
 
 ## `sf simply cicd deploy happy-soup deployment-close-out`
 
@@ -108,7 +108,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup deployment-close-out --ci-commit-ref-name main --ci-pipeline-id 123 --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --deploy-release-date 2026-01-15
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/deployment-close-out.js)_
 
 ## `sf simply cicd deploy happy-soup install-packaged`
 
@@ -117,30 +117,49 @@ Install packaged dependencies into the target org for a happy-soup deployment.
 ```
 USAGE
   $ sf simply cicd deploy happy-soup install-packaged [--json] [--flags-dir <value>] [-o <value>] [--vcs-host <value>] [--vcs-provider
-    github|gitlab] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--install-type
-    All|Delta|Upgrade] [--upgrade-type DeprecateOnly|Mixed|Delete] [-v <value>]
+    github|gitlab] [--debug] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--deploy-config-file
+    <value>] [--source-branch-name <value>] [--post-install-progress-file <value>] [--rerun-post-install <value>...]
+    [--test-level <value>] [--tests <value>] [--ci-job-token <value>] [--install-type All|Delta|Upgrade] [--upgrade-type
+    DeprecateOnly|Mixed|Delete] [-v <value>]
 
 FLAGS
-  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
-                                      already be authenticated. Defaults to your default org.
-  -v, --target-dev-hub=<value>        [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used to look up
-                                      package version information for upgraded packages. Must already be authenticated.
-                                      Omitted entirely (with a warning) when not provided, skipping origin lookup for
-                                      upgraded packages.
-      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
-      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
-                                      deployment progress file.
-      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
-                                      the deployment rules file.
-      --install-type=<option>         [default: Upgrade] The type of dependency installation to perform.
-                                      <options: All|Delta|Upgrade>
-      --upgrade-type=<option>         [default: Mixed] Upgrade type for the dependency installs; available only for
-                                      unlocked packages.
-                                      <options: DeprecateOnly|Mixed|Delete>
-      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
-      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
-                                      platform to talk to.
-                                      <options: github|gitlab>
+  -o, --target-org=<value>                  [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to.
+                                            Must already be authenticated. Defaults to your default org.
+  -v, --target-dev-hub=<value>              [env: SIMPLY_CICD_TARGET_DEV_HUB] Alias or username of the Dev Hub used to
+                                            look up package version information for upgraded packages. Must already be
+                                            authenticated. Omitted entirely (with a warning) when not provided, skipping
+                                            origin lookup for upgraded packages.
+      --ci-job-token=<value>                [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to clone the
+                                            repositories of packages with a post-install script. Only required when
+                                            there are any to run.
+      --debug                               [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>          [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration
+                                            file. If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>        [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path
+                                            to the deployment progress file.
+      --deploy-rules-file=<value>           [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path
+                                            to the deployment rules file.
+      --install-type=<option>               [default: Upgrade] The type of dependency installation to perform.
+                                            <options: All|Delta|Upgrade>
+      --post-install-progress-file=<value>  [default: POST_INSTALL_PROGRESS.json, env:
+                                            SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE] Path to the file that records
+                                            post-install scripts that haven't finished.
+      --rerun-post-install=<value>...       Run this deployment's post-install script even if its package is already
+                                            installed. Can be repeated.
+      --source-branch-name=<value>          [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the
+                                            deployment, used to derive the deployment config file path if
+                                            --deploy-config-file is not provided.
+      --test-level=<value>                  [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to
+                                            run.
+      --tests=<value>                       [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --upgrade-type=<option>               [default: Mixed] Upgrade type for the dependency installs; available only
+                                            for unlocked packages.
+                                            <options: DeprecateOnly|Mixed|Delete>
+      --vcs-host=<value>                    [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g.
+                                            gitlab.com).
+      --vcs-provider=<option>               [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                            platform to talk to.
+                                            <options: github|gitlab>
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -154,10 +173,33 @@ DESCRIPTION
   already-installed package, records the previous/target version and origin commit information to the deploy progress
   file, for `notify happy-soup` to look up related stories from later.
 
+  A package's post-install script, `bin/postInstall.sh` in its own repository, runs right after the package is freshly
+  installed or upgraded, before the next package installs. Set `postInstall` to `true` on the package's entry in the
+  deployment config to use it. This needs --source-branch-name or --deploy-config-file, and --ci-job-token to clone the
+  repository. If a script fails, the stage stops, and a retry runs the script again before it installs anything else, as
+  long as --post-install-progress-file was kept.
+
 EXAMPLES
   $ sf simply cicd deploy happy-soup install-packaged --target-org my-org
 
+  Run post-install scripts for the packages that release/2026-10-19's deployment config names:
+
+    $ sf simply cicd deploy happy-soup install-packaged --target-org my-org --source-branch-name release/2026-10-19 \
+      --ci-job-token $CI_JOB_TOKEN
+
 FLAG DESCRIPTIONS
+  --post-install-progress-file=<value>  Path to the file that records post-install scripts that haven't finished.
+
+    When a post-install script fails, a retry runs it again only if it can read this file. In CI, keep it in a cache
+    that is saved even when the job fails.
+
+  --rerun-post-install=<value>...
+
+    Run this deployment's post-install script even if its package is already installed. Can be repeated.
+
+    Use it when a script failed and its progress file was lost. The name is the deployment's `name` in the deployment
+    config, or `local` for a project's own package. A blank value is ignored.
+
   --upgrade-type=DeprecateOnly|Mixed|Delete
 
     Upgrade type for the dependency installs; available only for unlocked packages.
@@ -169,7 +211,7 @@ FLAG DESCRIPTIONS
     prompt in a pipeline, it is auto-approved.
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/install-packaged.js)_
 
 ## `sf simply cicd deploy happy-soup merge-release`
 
@@ -250,7 +292,7 @@ EXAMPLES
       $CI_COMMIT_SHA --ci-project-path group/project --project-access-token $PROJECT_ACCESS_TOKEN --dry-run
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/merge-release.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/merge-release.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/merge-release.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/merge-release.js)_
 
 ## `sf simply cicd deploy happy-soup post-deploy`
 
@@ -303,7 +345,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup post-deploy --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-deploy.js)_
 
 ## `sf simply cicd deploy happy-soup post-destructive`
 
@@ -356,7 +398,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup post-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/post-destructive.js)_
 
 ## `sf simply cicd deploy happy-soup pre-destructive`
 
@@ -409,7 +451,64 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup pre-destructive --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js)_
+
+## `sf simply cicd deploy happy-soup pre-package`
+
+Run the pre-package stage of a happy-soup deployment.
+
+```
+USAGE
+  $ sf simply cicd deploy happy-soup pre-package --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
+    [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
+    <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
+    [--vcs-provider github|gitlab]
+
+FLAGS
+  -o, --target-org=<value>            [env: SIMPLY_CICD_TARGET_ORG] Alias or username of the org to deploy to. Must
+                                      already be authenticated. Defaults to your default org.
+      --ci-job-token=<value>          (required) [env: SIMPLY_CICD_CI_JOB_TOKEN] The CI job token used to authenticate
+                                      read-only repository clones.
+      --debug                         [env: SIMPLY_CICD_DEBUG] Enable verbose debug logging.
+      --deploy-config-file=<value>    [env: SIMPLY_CICD_DEPLOY_CONFIG_FILE] Path to the deployment configuration file.
+                                      If not provided, derived from --source-branch-name.
+      --deploy-progress-file=<value>  [default: DEPLOY_PROGRESS.json, env: SIMPLY_CICD_DEPLOY_PROGRESS_FILE] Path to the
+                                      deployment progress file.
+      --deploy-rules-file=<value>     [default: config/deploy-rules.json, env: SIMPLY_CICD_DEPLOY_RULES_FILE] Path to
+                                      the deployment rules file.
+      --source-branch-name=<value>    [env: SIMPLY_CICD_SOURCE_BRANCH_NAME] The source branch name for the deployment,
+                                      used to derive the deployment config file path if --deploy-config-file is not
+                                      provided.
+      --start-from=<value>            Start (or resume) the deployment from a specific job name, overriding the progress
+                                      file.
+      --test-level=<value>            [default: RunLocalTests, env: SIMPLY_CICD_TEST_LEVEL] The Apex test level to run.
+      --test-suite=<value>            [env: SIMPLY_CICD_TEST_SUITE] The Apex test suite to run. If specified, overrides
+                                      --test-level.
+      --tests=<value>                 [env: SIMPLY_CICD_TESTS] Specific Apex tests to run.
+      --vcs-host=<value>              [env: SIMPLY_CICD_VCS_HOST] The source-control host to talk to (e.g. gitlab.com).
+      --vcs-provider=<option>         [default: gitlab, env: SIMPLY_CICD_VCS_PROVIDER] The source-control-hosting
+                                      platform to talk to.
+                                      <options: github|gitlab>
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Run the pre-package stage of a happy-soup deployment.
+
+  Runs the `bin/prePackage.sh` script (if present) for each configured deployment that participates in this stage,
+  cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
+
+  Run it between `pre-destructive` and `install-packaged`, for work that has to happen before packages install:
+  deploying metadata a package needs, or releasing components from the package that owns them (`simply package component
+  remove`) so that another package can take them over.
+
+EXAMPLES
+  $ sf simply cicd deploy happy-soup pre-package --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
+```
+
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-package.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-package.js)_
 
 ## `sf simply cicd deploy happy-soup tag-deployment`
 
@@ -463,7 +562,7 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup tag-deployment --target-org my-org --ci-pipeline-id 123 --ci-pipeline-url https://gitlab.example.com/group/project/-/pipelines/123 --ci-project-path group/project --ci-merge-request-iid 45 --ci-merge-request-project-url https://gitlab.example.com/group/project --project-access-token $PROJECT_ACCESS_TOKEN
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/tag-deployment.js)_
 
 ## `sf simply cicd deploy happy-soup validate`
 
@@ -504,4 +603,4 @@ EXAMPLES
   $ sf simply cicd deploy happy-soup validate --deploy-config-file deployment-configs/uat.json --deploy-rules-file config/deploy-rules.json
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/validate.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/validate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/validate.js)_

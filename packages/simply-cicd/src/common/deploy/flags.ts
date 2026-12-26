@@ -92,6 +92,23 @@ export const deployRulesFileFlag = {
   }),
 };
 
+/** Flags for the post-install scripts that `install-packaged` runs after each package it installs. */
+export const postInstallFlags = {
+  'post-install-progress-file': Flags.string({
+    summary: messages.getMessage('flags.post-install-progress-file.summary'),
+    description: messages.getMessage('flags.post-install-progress-file.description'),
+    default: 'POST_INSTALL_PROGRESS.json',
+    env: 'SIMPLY_CICD_POST_INSTALL_PROGRESS_FILE',
+  }),
+  'rerun-post-install': Flags.string({
+    summary: messages.getMessage('flags.rerun-post-install.summary'),
+    description: messages.getMessage('flags.rerun-post-install.description'),
+    multiple: true,
+  }),
+  'test-level': testFlags['test-level'],
+  tests: testFlags.tests,
+};
+
 export const ciJobTokenFlag = {
   'ci-job-token': Flags.string({
     summary: messages.getMessage('flags.ci-job-token.summary'),
