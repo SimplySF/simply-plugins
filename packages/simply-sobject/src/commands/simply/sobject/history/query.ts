@@ -22,7 +22,7 @@ import { requireConnection, targetOrgFlags } from '@simplysf/simply-plugin-kit';
 import {
   ensureDirectory,
   parseJsonConfig,
-  queryRecords,
+  queryTyped,
   timestampForFileName,
   writeRecordsToCsvFile,
   type JsonConfigResult,
@@ -82,7 +82,8 @@ function resolveFilterConfig(filterInput: string): FilterConfig {
  * portion was already enforced by the query itself), and map surviving records to the flat
  * column shape written to the CSV.
  *
- * @param records - The raw history records, as yielded by `queryRecords()`.
+ * @param records - The raw history records, as yielded by `queryTyped()`. `OldValue` and `NewValue`
+ * have no fixed type, so each can be text, a number, or a boolean.
  * @param filterConfig - The filter tree to apply, if any.
  * @param parentFieldName - The history object's parent lookup field, to read into `ParentId`.
  * @param soqlFilterableFields - Fields already enforced by the SOQL WHERE clause; passed through
@@ -92,12 +93,12 @@ function resolveFilterConfig(filterInput: string): FilterConfig {
  * @yields Records shaped to match {@link CSV_COLUMNS} that satisfy `filterConfig`.
  */
 async function* filterAndMapHistoryRecords(
-  records: AsyncGenerator<Record<string, string>>,
+  records: AsyncGenerator<Record<string, unknown>>,
   filterConfig: FilterConfig | undefined,
   parentFieldName: string,
   soqlFilterableFields: ReadonlySet<string>,
   onRecordQueried: () => void,
-): AsyncGenerator<Record<string, string>> {
+): AsyncGenerator<Record<string, unknown>> {
   for await (const record of records) {
     onRecordQueried();
 
@@ -106,13 +107,13 @@ async function* filterAndMapHistoryRecords(
     }
 
     yield {
-      Id: record.Id ?? '',
-      ParentId: record[parentFieldName] ?? '',
-      Field: record.Field ?? '',
-      OldValue: record.OldValue ?? '',
-      NewValue: record.NewValue ?? '',
-      CreatedById: record.CreatedById ?? '',
-      CreatedDate: record.CreatedDate ?? '',
+      Id: record.Id,
+      ParentId: record[parentFieldName],
+      Field: record.Field,
+      OldValue: record.OldValue,
+      NewValue: record.NewValue,
+      CreatedById: record.CreatedById,
+      CreatedDate: record.CreatedDate,
     };
   }
 }
@@ -179,7 +180,7 @@ export default class SObjectHistoryQuery extends SfCommand<SObjectHistoryQueryRe
     let totalQueried = 0;
     const { recordCount: totalWritten } = await writeRecordsToCsvFile(
       filterAndMapHistoryRecords(
-        queryRecords(targetOrgConnection, soql),
+        queryTyped(targetOrgConnection, soql),
         filterConfig,
         parentFieldName,
         soqlFilterableFields,

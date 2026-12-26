@@ -26,7 +26,7 @@ import SObjectHistoryQuery from '../../../../../src/commands/simply/sobject/hist
 
 vi.mock('@simplysf/simply-core', async () => {
   const actual = await vi.importActual<typeof import('@simplysf/simply-core')>('@simplysf/simply-core');
-  return { ...actual, queryRecords: vi.fn() };
+  return { ...actual, queryTyped: vi.fn() };
 });
 
 describe('simply sobject history query', () => {
@@ -39,7 +39,7 @@ describe('simply sobject history query', () => {
 
   afterEach(() => {
     $$.restore();
-    vi.mocked(simplyCore.queryRecords).mockReset();
+    vi.mocked(simplyCore.queryTyped).mockReset();
   });
 
   it('should error without required --object flag', async () => {
@@ -88,7 +88,7 @@ describe('simply sobject history query', () => {
   });
 
   it('should query without filters and write every record to CSV', async () => {
-    vi.mocked(simplyCore.queryRecords).mockImplementation(async function* () {
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* () {
       yield {
         Id: 'h001',
         AccountId: '001xx0000000001',
@@ -121,7 +121,7 @@ describe('simply sobject history query', () => {
           'h001,001xx0000000001,Name,Old Co,New Co,005xx0000000001,2026-01-15T10:00:00.000Z\n',
       );
 
-      const [, soqlArg] = vi.mocked(simplyCore.queryRecords).mock.calls[0];
+      const [, soqlArg] = vi.mocked(simplyCore.queryTyped).mock.calls[0];
       expect(soqlArg).to.equal(
         'SELECT CreatedById, CreatedDate, Field, Id, NewValue, OldValue, AccountId FROM AccountHistory ORDER BY CreatedDate DESC',
       );
@@ -131,7 +131,7 @@ describe('simply sobject history query', () => {
   });
 
   it('should push SOQL-filterable conditions into the WHERE clause and apply the rest client-side', async () => {
-    vi.mocked(simplyCore.queryRecords).mockImplementation(async function* () {
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* () {
       yield {
         Id: 'h001',
         AccountId: '001xx0000000001',
@@ -179,10 +179,35 @@ describe('simply sobject history query', () => {
       expect(csv).to.include('h001');
       expect(csv).not.to.include('h002');
 
-      const [, soqlArg] = vi.mocked(simplyCore.queryRecords).mock.calls[0];
+      const [, soqlArg] = vi.mocked(simplyCore.queryTyped).mock.calls[0];
       // NewValue isn't SOQL-filterable, so the WHERE clause must contain only the Field
       // condition — nothing appended for the NewValue condition (it's applied client-side).
       expect(soqlArg).to.include("WHERE Field = 'Status__c' ORDER BY");
+    } finally {
+      fs.rmSync(outputDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should filter and write numbers, checkboxes, and empty values', async () => {
+    const base = { AccountId: '001', CreatedDate: '2026-01-15T10:00:00.000Z', CreatedById: '005', Field: 'X__c' };
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* () {
+      yield { ...base, Id: 'h001', OldValue: null, NewValue: 100 };
+      yield { ...base, Id: 'h002', OldValue: false, NewValue: '100.0' };
+      yield { ...base, Id: 'h003', OldValue: 100, NewValue: 5 };
+    });
+
+    const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-sobject-history-query-'));
+
+    try {
+      const filters = JSON.stringify({ logic: 'AND', filters: [{ field: 'NewValue', operator: 'IN', value: [100] }] });
+      const args = ['--target-org', testOrg.username, '--object', 'Account', '--output-dir', outputDir];
+      const result = await SObjectHistoryQuery.run([...args, '--filters', filters]);
+
+      expect(fs.readFileSync(result.path, 'utf-8')).to.equal(
+        'Id,ParentId,Field,OldValue,NewValue,CreatedById,CreatedDate\n' +
+          'h001,001,X__c,,100,005,2026-01-15T10:00:00.000Z\n' +
+          'h002,001,X__c,false,100.0,005,2026-01-15T10:00:00.000Z\n',
+      );
     } finally {
       fs.rmSync(outputDir, { recursive: true, force: true });
     }
