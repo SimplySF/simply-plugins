@@ -120,6 +120,28 @@ async function getMetadataFromComponent(
 }
 
 /**
+ * Split a layout's full name into its object and its own name. Layout file names are percent-encoded
+ * (`Account-Sales %28EMEA%29 Layout`), and only the first hyphen separates the two parts.
+ *
+ * @param fullName - The layout's full name, as the source file spells it.
+ * @returns The object API name, and the decoded layout name.
+ */
+function parseLayoutName(fullName: string): { objectName: string; nameOnly?: string } {
+  const separator = fullName.indexOf('-');
+  if (separator === -1) {
+    return { objectName: fullName };
+  }
+  const encoded = fullName.slice(separator + 1);
+  let nameOnly = encoded;
+  try {
+    nameOnly = decodeURIComponent(encoded);
+  } catch {
+    // A literal `%` that isn't an escape: show the name as it is.
+  }
+  return { objectName: fullName.slice(0, separator), nameOnly };
+}
+
+/**
  * Extract the free-form "description" portion of a field description that follows this org's
  * `description: ... usage notes: ...` convention, falling back to the raw description otherwise.
  *
@@ -270,9 +292,7 @@ export async function scanProject(
       objectMap.set(objectName, objectFromMap);
     } else if (component.type.name === 'Layout') {
       const pageLayout = await getMetadataFromComponent(component, 'Layout');
-      const nameParts = component.name.split('-');
-      const objectName = nameParts.at(0) ?? '';
-      const nameOnly = nameParts.at(1);
+      const { objectName, nameOnly } = parseLayoutName(component.name);
       const objectFromMap = objectMap.get(objectName) ?? {};
       objectFromMap.layouts = [...(objectFromMap.layouts ?? []), { ...pageLayout, nameOnly }];
       objectMap.set(objectName, objectFromMap);
@@ -327,7 +347,9 @@ export async function scanProject(
       objectFromMap.customObject = customObject;
       objectMap.set(component.name, objectFromMap);
     } else if (component.type.name === 'CustomLabels') {
-      customLabels.push((await getMetadataFromComponent(component, 'CustomLabels')) as unknown as CustomLabelItem);
+      // One file holds every label, so each `<labels>` element is an item of its own.
+      const labelsXml = await component.parseXml<{ CustomLabels?: { labels?: CustomLabelItem | CustomLabelItem[] } }>();
+      customLabels.push(...[labelsXml.CustomLabels?.labels ?? []].flat());
     } else if (component.type.name === 'Dashboard') {
       const dashboard = (await getMetadataFromComponent(component, 'Dashboard')) as unknown as DashboardItem & {
         title?: string;
@@ -407,10 +429,9 @@ export async function scanProject(
       reports.push(report);
     } else if (component.type.name === 'SharingRules') {
       for (const child of component.getChildren()) {
-        const sharingRule = (await getMetadataFromComponent(child, child.type.name)) as unknown as SharingRuleItem;
-        sharingRule.object = child.parent?.name;
-        sharingRule.type = child.type.name;
-        sharingRules.push(sharingRule);
+        // The rules share their parent's file, so a child parses to its bare element, with no root key.
+        const rule = await child.parseXml<SharingRuleItem & JsonMap>();
+        sharingRules.push({ ...rule, object: child.parent?.name, type: child.type.name });
       }
     } else if (component.type.name === 'StaticResource') {
       staticResources.push(await getMetadataFromComponent(component, 'StaticResource'));
