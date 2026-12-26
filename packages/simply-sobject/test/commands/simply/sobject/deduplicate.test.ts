@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+/* eslint-disable camelcase -- custom field names */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,7 +27,7 @@ import SObjectDeduplicate from '../../../../src/commands/simply/sobject/deduplic
 
 vi.mock('@simplysf/simply-core', async () => {
   const actual = await vi.importActual<typeof import('@simplysf/simply-core')>('@simplysf/simply-core');
-  return { ...actual, queryRecords: vi.fn() };
+  return { ...actual, queryTyped: vi.fn() };
 });
 
 describe('simply sobject deduplicate', () => {
@@ -39,7 +40,7 @@ describe('simply sobject deduplicate', () => {
 
   afterEach(() => {
     $$.restore();
-    vi.mocked(simplyCore.queryRecords).mockReset();
+    vi.mocked(simplyCore.queryTyped).mockReset();
   });
 
   it('should error without required --config flag', async () => {
@@ -81,11 +82,11 @@ describe('simply sobject deduplicate', () => {
       }),
     );
 
-    vi.mocked(simplyCore.queryRecords).mockImplementation(async function* (_conn, soql): AsyncGenerator<
-      Record<string, string>
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* (_conn, soql): AsyncGenerator<
+      Record<string, unknown>
     > {
       if (soql.includes('FROM Case')) {
-        yield { Id: 'c1', ContactId: '002', 'ContactId.Email': 'a@example.com' };
+        yield { Id: 'c1', ContactId: '002', Contact: { Email: 'a@example.com' } };
       } else {
         yield { Id: '001', Email: 'a@example.com' };
         yield { Id: '002', Email: 'a@example.com' };
@@ -118,8 +119,57 @@ describe('simply sobject deduplicate', () => {
       expect(modifiedContent).to.include('c1');
       expect(modifiedContent).to.include('001');
 
-      expect(vi.mocked(simplyCore.queryRecords)).toHaveBeenCalledTimes(2);
+      expect(vi.mocked(simplyCore.queryTyped).mock.calls.map(([, soql]) => soql)[1]).to.equal(
+        'SELECT Id,ContactId,Contact.Email FROM Case',
+      );
+      expect(vi.mocked(simplyCore.queryTyped)).toHaveBeenCalledTimes(2);
     } finally {
+      fs.rmSync(configFile, { force: true });
+      fs.rmSync(outputDir, { recursive: true, force: true });
+    }
+  });
+
+  it('should build keys from numbers, checkboxes, parents, and null', async () => {
+    const configFile = path.join(os.tmpdir(), `simply-sobject-deduplicate-typed-${Date.now()}.json`);
+    fs.writeFileSync(
+      configFile,
+      JSON.stringify({
+        primaryObjectApiName: 'Thing__c',
+        primaryObjectCompositeKeyField: 'DuplicateKey',
+        primaryObjectCompositeKeyFields: ['Size__c', 'Active__c', 'Owner.Name'],
+        primaryObjectFields: ['Id'],
+        associatedObjects: { Part__c: ['Thing__c'] },
+      }),
+    );
+
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* (_conn, soql): AsyncGenerator<
+      Record<string, unknown>
+    > {
+      if (soql.includes('FROM Part__c')) {
+        yield { Id: 'p1', Thing__c: '002', Thing__r: { Size__c: 0, Active__c: false, Owner: { Name: 'Ann' } } };
+        yield { Id: 'p2', Thing__c: null, Thing__r: null };
+      } else {
+        yield { Id: '001', Size__c: 0, Active__c: false, Owner: { Name: 'Ann' } };
+        yield { Id: '002', Size__c: 0, Active__c: false, Owner: { Name: 'Ann' } };
+        yield { Id: '003', Size__c: null, Active__c: true, Owner: null };
+      }
+    });
+    const warn = vi.spyOn(SObjectDeduplicate.prototype, 'warn').mockImplementation((input) => input);
+    const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-sobject-deduplicate-'));
+
+    try {
+      const args = ['--target-org', testOrg.username, '--config', configFile, '--output-dir', outputDir];
+      const result = await SObjectDeduplicate.run(args);
+
+      expect(fs.readFileSync(result.uniqueFile, 'utf-8')).to.equal('Id,DuplicateKey\n001,0_false_Ann\n003,_true_\n');
+      expect(fs.readFileSync(result.deleteFile, 'utf-8')).to.equal('Id,DuplicateKey\n002,0_false_Ann\n');
+      expect(fs.readFileSync(result.modifiedFiles[0], 'utf-8')).to.equal('Id,Thing__c\np1,001\n');
+
+      // 0 and false are values, not blanks.
+      expect(warn).toHaveBeenCalledTimes(1);
+      expect(warn.mock.calls[0][0]).to.include('003').and.to.include('Size__c,Owner.Name');
+    } finally {
+      warn.mockRestore();
       fs.rmSync(configFile, { force: true });
       fs.rmSync(outputDir, { recursive: true, force: true });
     }
