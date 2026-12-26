@@ -61,7 +61,8 @@ function readKeyField(record: Record<string, unknown>, fieldPath: string): strin
 
 /**
  * Query an associated object's lookup fields and write a CSV of the field updates needed to
- * re-point any lookups from a duplicate primary-object record to its surviving unique record.
+ * re-point any lookups from a duplicate primary-object record to its surviving unique record. A
+ * lookup that doesn't change keeps its current value in the row.
  *
  * @param options.connection - The org connection to query with.
  * @param options.objectName - The associated object's API name.
@@ -98,10 +99,15 @@ async function deduplicateAssociatedObject(options: {
   const writer = createCsvFileWriter(modifiedFile, ['Id', ...lookupFields]);
 
   for await (const associatedRecord of recordStream) {
-    const modifiedRecord: Record<string, unknown> = {};
+    // Start from the current values, so a lookup that doesn't change isn't written as a blank cell.
+    // Loading a blank through the REST API can clear the field.
+    const row: Record<string, unknown> = { Id: associatedRecord.Id };
+    let isModified = false;
 
     for (const lookupField of lookupFields) {
-      if (!associatedRecord[lookupField]) {
+      const currentId = associatedRecord[lookupField];
+      row[lookupField] = currentId;
+      if (!currentId) {
         continue;
       }
 
@@ -110,18 +116,17 @@ async function deduplicateAssociatedObject(options: {
         .map((compositeKeyField) => readKeyField(associatedRecord, `${relationshipName}.${compositeKeyField}`))
         .join('_');
 
+      // No match means the lookup's record wasn't in the primary query, such as when the config's
+      // filter leaves it out.
       const uniqueRecordId = uniquePrimaryObjectMap.get(compositeKey);
-
-      if (uniqueRecordId === associatedRecord[lookupField]) {
-        continue;
+      if (uniqueRecordId && uniqueRecordId !== currentId) {
+        row[lookupField] = uniqueRecordId;
+        isModified = true;
       }
-
-      modifiedRecord.Id = associatedRecord.Id;
-      modifiedRecord[lookupField] = uniqueRecordId;
     }
 
-    if (modifiedRecord.Id) {
-      await writer.write(modifiedRecord);
+    if (isModified) {
+      await writer.write(row);
     }
   }
 

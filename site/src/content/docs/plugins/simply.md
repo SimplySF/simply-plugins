@@ -1906,7 +1906,7 @@ FLAG DESCRIPTIONS
     auto uses the REST API at or under 2,000 records and Bulk API 2.0 above.
 ```
 
-_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/export.js)_
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/export.js)_
 
 ## `sf simply data file upload`
 
@@ -1962,7 +1962,7 @@ FLAG DESCRIPTIONS
     Setup and Configuration" permission — the command warns and proceeds rather than failing.
 ```
 
-_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/file/upload.js)_
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/file/upload.js)_
 
 ## `sf simply data files download`
 
@@ -2024,7 +2024,7 @@ FLAG DESCRIPTIONS
     Provide a WHERE clause to allow the plugin to specify which ContentVersion records should be downloaded.
 ```
 
-_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/files/download.js)_
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/files/download.js)_
 
 ## `sf simply data files upload`
 
@@ -2090,7 +2090,7 @@ FLAG DESCRIPTIONS
     quasi concurrent uploads. Please note that setting this value too high can cause performance issues.
 ```
 
-_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/files/upload.js)_
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/files/upload.js)_
 
 ## `sf simply data import`
 
@@ -2225,7 +2225,7 @@ FLAG DESCRIPTIONS
     Bulk API 2.0 always runs in parallel.
 ```
 
-_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/import.js)_
+_See code: [@simplysf/simply-data](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/import.js)_
 
 ## `sf simply document diff`
 
@@ -3841,8 +3841,9 @@ DESCRIPTION
   Queries an SObject, groups records by a composite key built from configured fields, and writes CSV files listing which
   records are unique and which are duplicates that should be deleted. For each associated object with lookups to the
   primary object, also writes a CSV of the lookup field updates needed to re-point duplicate references at the surviving
-  unique record. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a
-  subsequent data load.
+  unique record. In that CSV, a lookup that doesn't change keeps its current value, so loading the file doesn't clear
+  it. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a subsequent
+  data load.
 
 EXAMPLES
   $ sf simply sobject deduplicate --target-org myOrg --config config/deduplicate-account.json
