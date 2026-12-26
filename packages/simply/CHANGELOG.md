@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.0.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.0.0...@simplysf/simply@8.0.1) (2026-12-26)
+
+**Note:** Version bump only for package @simplysf/simply
+
 ## [8.0.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@7.15.2...@simplysf/simply@8.0.0) (2026-12-26)
 
 ### ⚠ BREAKING CHANGES
