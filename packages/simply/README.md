@@ -3913,8 +3913,9 @@ DESCRIPTION
   Queries an SObject, groups records by a composite key built from configured fields, and writes CSV files listing which
   records are unique and which are duplicates that should be deleted. For each associated object with lookups to the
   primary object, also writes a CSV of the lookup field updates needed to re-point duplicate references at the surviving
-  unique record. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a
-  subsequent data load.
+  unique record. In that CSV, a lookup that doesn't change keeps its current value, so loading the file doesn't clear
+  it. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a subsequent
+  data load.
 
 EXAMPLES
   $ sf simply sobject deduplicate --target-org myOrg --config config/deduplicate-account.json

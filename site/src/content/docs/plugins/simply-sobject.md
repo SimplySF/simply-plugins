@@ -71,7 +71,7 @@ FLAG DESCRIPTIONS
     OwnerId, are skipped.
 ```
 
-_See code: [lib/commands/simply/sobject/backup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.1.2/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
+_See code: [lib/commands/simply/sobject/backup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
 
 ## `sf simply sobject deduplicate`
 
@@ -100,8 +100,9 @@ DESCRIPTION
   Queries an SObject, groups records by a composite key built from configured fields, and writes CSV files listing which
   records are unique and which are duplicates that should be deleted. For each associated object with lookups to the
   primary object, also writes a CSV of the lookup field updates needed to re-point duplicate references at the surviving
-  unique record. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a
-  subsequent data load.
+  unique record. In that CSV, a lookup that doesn't change keeps its current value, so loading the file doesn't clear
+  it. This command does not perform any deletes or updates in the org; it only prepares the CSV files for a subsequent
+  data load.
 
 EXAMPLES
   $ sf simply sobject deduplicate --target-org myOrg --config config/deduplicate-account.json
@@ -124,7 +125,7 @@ FLAG DESCRIPTIONS
     The directory to write the generated CSV files to. Defaults to ./temp/<primaryObjectApiName>.
 ```
 
-_See code: [lib/commands/simply/sobject/deduplicate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.1.2/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
+_See code: [lib/commands/simply/sobject/deduplicate.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
 
 ## `sf simply sobject history export`
 
@@ -178,7 +179,7 @@ FLAG DESCRIPTIONS
     The start of the date range to export history for, inclusive.
 ```
 
-_See code: [lib/commands/simply/sobject/history/export.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.1.2/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
+_See code: [lib/commands/simply/sobject/history/export.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
 
 ## `sf simply sobject history query`
 
@@ -234,7 +235,7 @@ FLAG DESCRIPTIONS
     The API name of the SObject to query field history for (e.g. Account or Custom_Object__c).
 ```
 
-_See code: [lib/commands/simply/sobject/history/query.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.1.2/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
+_See code: [lib/commands/simply/sobject/history/query.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
 
 ## `sf simply sobject history schema`
 
@@ -272,4 +273,4 @@ FLAG DESCRIPTIONS
     The directory to save the generated CSV and HTML report files to. Defaults to the current directory.
 ```
 
-_See code: [lib/commands/simply/sobject/history/schema.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.1.2/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_
+_See code: [lib/commands/simply/sobject/history/schema.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_

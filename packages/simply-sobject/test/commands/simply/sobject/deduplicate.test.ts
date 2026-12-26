@@ -174,4 +174,50 @@ describe('simply sobject deduplicate', () => {
       fs.rmSync(outputDir, { recursive: true, force: true });
     }
   });
+
+  it('should keep the current value of lookups that do not change', async () => {
+    const configFile = path.join(os.tmpdir(), `simply-sobject-deduplicate-lookups-${Date.now()}.json`);
+    fs.writeFileSync(
+      configFile,
+      JSON.stringify({
+        primaryObjectApiName: 'Contact',
+        primaryObjectCompositeKeyField: 'DuplicateKey',
+        primaryObjectCompositeKeyFields: ['Email'],
+        primaryObjectFields: ['Id'],
+        associatedObjects: { Visit__c: ['Host__c', 'Guest__c'] },
+      }),
+    );
+
+    const survivor = { Email: 'a@example.com' };
+    const other = { Email: 'b@example.com' };
+    const notQueried = { Email: 'z@example.com' };
+    vi.mocked(simplyCore.queryTyped).mockImplementation(async function* (_conn, soql): AsyncGenerator<
+      Record<string, unknown>
+    > {
+      if (soql.includes('FROM Visit__c')) {
+        yield { Id: 'v1', Host__c: '002', Host__r: survivor, Guest__c: '003', Guest__r: other };
+        yield { Id: 'v2', Host__c: '002', Host__r: survivor, Guest__c: '009', Guest__r: notQueried };
+        yield { Id: 'v3', Host__c: '003', Host__r: other, Guest__c: '009', Guest__r: notQueried };
+        yield { Id: 'v4', Host__c: null, Host__r: null, Guest__c: '002', Guest__r: survivor };
+      } else {
+        yield { Id: '001', ...survivor };
+        yield { Id: '002', ...survivor };
+        yield { Id: '003', ...other };
+      }
+    });
+    const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-sobject-deduplicate-'));
+
+    try {
+      const args = ['--target-org', testOrg.username, '--config', configFile, '--output-dir', outputDir];
+      const result = await SObjectDeduplicate.run(args);
+
+      // v3 needs no change, so it isn't listed. v4's Host__c is already empty in the org.
+      expect(fs.readFileSync(result.modifiedFiles[0], 'utf-8')).to.equal(
+        'Id,Host__c,Guest__c\nv1,001,003\nv2,001,009\nv4,,001\n',
+      );
+    } finally {
+      fs.rmSync(configFile, { force: true });
+      fs.rmSync(outputDir, { recursive: true, force: true });
+    }
+  });
 });
