@@ -16,26 +16,26 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deployHappySoup } from '@simplysf/simply-cicd-core';
-import DeployHappySoupPrePackage from '../../../../../../src/commands/simply/cicd/deploy/happy-soup/pre-package.js';
+import DeployHappySoupPreInstall from '../../../../../../src/commands/simply/cicd/deploy/happy-soup/pre-install.js';
 
 vi.mock('@simplysf/simply-cicd-core', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@simplysf/simply-cicd-core')>()),
   deployHappySoup: vi.fn(),
 }));
 
-describe('deploy happy-soup pre-package', () => {
+describe('deploy happy-soup pre-install', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupPrePackage.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployHappySoupPreInstall.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployHappySoup with the correct stage', async () => {
     vi.mocked(deployHappySoup).mockResolvedValue(undefined);
 
-    await DeployHappySoupPrePackage.run([
+    await DeployHappySoupPreInstall.run([
       '--ci-job-token',
       'tok',
       '--target-org',
@@ -46,7 +46,7 @@ describe('deploy happy-soup pre-package', () => {
 
     expect(deployHappySoup).toHaveBeenCalledWith(
       expect.objectContaining({
-        stage: 'pre-package',
+        stage: 'pre-install',
         ciJobToken: 'tok',
         alias: 'my-org',
         sourceBranchName: 'release/uat',

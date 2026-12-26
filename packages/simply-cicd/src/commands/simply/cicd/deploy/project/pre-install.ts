@@ -20,10 +20,10 @@ import { deployProject, toProjectStageOptions } from '@simplysf/simply-cicd-core
 import { projectStageFlags } from '../../../../../common/deploy/stageCommand.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
-const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy.project.pre-package');
+const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy.project.pre-install');
 
-/** Runs the pre-package stage of a project deployment. */
-export default class DeployProjectPrePackage extends SfCommand<void> {
+/** Runs the pre-install stage of a project deployment. */
+export default class DeployProjectPreInstall extends SfCommand<void> {
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
   public static readonly examples = messages.getMessages('examples');
@@ -34,8 +34,8 @@ export default class DeployProjectPrePackage extends SfCommand<void> {
   };
 
   public async run(): Promise<void> {
-    const { flags } = await this.parse(DeployProjectPrePackage);
+    const { flags } = await this.parse(DeployProjectPreInstall);
 
-    await deployProject(toProjectStageOptions('pre-package', { ...flags, alias: flags['target-org'] }));
+    await deployProject(toProjectStageOptions('pre-install', { ...flags, alias: flags['target-org'] }));
   }
 }

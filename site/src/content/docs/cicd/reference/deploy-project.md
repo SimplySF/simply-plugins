@@ -295,13 +295,13 @@ EXAMPLES
 
 _See code: [lib/commands/simply/cicd/deploy/project/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/pre-destructive.js)_
 
-## `sf simply cicd deploy project pre-package`
+## `sf simply cicd deploy project pre-install`
 
-Run the pre-package stage of a project deployment.
+Run the pre-install stage of a project deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy project pre-package --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
+  $ sf simply cicd deploy project pre-install --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--start-from <value>]
     [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>] [--vcs-provider github|gitlab]
 
@@ -333,9 +333,9 @@ GLOBAL FLAGS
   --json               Format output as json.
 
 DESCRIPTION
-  Run the pre-package stage of a project deployment.
+  Run the pre-install stage of a project deployment.
 
-  Runs the `bin/prePackage.sh` script (if present) against the local project directory, resuming from the deployment
+  Runs the `bin/preInstall.sh` script (if present) against the local project directory, resuming from the deployment
   progress file unless --start-from is given.
 
   Run it between `pre-destructive` and `install-packaged`, for work that has to happen before packages install:
@@ -343,10 +343,10 @@ DESCRIPTION
   remove`) so that another package can take them over.
 
 EXAMPLES
-  $ sf simply cicd deploy project pre-package --ci-job-token $CI_JOB_TOKEN --target-org my-org
+  $ sf simply cicd deploy project pre-install --ci-job-token $CI_JOB_TOKEN --target-org my-org
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/project/pre-package.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/pre-package.js)_
+_See code: [lib/commands/simply/cicd/deploy/project/pre-install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/project/pre-install.js)_
 
 ## `sf simply cicd deploy project run-apex-tests`
 

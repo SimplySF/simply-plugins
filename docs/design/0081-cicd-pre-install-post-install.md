@@ -1,9 +1,9 @@
-# 0081 — `pre-package` stage and post-install scripts for `simply cicd deploy`
+# 0081 — `pre-install` stage and post-install scripts for `simply cicd deploy`
 
 **Status:** In progress (needs `simply-cicd-core` with
 [SimplySF/simply-plugins-core#378](https://github.com/SimplySF/simply-plugins-core/pull/378))
 **Package:** `packages/simply-cicd`; the logic is in `simply-cicd-core` and `simply-package-core`, designed
-in their [0086](https://github.com/SimplySF/simply-plugins-core/blob/main/docs/design/0086-pre-package-and-post-install.md)
+in their [0086](https://github.com/SimplySF/simply-plugins-core/blob/main/docs/design/0086-pre-install-and-post-install.md)
 **Date:** 2026-12-26
 
 ## Problem
@@ -15,14 +15,14 @@ post-install scripts.
 
 ## Decision
 
-Add `pre-package` as a stage command, and run post-install scripts inside the existing
+Add `pre-install` as a stage command, and run post-install scripts inside the existing
 `install-packaged` commands. Core 0086 has the rules for when a script runs, how a retry finds one that
 didn't finish, and what was rejected. This doc covers only the commands.
 
 ## Behavior
 
-**New commands:** `simply cicd deploy project pre-package` and `simply cicd deploy happy-soup pre-package`.
-They run `bin/prePackage.sh` and take the same flags as `pre-destructive`.
+**New commands:** `simply cicd deploy project pre-install` and `simply cicd deploy happy-soup pre-install`.
+They run `bin/preInstall.sh` and take the same flags as `pre-destructive`.
 
 **New flags on both `install-packaged` commands:**
 

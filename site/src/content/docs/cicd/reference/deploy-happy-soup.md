@@ -453,13 +453,13 @@ EXAMPLES
 
 _See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-destructive.js)_
 
-## `sf simply cicd deploy happy-soup pre-package`
+## `sf simply cicd deploy happy-soup pre-install`
 
-Run the pre-package stage of a happy-soup deployment.
+Run the pre-install stage of a happy-soup deployment.
 
 ```
 USAGE
-  $ sf simply cicd deploy happy-soup pre-package --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
+  $ sf simply cicd deploy happy-soup pre-install --ci-job-token <value> [--json] [--flags-dir <value>] [-o <value>] [--debug]
     [--deploy-config-file <value>] [--deploy-progress-file <value>] [--deploy-rules-file <value>] [--source-branch-name
     <value>] [--start-from <value>] [--test-level <value>] [--test-suite <value>] [--tests <value>] [--vcs-host <value>]
     [--vcs-provider github|gitlab]
@@ -495,9 +495,9 @@ GLOBAL FLAGS
   --json               Format output as json.
 
 DESCRIPTION
-  Run the pre-package stage of a happy-soup deployment.
+  Run the pre-install stage of a happy-soup deployment.
 
-  Runs the `bin/prePackage.sh` script (if present) for each configured deployment that participates in this stage,
+  Runs the `bin/preInstall.sh` script (if present) for each configured deployment that participates in this stage,
   cloning each repo fresh and resuming from the deployment progress file unless --start-from is given.
 
   Run it between `pre-destructive` and `install-packaged`, for work that has to happen before packages install:
@@ -505,10 +505,10 @@ DESCRIPTION
   remove`) so that another package can take them over.
 
 EXAMPLES
-  $ sf simply cicd deploy happy-soup pre-package --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
+  $ sf simply cicd deploy happy-soup pre-install --ci-job-token $CI_JOB_TOKEN --target-org my-org --source-branch-name release/uat
 ```
 
-_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-package.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-package.js)_
+_See code: [lib/commands/simply/cicd/deploy/happy-soup/pre-install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.0.1/packages/simply-cicd/lib/commands/simply/cicd/deploy/happy-soup/pre-install.js)_
 
 ## `sf simply cicd deploy happy-soup tag-deployment`
 

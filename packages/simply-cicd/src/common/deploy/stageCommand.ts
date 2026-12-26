@@ -33,7 +33,7 @@ const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.dep
 /**
  * Flags for a "project" deployment stage command.
  *
- * Every one of `deploy-unpackaged`, `post-deploy`, `post-destructive`, `pre-destructive` and `pre-package`
+ * Every one of `deploy-unpackaged`, `post-deploy`, `post-destructive`, `pre-destructive` and `pre-install`
  * declares exactly this set — they differ only in which stage name they pass through.
  */
 export const projectStageFlags = {

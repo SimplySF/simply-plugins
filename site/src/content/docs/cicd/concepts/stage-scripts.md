@@ -1,22 +1,24 @@
 ---
 title: The bin/*.sh stage script contract
-description: Exactly how simply-cicd invokes bin/preDestructive.sh, bin/prePackage.sh, bin/postInstall.sh, bin/unpackagedDeploy.sh, bin/postDestructive.sh, and bin/postDeploy.sh — arguments, working directory, and environment.
+description: Exactly how simply-cicd invokes bin/preDestructive.sh, bin/preInstall.sh, bin/postInstall.sh, bin/unpackagedDeploy.sh, bin/postDestructive.sh, and bin/postDeploy.sh — arguments, working directory, and environment.
 sidebar:
   order: 3
 ---
 
-[Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) explains that `pre-destructive`, `pre-package`, `deploy-unpackaged`, `post-destructive`, and `post-deploy` each run a matching `bin/*.sh` script if one exists in the repo. This page is the contract those scripts are written against: the arguments they receive, the directory they run in, and what `simply-cicd` does to the repo before invoking them. None of this is written down anywhere else, so read it before writing your first script.
+[Deploy pipeline stages](/cicd/concepts/deploy-pipeline-stages/) explains that `pre-destructive`, `pre-install`, `deploy-unpackaged`, `post-destructive`, and `post-deploy` each run a matching `bin/*.sh` script if one exists in the repo. This page is the contract those scripts are written against: the arguments they receive, the directory they run in, and what `simply-cicd` does to the repo before invoking them. None of this is written down anywhere else, so read it before writing your first script.
 
 ## The scripts
 
 | Stage                                  | Script                    |
 | -------------------------------------- | ------------------------- |
 | `pre-destructive`                      | `bin/preDestructive.sh`   |
-| `pre-package`                          | `bin/prePackage.sh`       |
+| `pre-install`                          | `bin/preInstall.sh`       |
 | `install-packaged`, after each package | `bin/postInstall.sh`      |
 | `deploy-unpackaged`                    | `bin/unpackagedDeploy.sh` |
 | `post-destructive`                     | `bin/postDestructive.sh`  |
 | `post-deploy`                          | `bin/postDeploy.sh`       |
+
+`bin/preInstall.sh` and `bin/postInstall.sh` are not a per-package pair: every `preInstall.sh` runs in the `pre-install` stage, before any package installs, and whether or not a package changes.
 
 Each is optional — a stage with no matching script for a given repo is a no-op for that repo. `install-packaged` itself is handled by the CLI; `bin/postInstall.sh` runs inside it, under the rules in [Post-install scripts](#post-install-scripts).
 

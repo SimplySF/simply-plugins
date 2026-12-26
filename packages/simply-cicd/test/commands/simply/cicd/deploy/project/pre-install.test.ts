@@ -16,26 +16,26 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { deployProject } from '@simplysf/simply-cicd-core';
-import DeployProjectPrePackage from '../../../../../../src/commands/simply/cicd/deploy/project/pre-package.js';
+import DeployProjectPreInstall from '../../../../../../src/commands/simply/cicd/deploy/project/pre-install.js';
 
 vi.mock('@simplysf/simply-cicd-core', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@simplysf/simply-cicd-core')>()),
   deployProject: vi.fn(),
 }));
 
-describe('deploy project pre-package', () => {
+describe('deploy project pre-install', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it('requires --ci-job-token', async () => {
-    await expect(DeployProjectPrePackage.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
+    await expect(DeployProjectPreInstall.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
   });
 
   it('wires flags through to deployProject with the correct stage', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 
-    await DeployProjectPrePackage.run([
+    await DeployProjectPreInstall.run([
       '--ci-job-token',
       'tok',
       '--target-org',
@@ -48,7 +48,7 @@ describe('deploy project pre-package', () => {
 
     expect(deployProject).toHaveBeenCalledWith(
       expect.objectContaining({
-        stage: 'pre-package',
+        stage: 'pre-install',
         ciJobToken: 'tok',
         alias: 'my-org',
         deployConfigFile: 'custom.json',

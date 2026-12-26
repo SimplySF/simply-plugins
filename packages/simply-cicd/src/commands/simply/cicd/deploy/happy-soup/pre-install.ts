@@ -20,10 +20,10 @@ import { deployHappySoup, toHappySoupStageOptions } from '@simplysf/simply-cicd-
 import { happySoupStageFlags } from '../../../../../common/deploy/stageCommand.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
-const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy.happy-soup.pre-package');
+const messages = Messages.loadMessages('@simplysf/simply-cicd', 'simply.cicd.deploy.happy-soup.pre-install');
 
-/** Runs the pre-package stage of a happy-soup deployment. */
-export default class DeployHappySoupPrePackage extends SfCommand<void> {
+/** Runs the pre-install stage of a happy-soup deployment. */
+export default class DeployHappySoupPreInstall extends SfCommand<void> {
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
   public static readonly examples = messages.getMessages('examples');
@@ -34,8 +34,8 @@ export default class DeployHappySoupPrePackage extends SfCommand<void> {
   };
 
   public async run(): Promise<void> {
-    const { flags } = await this.parse(DeployHappySoupPrePackage);
+    const { flags } = await this.parse(DeployHappySoupPreInstall);
 
-    await deployHappySoup(toHappySoupStageOptions('pre-package', { ...flags, alias: flags['target-org'] }));
+    await deployHappySoup(toHappySoupStageOptions('pre-install', { ...flags, alias: flags['target-org'] }));
   }
 }

@@ -378,7 +378,7 @@
   },
   {
     "alias": [],
-    "command": "simply:cicd:deploy:happy-soup:pre-package",
+    "command": "simply:cicd:deploy:happy-soup:pre-install",
     "flagAliases": ["alias"],
     "flagChars": ["o"],
     "flags": [
@@ -558,7 +558,7 @@
   },
   {
     "alias": [],
-    "command": "simply:cicd:deploy:project:pre-package",
+    "command": "simply:cicd:deploy:project:pre-install",
     "flagAliases": ["alias"],
     "flagChars": ["o"],
     "flags": [
