@@ -1,6 +1,6 @@
 # 0083 — `simply org login client-credentials`
 
-**Status:** In progress
+**Status:** Implemented (PR #229); pending manual org check
 **Package:** new `packages/simply-org`; two fixes in `simply-core` (in `simply-plugins-core`)
 **Date:** 2026-12-27
 
