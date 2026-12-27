@@ -62,6 +62,7 @@ const allPackages = [
   'packages/simply-document',
   'packages/simply-document-core',
   'packages/simply-flow',
+  'packages/simply-org',
   'packages/simply-package',
   'packages/simply-permissions',
   'packages/simply-plugin-kit',

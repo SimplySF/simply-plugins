@@ -30,6 +30,7 @@ This repository is a Lerna monorepo containing fourteen Salesforce CLI plugins, 
 | [`@simplysf/simply-data`](packages/simply-data)               | File upload/download commands                                      | ✅                        |
 | [`@simplysf/simply-document`](packages/simply-document)       | Documentation generation commands                                  | ✅                        |
 | [`@simplysf/simply-flow`](packages/simply-flow)               | Flow commands                                                      | ✅                        |
+| [`@simplysf/simply-org`](packages/simply-org)                 | Org login commands (client credentials)                            | ✅                        |
 | [`@simplysf/simply-package`](packages/simply-package)         | Package dependency management commands                             | ✅                        |
 | [`@simplysf/simply-permissions`](packages/simply-permissions) | Permissions commands                                               | ✅                        |
 | [`@simplysf/simply-project`](packages/simply-project)         | Salesforce project commands                                        | ✅                        |
