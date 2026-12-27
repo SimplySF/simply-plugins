@@ -72,6 +72,25 @@
   },
   {
     "alias": [],
+    "command": "simply:package:dependencies:sync",
+    "flagAliases": [],
+    "flagChars": ["p", "s"],
+    "flags": [
+      "add-missing",
+      "dry-run",
+      "flags-dir",
+      "json",
+      "package",
+      "remove-extra",
+      "source",
+      "source-package",
+      "source-path",
+      "source-ref"
+    ],
+    "plugin": "@simplysf/simply-package"
+  },
+  {
+    "alias": [],
     "command": "simply:package:version:cleanup",
     "flagAliases": [],
     "flagChars": ["p", "s", "v", "x"],
