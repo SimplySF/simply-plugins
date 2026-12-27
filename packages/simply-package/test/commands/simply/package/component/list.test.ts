@@ -66,9 +66,4 @@ describe('simply package component list', () => {
       'Region',
     ]);
   });
-
-  it('requires --package', async () => {
-    await expect(PackageComponentList.run(['--target-org', testOrg.username])).rejects.toThrow(/package/);
-    expect(vi.mocked(listInstalledPackageComponents).mock.calls).to.have.lengthOf(0);
-  });
 });

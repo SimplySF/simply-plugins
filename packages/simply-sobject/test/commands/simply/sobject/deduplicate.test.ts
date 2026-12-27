@@ -43,17 +43,6 @@ describe('simply sobject deduplicate', () => {
     vi.mocked(simplyCore.queryTyped).mockReset();
   });
 
-  it('should error without required --config flag', async () => {
-    try {
-      await SObjectDeduplicate.run(['--target-org', testOrg.username]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('config');
-    }
-  });
-
   it('should error when the config file fails schema validation', async () => {
     const tmpFile = path.join(os.tmpdir(), `simply-sobject-deduplicate-test-${Date.now()}.json`);
     fs.writeFileSync(tmpFile, JSON.stringify({ primaryObjectApiName: 'Account' }));

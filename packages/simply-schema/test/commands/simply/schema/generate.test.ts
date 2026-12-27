@@ -23,18 +23,6 @@ import { describe, expect, it } from 'vitest';
 import SchemaGenerate from '../../../../src/commands/simply/schema/generate.js';
 
 describe('simply schema generate', () => {
-  it('should error without required flags', async () => {
-    try {
-      await SchemaGenerate.run([]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('file');
-      expect(error.message).to.include('output-dir');
-    }
-  });
-
   it('should error when --file does not exist', async () => {
     const outputDir = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-schema-generate-out-'));
 

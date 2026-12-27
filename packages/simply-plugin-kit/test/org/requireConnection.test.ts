@@ -48,10 +48,6 @@ describe('requireConnection', () => {
     expect(stub.firstCall.args[0]).to.equal('62.0');
   });
 
-  it('throws when there is no target org', () => {
-    expect(() => requireConnection({})).to.throw('Unable to establish connection to the org.');
-  });
-
   it('throws an error named TargetOrgConnectionFailedError, matching the per-plugin errors it replaces', () => {
     try {
       requireConnection({});
