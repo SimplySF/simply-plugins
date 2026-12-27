@@ -1,18 +1,14 @@
 # summary
 
-Generate Mermaid entity relationship diagrams for a Salesforce project.
+Generate Mermaid entity relationship diagrams for a Salesforce project or org.
 
 # description
 
-Scan a Salesforce DX source directory and write Markdown with Mermaid ER diagrams showing objects and Lookup, Master-Detail, and Hierarchy relationships. A relationship that would close a cycle, such as a parent's lookup to one of its own Master-Detail children, is listed as an FK field in its object's box instead of drawn. Paste each block into Gliffy via Create from code → Mermaid, then use the diagram in Confluence.
+Read the objects in a Salesforce DX source directory, or straight from an org, and write Markdown with Mermaid ER diagrams showing objects and Lookup, Master-Detail, and Hierarchy relationships. A relationship that would close a cycle, such as a parent's lookup to one of its own Master-Detail children, is listed as an FK field in its object's box instead of drawn. Paste each block into Gliffy via Create from code → Mermaid, then use the diagram in Confluence.
 
-Standard relationships such as Contact → Account aren't in DX source and aren't shown. Referenced objects outside the project are included; objects with no relationships are listed separately. Custom settings, custom metadata types, and platform events are excluded.
+Standard relationships such as Contact → Account aren't shown. Referenced objects that aren't in the project, or aren't the org's own, are included; objects with no relationships are listed separately. Custom settings, custom metadata types, and platform events are excluded.
 
 Above --max-objects connected in-project objects, split into clusters. External and unrelated objects do not count toward the limit. Hub objects do not join clusters when splitting and can appear in several diagrams. The default hub is User; giving --hub replaces that default, so use --hub User --hub Account to keep both. Clusters that still exceed the limit are written with a warning.
-
-# flags.directory.summary
-
-Salesforce project source directory to scan.
 
 # flags.output-file.summary
 
@@ -28,7 +24,7 @@ Object API names (matched case-insensitively) that do not join clusters when spl
 
 # flags.title.summary
 
-Title for the generated document (default: the name in sfdx-project.json, else the directory name).
+Title for the generated document (default: the name in sfdx-project.json, else the directory name; for an org, its alias or username).
 
 # examples
 
@@ -37,6 +33,8 @@ Title for the generated document (default: the name in sfdx-project.json, else t
 - <%= config.bin %> <%= command.id %> --directory force-app --output-file erd.md --max-objects 25 --hub User --hub Account
 
 - <%= config.bin %> <%= command.id %> --directory force-app --output-file erd.md --title "Billing data model"
+
+- <%= config.bin %> <%= command.id %> --target-org my-org --output-file erd.md
 
 # info.wrote
 
@@ -52,7 +50,7 @@ No objects found; wrote an empty document to %s.
 
 # warning.unknownHub
 
-Hub object(s) not found in the project or its relationships and ignored: %s
+Hub object(s) not found among the objects or their relationships and ignored: %s
 
 # warning.oversized
 

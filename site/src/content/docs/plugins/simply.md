@@ -2282,37 +2282,41 @@ _See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugin
 
 ## `sf simply document erd`
 
-Generate Mermaid entity relationship diagrams for a Salesforce project.
+Generate Mermaid entity relationship diagrams for a Salesforce project or org.
 
 ```
 USAGE
-  $ sf simply document erd -d <value> --output-file <value> [--json] [--flags-dir <value>] [--max-objects <value>] [--hub
-    <value>...] [--title <value>]
+  $ sf simply document erd --output-file <value> [--json] [--flags-dir <value>] [-d <value>] [-o <value>] [--api-version
+    <value>] [-w <value>] [--max-objects <value>] [--hub <value>...] [--title <value>]
 
 FLAGS
-  -d, --directory=<value>    (required) Salesforce project source directory to scan.
+  -d, --directory=<value>    Salesforce project source directory to scan.
+  -o, --target-org=<value>   Username or alias of the org to document, instead of a source directory. Uses your default
+                             org when --directory isn't given either.
+  -w, --wait=<value>         [default: 33 minutes] Number of minutes to wait for each retrieve from the org.
+      --api-version=<value>  Override the api version used for api requests made by this command
       --hub=<value>...       [default: User] Object API names (matched case-insensitively) that do not join clusters
                              when splitting (replaces the User default).
       --max-objects=<value>  [default: 40] Maximum connected in-project objects before splitting into clusters.
       --output-file=<value>  (required) Path to write the generated Markdown to (overwrites existing files).
       --title=<value>        Title for the generated document (default: the name in sfdx-project.json, else the
-                             directory name).
+                             directory name; for an org, its alias or username).
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
   --json               Format output as json.
 
 DESCRIPTION
-  Generate Mermaid entity relationship diagrams for a Salesforce project.
+  Generate Mermaid entity relationship diagrams for a Salesforce project or org.
 
-  Scan a Salesforce DX source directory and write Markdown with Mermaid ER diagrams showing objects and Lookup,
-  Master-Detail, and Hierarchy relationships. A relationship that would close a cycle, such as a parent's lookup to one
-  of its own Master-Detail children, is listed as an FK field in its object's box instead of drawn. Paste each block
-  into Gliffy via Create from code → Mermaid, then use the diagram in Confluence.
+  Read the objects in a Salesforce DX source directory, or straight from an org, and write Markdown with Mermaid ER
+  diagrams showing objects and Lookup, Master-Detail, and Hierarchy relationships. A relationship that would close a
+  cycle, such as a parent's lookup to one of its own Master-Detail children, is listed as an FK field in its object's
+  box instead of drawn. Paste each block into Gliffy via Create from code → Mermaid, then use the diagram in Confluence.
 
-  Standard relationships such as Contact → Account aren't in DX source and aren't shown. Referenced objects outside the
-  project are included; objects with no relationships are listed separately. Custom settings, custom metadata types, and
-  platform events are excluded.
+  Standard relationships such as Contact → Account aren't shown. Referenced objects that aren't in the project, or
+  aren't the org's own, are included; objects with no relationships are listed separately. Custom settings, custom
+  metadata types, and platform events are excluded.
 
   Above --max-objects connected in-project objects, split into clusters. External and unrelated objects do not count
   toward the limit. Hub objects do not join clusters when splitting and can appear in several diagrams. The default hub
@@ -2325,43 +2329,119 @@ EXAMPLES
   $ sf simply document erd --directory force-app --output-file erd.md --max-objects 25 --hub User --hub Account
 
   $ sf simply document erd --directory force-app --output-file erd.md --title "Billing data model"
+
+  $ sf simply document erd --target-org my-org --output-file erd.md
+
+FLAG DESCRIPTIONS
+  -d, --directory=<value>  Salesforce project source directory to scan.
+
+    Use either this flag or --target-org. When given, a configured default org is ignored.
+
+  -o, --target-org=<value>
+
+    Username or alias of the org to document, instead of a source directory. Uses your default org when --directory
+    isn't given either.
+
+    Only the org's own work is documented. Components of managed packages are left out, as are standard objects with no
+    custom fields, record types, validation rules, or field sets, and the page layouts of both. Nothing in the org is
+    changed.
+
+    You need the Modify Metadata Through Metadata API Functions or Modify All Data permission in the org.
 ```
 
 _See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.2/packages/simply-document/lib/commands/simply/document/erd.js)_
 
 ## `sf simply document generate`
 
-Generate a technical design document for a Salesforce project.
+Generate a technical design document for a Salesforce project or org.
 
 ```
 USAGE
-  $ sf simply document generate -d <value> --output-file <value> [--json] [--flags-dir <value>] [--template-file <value>]
+  $ sf simply document generate --output-file <value> [--json] [--flags-dir <value>] [-d <value>] [-o <value>] [--api-version
+    <value>] [-w <value>] [--metadata
+    ApexClass|ApexPage|ApexTrigger|ApprovalProcess|AuraDefinitionBundle|CustomApplication|CustomLabels|CustomMetadata|Cu
+    stomObject|Dashboard|DigitalExperienceBundle|EmailTemplate|ExperienceBundle|FlexiPage|Flow|Group|Layout|LightningCom
+    ponentBundle|PermissionSet|PermissionSetGroup|Queue|Report|SharingRules|StaticResource...] [--template-file <value>]
     [--output-format html]
 
 FLAGS
-  -d, --directory=<value>       (required) Salesforce project source directory to scan.
-      --output-file=<value>     (required) Path to write the generated document to.
-      --output-format=<option>  [default: html] Output format to render the document in.
-                                <options: html>
-      --template-file=<value>   Path to a custom Handlebars template to render instead of the built-in one.
+  -d, --directory=<value>
+      Salesforce project source directory to scan.
+
+  -o, --target-org=<value>
+      Username or alias of the org to document, instead of a source directory. Uses your default org when --directory
+      isn't given either.
+
+  -w, --wait=<value>
+      [default: 33 minutes] Number of minutes to wait for each retrieve from the org.
+
+  --api-version=<value>
+      Override the api version used for api requests made by this command
+
+  --metadata=<option>...
+      Metadata type to document. Repeat the flag for more than one. All supported types are documented by default.
+      <options: ApexClass|ApexPage|ApexTrigger|ApprovalProcess|AuraDefinitionBundle|CustomApplication|CustomLabels|CustomM
+      etadata|CustomObject|Dashboard|DigitalExperienceBundle|EmailTemplate|ExperienceBundle|FlexiPage|Flow|Group|Layout|Li
+      ghtningComponentBundle|PermissionSet|PermissionSetGroup|Queue|Report|SharingRules|StaticResource>
+
+  --output-file=<value>
+      (required) Path to write the generated document to.
+
+  --output-format=<option>
+      [default: html] Output format to render the document in.
+      <options: html>
+
+  --template-file=<value>
+      Path to a custom Handlebars template to render instead of the built-in one.
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
   --json               Format output as json.
 
 DESCRIPTION
-  Generate a technical design document for a Salesforce project.
+  Generate a technical design document for a Salesforce project or org.
 
-  Scans a Salesforce DX project's source directory for metadata (objects, fields, Apex, Lightning components, flows,
-  permissions, and more) and renders a Confluence-storage-format technical design document covering the data model,
-  security model, groups/queues/permissions, solution inventory, and custom code inventory.
+  Reads metadata (objects, fields, Apex, Lightning components, flows, permissions, and more) from a Salesforce DX
+  project's source directory, or straight from an org, and renders a Confluence-storage-format technical design document
+  covering the data model, security model, groups/queues/permissions, solution inventory, and custom code inventory.
 
 EXAMPLES
   $ sf simply document generate --directory force-app --output-file technical-design-document.html
 
   $ sf simply document generate --directory force-app --output-file technical-design-document.html --template-file my-tdd-template.hbs
 
+  Document an org instead of a source directory:
+
+    $ sf simply document generate --target-org my-org --output-file technical-design-document.html
+
+  Document only an org's objects and flows:
+
+    $ sf simply document generate --target-org my-org --output-file technical-design-document.html --metadata \
+      CustomObject --metadata Flow
+
 FLAG DESCRIPTIONS
+  -d, --directory=<value>  Salesforce project source directory to scan.
+
+    Use either this flag or --target-org. When given, a configured default org is ignored.
+
+  -o, --target-org=<value>
+
+    Username or alias of the org to document, instead of a source directory. Uses your default org when --directory
+    isn't given either.
+
+    Only the org's own work is documented. Components of managed packages are left out, as are standard objects with no
+    custom fields, record types, validation rules, or field sets, and the page layouts of both. Nothing in the org is
+    changed.
+
+    You need the Modify Metadata Through Metadata API Functions or Modify All Data permission in the org.
+
+  --metadata=ApexClass|ApexPage|ApexTrigger|ApprovalProcess|AuraDefinitionBundle|CustomApplication|CustomLabels|CustomMetadata|CustomObject|Dashboard|DigitalExperienceBundle|EmailTemplate|ExperienceBundle|FlexiPage|Flow|Group|Layout|LightningComponentBundle|PermissionSet|PermissionSetGroup|Queue|Report|SharingRules|StaticResource...
+
+    Metadata type to document. Repeat the flag for more than one. All supported types are documented by default.
+
+    CustomObject covers fields, record types, field sets, and validation rules too. Sections for the types you leave out
+    say "None". With --target-org, naming only the types you need also makes the command faster.
+
   --output-format=html  Output format to render the document in.
 
     Currently only `html` is supported. Reserved for future formats (e.g. Markdown).
@@ -2369,8 +2449,8 @@ FLAG DESCRIPTIONS
   --template-file=<value>  Path to a custom Handlebars template to render instead of the built-in one.
 
     When specified, this template is rendered with the same scanned project data the built-in technical design document
-    template receives, and can reuse the built-in `loud` helper. See this package's README "Custom Templates" section
-    for the data shape.
+    template receives, and can reuse the built-in `loud` and `lineBreaks` helpers. See this package's README "Custom
+    Templates" section for the data shape.
 ```
 
 _See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.2/packages/simply-document/lib/commands/simply/document/generate.js)_
@@ -3051,7 +3131,7 @@ FLAG DESCRIPTIONS
     The path to write the generated HTML report to.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
 
 ## `sf simply permissions assignment delete`
 
@@ -3094,7 +3174,7 @@ EXAMPLES
   $ sf simply permissions assignment delete --permission-set-group-name My_Permission_Set_Group --target-org myOrg
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
 
 ## `sf simply permissions build`
 
@@ -3243,7 +3323,7 @@ FLAG DESCRIPTIONS
     Required to build a single permission set.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
 
 ## `sf simply project release create`
 
@@ -3370,7 +3450,7 @@ EXAMPLES
     $ sf simply project release create --type minor --message "chore: PROJ-123 bump version to {VERSION}"
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/release/create.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/release/create.js)_
 
 ## `sf simply project release roll-forward`
 
@@ -3446,7 +3526,7 @@ EXAMPLES
     $ sf simply project release roll-forward --no-push
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
 
 ## `sf simply project update api-version`
 
@@ -3485,7 +3565,7 @@ FLAG DESCRIPTIONS
     The path to the Salesforce project directory to scan for metadata files.
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
 
 ## `sf simply schema generate`
 
@@ -3812,7 +3892,7 @@ FLAG DESCRIPTIONS
     OwnerId, are skipped.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
 
 ## `sf simply sobject deduplicate`
 
@@ -3866,7 +3946,7 @@ FLAG DESCRIPTIONS
     The directory to write the generated CSV files to. Defaults to ./temp/<primaryObjectApiName>.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
 
 ## `sf simply sobject history export`
 
@@ -3920,7 +4000,7 @@ FLAG DESCRIPTIONS
     The start of the date range to export history for, inclusive.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
 
 ## `sf simply sobject history query`
 
@@ -3976,7 +4056,7 @@ FLAG DESCRIPTIONS
     The API name of the SObject to query field history for (e.g. Account or Custom_Object__c).
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
 
 ## `sf simply sobject history schema`
 
@@ -4014,4 +4094,4 @@ FLAG DESCRIPTIONS
     The directory to save the generated CSV and HTML report files to. Defaults to the current directory.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_

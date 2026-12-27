@@ -43,7 +43,6 @@ describe('simply document generate', () => {
     } catch (err) {
       const error = err as SfError;
       expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('directory');
       expect(error.message).to.include('output-file');
     }
   });

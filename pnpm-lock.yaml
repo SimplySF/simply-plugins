@@ -390,6 +390,9 @@ importers:
       '@salesforce/core':
         specifier: ^8.30.0
         version: 8.32.6
+      '@salesforce/kit':
+        specifier: ^3.2.6
+        version: 3.2.6
       '@salesforce/sf-plugins-core':
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
@@ -400,8 +403,8 @@ importers:
         specifier: ^2.0.12
         version: 2.0.12
       '@simplysf/simply-document-core':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^1.1.0
+        version: 1.1.0
     devDependencies:
       '@oclif/plugin-command-snapshot':
         specifier: ^5.4.0
@@ -412,6 +415,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: ^4.1.12
         version: 4.1.12(vitest@4.1.12)
+      jszip:
+        specifier: ^3.10.1
+        version: 3.10.2
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
@@ -3184,8 +3190,8 @@ packages:
     resolution: {integrity: sha512-I37HbLKSbV9IywyiJRs40Vju1T9enexcq1NhR7PcW6J3NP62Iy6exXv1wsb3vlKu8g/9k7w+1q6mJmq6p8F/eg==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-document-core@1.0.1':
-    resolution: {integrity: sha512-5B0KUjFr+g2dJgbhqO6m9mU+0Va8v4pejxykjIL84ZMe13H63znjA6TEEFkVn5U4ww/CWF7XIt1L8F8PJFE93Q==}
+  '@simplysf/simply-document-core@1.1.0':
+    resolution: {integrity: sha512-98n8LAqq5ntD+LBUQPCqONjUCYoomscyVMVsmLRLHvYzjrz/4ZGFDcUWXh9MxoO978JoNk/WCnBC3JaLICLOgg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-flow-core@1.0.1':
@@ -11120,7 +11126,7 @@ snapshots:
       graphology: 0.26.0(graphology-types@0.24.8)
       graphology-traversal: 0.3.1(graphology-types@0.24.8)
       graphology-types: 0.24.8
-      jszip: 3.10.1
+      jszip: 3.10.2
       object-treeify: 2.1.1
     transitivePeerDependencies:
       - supports-color
@@ -11480,7 +11486,7 @@ snapshots:
       csv-parse: 7.0.3
       csv-stringify: 6.9.0
 
-  '@simplysf/simply-document-core@1.0.1':
+  '@simplysf/simply-document-core@1.1.0':
     dependencies:
       handlebars: 4.7.10
 
@@ -13449,7 +13455,7 @@ snapshots:
       archiver: 5.3.2
       dayjs: 1.11.23
       fast-csv: 4.3.6
-      jszip: 3.10.1
+      jszip: 3.10.2
       readable-stream: 3.6.2
       saxes: 5.0.1
       tmp: 0.2.7
