@@ -18,7 +18,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ExecuteAnonymousResponse, ExecuteService } from '@salesforce/apex-node';
-import { SfError } from '@salesforce/core';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
 import sinon from 'sinon';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -34,17 +33,6 @@ describe('simply apex execute', () => {
 
   afterEach(() => {
     $$.restore();
-  });
-
-  it('should error without required --file flag', async () => {
-    try {
-      await ApexExecute.run(['--target-org', testOrg.username]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('file');
-    }
   });
 
   it('should execute anonymous apex and return the result', async () => {

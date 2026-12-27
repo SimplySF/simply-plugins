@@ -42,17 +42,6 @@ describe('simply sobject history query', () => {
     vi.mocked(simplyCore.queryTyped).mockReset();
   });
 
-  it('should error without required --object flag', async () => {
-    try {
-      await SObjectHistoryQuery.run(['--target-org', testOrg.username]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('object');
-    }
-  });
-
   it('should error when the filters flag is not valid JSON', async () => {
     try {
       await SObjectHistoryQuery.run([

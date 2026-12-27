@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-sf-mcp@1.0.1...@simplysf/simply-sf-mcp@1.0.2) (2026-12-27)
+
+### Bug Fixes
+
+- **deps:** bump @modelcontextprotocol/sdk from 1.32.2 to 1.32.3 ([#218](https://github.com/SimplySF/simply-plugins/issues/218)) ([9400b93](https://github.com/SimplySF/simply-plugins/commit/9400b938f7e5670ee1cdc8915bfe29e6406d15e6))
+
 ## [1.0.1](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-sf-mcp@1.0.0...@simplysf/simply-sf-mcp@1.0.1) (2026-12-24)
 
 **Note:** Version bump only for package @simplysf/simply-sf-mcp

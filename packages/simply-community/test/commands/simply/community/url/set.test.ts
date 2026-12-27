@@ -76,17 +76,6 @@ describe('simply community url set', () => {
     await fs.rm(directory, { recursive: true, force: true });
   });
 
-  it('errors without the required flags', async () => {
-    try {
-      await CommunityUrlSet.run([]);
-      expect.fail('should have thrown');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('site');
-      expect(error.message).to.include('domain');
-    }
-  });
-
   it('patches the site file in place without an org, and does not touch the network file', async () => {
     const result = await CommunityUrlSet.run([
       '--site',

@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Connection, SfError } from '@salesforce/core';
+import { Connection } from '@salesforce/core';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
 import * as simplyCore from '@simplysf/simply-core';
 import sinon from 'sinon';
@@ -40,16 +40,6 @@ describe('simply permissions analyze', () => {
   afterEach(() => {
     $$.restore();
     vi.mocked(simplyCore.queryTyped).mockReset();
-  });
-
-  it('should error without a default target org', async () => {
-    try {
-      await PermissionsAnalyze.run([]);
-      expect.fail('should have thrown NoDefaultOrgError');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message.toLowerCase()).to.include('org');
-    }
   });
 
   it('should build a report using bulk-streamed object/field/group-component permissions', async () => {

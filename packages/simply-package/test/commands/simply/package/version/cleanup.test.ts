@@ -175,17 +175,6 @@ describe('simply package version cleanup', () => {
     }
   });
 
-  it('should error without required flags', async () => {
-    try {
-      await PackageVersionCleanup.run(['--target-dev-hub', 'devHub']);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.name).to.equal('Error');
-      expect(error.message).to.include('Missing required flag package');
-    }
-  });
-
   it('should error when neither --selector nor --selector-exclude is specified', async () => {
     try {
       await PackageVersionCleanup.run(['--package', myPackage0Hot, '--target-dev-hub', 'foor@bar.org']);

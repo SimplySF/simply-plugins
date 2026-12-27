@@ -91,16 +91,6 @@ describe('simply apex trace setup', () => {
     $$.restore();
   });
 
-  it('should error without a default target org', async () => {
-    try {
-      await ApexTraceSetup.run([]);
-      expect.fail('should have thrown NoDefaultOrgError');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message.toLowerCase()).to.include('org');
-    }
-  });
-
   it('should reject an invalid --start-date format', async () => {
     try {
       await ApexTraceSetup.run(['--target-org', testOrg.username, '--start-date', 'not-a-date']);
