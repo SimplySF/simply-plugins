@@ -200,6 +200,7 @@ const OTHER_PLUGIN_DIRS = [
   'simply-community',
   'simply-data',
   'simply-flow',
+  'simply-org',
   'simply-package',
   'simply-permissions',
   'simply-project',

@@ -23,6 +23,7 @@ sf plugins install @simplysf/simply-community
 sf plugins install @simplysf/simply-data
 sf plugins install @simplysf/simply-document
 sf plugins install @simplysf/simply-flow
+sf plugins install @simplysf/simply-org
 sf plugins install @simplysf/simply-package
 sf plugins install @simplysf/simply-permissions
 sf plugins install @simplysf/simply-project
@@ -42,6 +43,7 @@ sf plugins install @simplysf/simply-sobject
 | [`simply-data`](/plugins/simply-data/)               | Uploading and downloading files in a Salesforce org                       |
 | [`simply-document`](/document/)                      | Generating project documentation and change reports                       |
 | [`simply-flow`](/plugins/simply-flow/)               | Deleting Flows and pruning obsolete Flow versions for destructive deploys |
+| [`simply-org`](/plugins/simply-org/)                 | Logging in to an org with client credentials                              |
 | [`simply-package`](/plugins/simply-package/)         | Package dependencies and versions, and installed package components       |
 | [`simply-permissions`](/plugins/simply-permissions/) | Analyzing and building permission sets                                    |
 | [`simply-project`](/plugins/simply-project/)         | Working with Salesforce project metadata                                  |

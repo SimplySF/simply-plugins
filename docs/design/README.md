@@ -120,6 +120,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0080](0080-turborepo-task-running.md)                               | Turborepo for build, lint, and test tasks                                             | Implemented                                         |
 | [0081](0081-cicd-pre-install-post-install.md)                        | `pre-install` stage and post-install scripts for `simply cicd deploy`                 | Implemented                                         |
 | [0082](0082-document-org-source.md)                                  | `--target-org` for `simply document generate` and `erd`                               | Accepted                                            |
+| [0083](0083-org-login-client-credentials.md)                         | `simply org login client-credentials`                                                 | In progress                                         |
 
 ## Template
 

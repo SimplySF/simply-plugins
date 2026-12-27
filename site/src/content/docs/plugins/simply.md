@@ -2278,7 +2278,7 @@ FLAG DESCRIPTIONS
     available partials.
 ```
 
-_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.2/packages/simply-document/lib/commands/simply/document/diff.js)_
+_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.3/packages/simply-document/lib/commands/simply/document/diff.js)_
 
 ## `sf simply document erd`
 
@@ -2327,7 +2327,7 @@ EXAMPLES
   $ sf simply document erd --directory force-app --output-file erd.md --title "Billing data model"
 ```
 
-_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.2/packages/simply-document/lib/commands/simply/document/erd.js)_
+_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.3/packages/simply-document/lib/commands/simply/document/erd.js)_
 
 ## `sf simply document generate`
 
@@ -2373,7 +2373,7 @@ FLAG DESCRIPTIONS
     for the data shape.
 ```
 
-_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.2/packages/simply-document/lib/commands/simply/document/generate.js)_
+_See code: [@simplysf/simply-document](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-document@1.0.3/packages/simply-document/lib/commands/simply/document/generate.js)_
 
 ## `sf simply flow delete`
 
@@ -2459,6 +2459,80 @@ EXAMPLES
 ```
 
 _See code: [@simplysf/simply-flow](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-flow@1.0.1/packages/simply-flow/lib/commands/simply/flow/version/prune.js)_
+
+## `sf simply org login client-credentials`
+
+Log in to a Salesforce org using the OAuth 2.0 client credentials flow.
+
+```
+USAGE
+  $ sf simply org login client-credentials -i <value> -r <value> [--json] [--flags-dir <value>] [-f <value>] [-a
+  <value>] [-s] [-d]
+
+FLAGS
+  -a, --alias=<value>               Alias for the org.
+  -d, --set-default-dev-hub         Set the org as the default Dev Hub.
+  -f, --client-secret-file=<value>  Path to a file containing the app's consumer secret. Required unless the
+                                    SIMPLY_ORG_CLIENT_SECRET environment variable is set.
+  -i, --client-id=<value>           (required) Consumer key (also called client ID) of the app.
+  -r, --instance-url=<value>        (required) My Domain URL of the org, such as https://mycompany.my.salesforce.com.
+  -s, --set-default                 Set the org as the default that all org-related commands run against.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Log in to a Salesforce org using the OAuth 2.0 client credentials flow.
+
+  Use this command in automated environments, such as CI/CD jobs, when you have an app's consumer key and consumer
+  secret. Salesforce CLI has no built-in login for this flow. After you log in, the org works with the --target-org flag
+  of any "sf" command.
+
+  Complete these steps in the org before you run this command:
+
+  1. Create an external client app or connected app with OAuth enabled, and give it the "api" scope and the "id" or
+  "openid" scope.
+  2. Enable the client credentials flow on the app.
+  3. In the app's policies, set the user to run as. Every command you run against the org runs as that user, which is
+  why this command has no --username flag.
+
+  Provide the consumer secret in a file with --client-secret-file, or in the SIMPLY_ORG_CLIENT_SECRET environment
+  variable. If you provide both, the file is used. No flag takes the secret itself, because command lines are saved in
+  shell history and CI logs.
+
+  The login isn't renewed when its access token expires, unlike with "sf org login jwt", because the secret isn't
+  stored. When commands start failing with INVALID_SESSION_ID, run this command again. How long a token lasts depends on
+  the org's session settings.
+
+  If the user is already logged in on this computer, this login replaces the existing one and keeps its aliases.
+
+EXAMPLES
+  Log in to an org and give it an alias, reading the consumer secret from a file:
+
+    $ sf simply org login client-credentials --client-id 04580y4051234051 --client-secret-file ./client-secret.txt \
+      --instance-url https://mycompany.my.salesforce.com --alias ci-org
+
+  Log in to a sandbox and make it the default org, with the consumer secret in the SIMPLY_ORG_CLIENT_SECRET
+  environment variable:
+
+    $ sf simply org login client-credentials --client-id 04580y4051234051 --instance-url \
+      https://mycompany--dev.sandbox.my.salesforce.com --set-default
+
+  Log in to an org and make it the default Dev Hub:
+
+    $ sf simply org login client-credentials --client-id 04580y4051234051 --client-secret-file ./client-secret.txt \
+      --instance-url https://mycompany.my.salesforce.com --alias ci-dev-hub --set-default-dev-hub
+
+FLAG DESCRIPTIONS
+  -r, --instance-url=<value>  My Domain URL of the org, such as https://mycompany.my.salesforce.com.
+
+    The client credentials flow only works on the org's own domain, so https://login.salesforce.com and
+    https://test.salesforce.com aren't accepted. Neither is a Lightning URL (.lightning.force.com). To find the URL,
+    look up My Domain in Setup.
+```
+
+_See code: [@simplysf/simply-org](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-org@1.0.0/packages/simply-org/lib/commands/simply/org/login/client-credentials.js)_
 
 ## `sf simply package component list`
 
@@ -3051,7 +3125,7 @@ FLAG DESCRIPTIONS
     The path to write the generated HTML report to.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/analyze.js)_
 
 ## `sf simply permissions assignment delete`
 
@@ -3094,7 +3168,7 @@ EXAMPLES
   $ sf simply permissions assignment delete --permission-set-group-name My_Permission_Set_Group --target-org myOrg
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/assignment/delete.js)_
 
 ## `sf simply permissions build`
 
@@ -3243,7 +3317,7 @@ FLAG DESCRIPTIONS
     Required to build a single permission set.
 ```
 
-_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.1/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
+_See code: [@simplysf/simply-permissions](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-permissions@5.2.2/packages/simply-permissions/lib/commands/simply/permissions/build.js)_
 
 ## `sf simply project release create`
 
@@ -3370,7 +3444,7 @@ EXAMPLES
     $ sf simply project release create --type minor --message "chore: PROJ-123 bump version to {VERSION}"
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/release/create.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/release/create.js)_
 
 ## `sf simply project release roll-forward`
 
@@ -3446,7 +3520,7 @@ EXAMPLES
     $ sf simply project release roll-forward --no-push
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/release/roll-forward.js)_
 
 ## `sf simply project update api-version`
 
@@ -3485,7 +3559,7 @@ FLAG DESCRIPTIONS
     The path to the Salesforce project directory to scan for metadata files.
 ```
 
-_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.1/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
+_See code: [@simplysf/simply-project](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-project@1.11.2/packages/simply-project/lib/commands/simply/project/update/api-version.js)_
 
 ## `sf simply schema generate`
 
@@ -3812,7 +3886,7 @@ FLAG DESCRIPTIONS
     OwnerId, are skipped.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/backup.js)_
 
 ## `sf simply sobject deduplicate`
 
@@ -3866,7 +3940,7 @@ FLAG DESCRIPTIONS
     The directory to write the generated CSV files to. Defaults to ./temp/<primaryObjectApiName>.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/deduplicate.js)_
 
 ## `sf simply sobject history export`
 
@@ -3920,7 +3994,7 @@ FLAG DESCRIPTIONS
     The start of the date range to export history for, inclusive.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/export.js)_
 
 ## `sf simply sobject history query`
 
@@ -3976,7 +4050,7 @@ FLAG DESCRIPTIONS
     The API name of the SObject to query field history for (e.g. Account or Custom_Object__c).
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/query.js)_
 
 ## `sf simply sobject history schema`
 
@@ -4014,4 +4088,4 @@ FLAG DESCRIPTIONS
     The directory to save the generated CSV and HTML report files to. Defaults to the current directory.
 ```
 
-_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.2.1/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_
+_See code: [@simplysf/simply-sobject](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-sobject@2.3.0/packages/simply-sobject/lib/commands/simply/sobject/history/schema.js)_

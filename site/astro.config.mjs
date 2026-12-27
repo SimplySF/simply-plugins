@@ -56,6 +56,7 @@ export default defineConfig({
               ],
             },
             { label: 'Flow', slug: 'plugins/simply-flow' },
+            { label: 'Org', slug: 'plugins/simply-org' },
             { label: 'Package', slug: 'plugins/simply-package' },
             { label: 'Permissions', slug: 'plugins/simply-permissions' },
             { label: 'Project', slug: 'plugins/simply-project' },

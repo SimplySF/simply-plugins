@@ -128,6 +128,9 @@ importers:
       '@simplysf/simply-flow':
         specifier: workspace:^1.0.1
         version: link:../simply-flow
+      '@simplysf/simply-org':
+        specifier: workspace:^1.0.0
+        version: link:../simply-org
       '@simplysf/simply-package':
         specifier: workspace:^4.6.1
         version: link:../simply-package
@@ -449,6 +452,37 @@ importers:
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+
+  packages/simply-org:
+    dependencies:
+      '@oclif/core':
+        specifier: ^4.11.2
+        version: 4.14.0
+      '@salesforce/core':
+        specifier: ^8.30.0
+        version: 8.32.6
+      '@salesforce/sf-plugins-core':
+        specifier: ^12.2.16
+        version: 12.2.28(@types/node@26.6.12)
+      '@simplysf/simply-core':
+        specifier: ^1.17.0
+        version: 1.17.0
+    devDependencies:
+      '@jsforce/jsforce-node':
+        specifier: ^3.13.4
+        version: 3.13.4
+      '@oclif/plugin-command-snapshot':
+        specifier: ^5.4.0
+        version: 5.4.0
+      '@salesforce/plugin-command-reference':
+        specifier: ^3.1.171
+        version: 3.1.171(@types/node@26.6.12)(supports-color@8.1.1)
+      '@vitest/coverage-v8':
+        specifier: ^4.1.12
+        version: 4.1.12(vitest@4.1.12)
+      vitest:
+        specifier: ^4.1.12
+        version: 4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
 
   packages/simply-package:
     dependencies:
@@ -10195,8 +10229,8 @@ snapshots:
       base64url: 3.0.1
       csv-parse: 5.6.0
       csv-stringify: 6.9.0
-      faye: 1.4.1
-      form-data: 4.0.6
+      faye: 1.5.1
+      form-data: 4.0.7
       multistream: 3.1.0
       undici: 8.14.1
       xml2js: 0.6.2
@@ -11108,7 +11142,7 @@ snapshots:
 
   '@salesforce/packaging@4.27.8(supports-color@8.1.1)':
     dependencies:
-      '@jsforce/jsforce-node': 3.10.24
+      '@jsforce/jsforce-node': 3.13.4
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/schemas': 1.10.3
@@ -11497,7 +11531,7 @@ snapshots:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.14.2
+      '@simplysf/simply-core': 1.17.0
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -11515,7 +11549,7 @@ snapshots:
   '@simplysf/simply-permissions-core@1.0.1(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.16.0
+      '@simplysf/simply-core': 1.17.0
       '@simplysf/simply-report': 1.0.10
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.1.0
@@ -11558,7 +11592,7 @@ snapshots:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.16.0
+      '@simplysf/simply-core': 1.17.0
       fast-xml-parser: 5.12.1
       undici: 8.14.1
     transitivePeerDependencies:
@@ -17687,6 +17721,34 @@ snapshots:
   vitefu@1.1.4(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)):
     optionalDependencies:
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
+
+  vitest@4.1.12(@types/node@26.6.12)(@vitest/coverage-v8@4.1.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)):
+    dependencies:
+      '@vitest/expect': 4.1.12
+      '@vitest/mocker': 4.1.12(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1))
+      '@vitest/pretty-format': 4.1.12
+      '@vitest/runner': 4.1.12
+      '@vitest/snapshot': 4.1.12
+      '@vitest/spy': 4.1.12
+      '@vitest/utils': 4.1.12
+      es-module-lexer: 2.3.2
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      obug: 2.2.1
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      std-env: 4.3.0
+      tinybench: 2.9.0
+      tinyexec: 1.3.1
+      tinyglobby: 0.2.17
+      tinyrainbow: 3.2.0
+      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 26.6.12
+      '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
+    transitivePeerDependencies:
+      - msw
 
   vitest@4.1.12(@types/node@26.6.6)(@vitest/coverage-v8@4.1.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.6.1)(yaml@2.9.1)):
     dependencies:

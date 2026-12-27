@@ -608,6 +608,23 @@
   },
   {
     "alias": [],
+    "command": "simply:org:login:client-credentials",
+    "flagAliases": [],
+    "flagChars": ["a", "d", "f", "i", "r", "s"],
+    "flags": [
+      "alias",
+      "client-id",
+      "client-secret-file",
+      "flags-dir",
+      "instance-url",
+      "json",
+      "set-default",
+      "set-default-dev-hub"
+    ],
+    "plugin": "@simplysf/simply-org"
+  },
+  {
+    "alias": [],
     "command": "simply:package:component:list",
     "flagAliases": [],
     "flagChars": ["o", "p"],

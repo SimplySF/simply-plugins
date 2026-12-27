@@ -78,7 +78,7 @@ FLAG DESCRIPTIONS
     auto uses the REST API at or under 2,000 records and Bulk API 2.0 above.
 ```
 
-_See code: [lib/commands/simply/data/export.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/export.js)_
+_See code: [lib/commands/simply/data/export.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/export.js)_
 
 ## `sf simply data file upload`
 
@@ -134,7 +134,7 @@ FLAG DESCRIPTIONS
     Setup and Configuration" permission — the command warns and proceeds rather than failing.
 ```
 
-_See code: [lib/commands/simply/data/file/upload.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/file/upload.js)_
+_See code: [lib/commands/simply/data/file/upload.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/file/upload.js)_
 
 ## `sf simply data files download`
 
@@ -196,7 +196,7 @@ FLAG DESCRIPTIONS
     Provide a WHERE clause to allow the plugin to specify which ContentVersion records should be downloaded.
 ```
 
-_See code: [lib/commands/simply/data/files/download.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/files/download.js)_
+_See code: [lib/commands/simply/data/files/download.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/files/download.js)_
 
 ## `sf simply data files upload`
 
@@ -262,7 +262,7 @@ FLAG DESCRIPTIONS
     quasi concurrent uploads. Please note that setting this value too high can cause performance issues.
 ```
 
-_See code: [lib/commands/simply/data/files/upload.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/files/upload.js)_
+_See code: [lib/commands/simply/data/files/upload.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/files/upload.js)_
 
 ## `sf simply data import`
 
@@ -397,4 +397,4 @@ FLAG DESCRIPTIONS
     Bulk API 2.0 always runs in parallel.
 ```
 
-_See code: [lib/commands/simply/data/import.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@3.2.1/packages/simply-data/lib/commands/simply/data/import.js)_
+_See code: [lib/commands/simply/data/import.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-data@4.0.0/packages/simply-data/lib/commands/simply/data/import.js)_

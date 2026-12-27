@@ -25,7 +25,7 @@ All variables use the form `SIMPLY_CICD_<FLAG_NAME>`, uppercased with hyphens co
 
 ### Org aliases (deploy, build, notify commands)
 
-`simply-cicd` never authenticates Salesforce orgs itself — every flag below just takes the alias or username of an org that must already be authenticated by the pipeline before the command runs, however it chooses to do that (`sf org login jwt`, `sf org login web`, `sf org login sfdx-url`, or the Client Credentials flow available via `@simplysf/simply-core`).
+`simply-cicd` never authenticates Salesforce orgs itself — every flag below just takes the alias or username of an org that must already be authenticated by the pipeline before the command runs, however it chooses to do that (`sf org login jwt`, `sf org login web`, `sf org login sfdx-url`, or [`sf simply org login client-credentials`](/plugins/simply-org/)).
 
 | Flag               | Environment variable         |
 | ------------------ | ---------------------------- |
