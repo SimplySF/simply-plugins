@@ -3053,7 +3053,7 @@ Match a Salesforce project's package dependencies to another project's.
 ```
 USAGE
   $ sf simply package dependencies sync -s <value> [--json] [--flags-dir <value>] [--source-ref <value>] [--source-path <value>]
-    [--source-package <value>] [-p <value>...] [--add-missing] [--remove-extra] [--dry-run]
+    [--source-package <value>] [-p <value>...] [--upgrade-only] [--add-missing] [--remove-extra] [--dry-run]
 
 FLAGS
   -p, --package=<value>...      Name of a package in this project to change. Can be specified multiple times.
@@ -3064,6 +3064,7 @@ FLAGS
       --source-package=<value>  Name of the one package in the source to read dependencies from.
       --source-path=<value>     Folder inside the source that holds its sfdx-project.json.
       --source-ref=<value>      Branch, tag, or full commit SHA to read from the source repository.
+      --upgrade-only            Change a version only when the source's is newer.
 
 GLOBAL FLAGS
   --flags-dir=<value>  Import flag values from a directory.
@@ -3078,7 +3079,7 @@ DESCRIPTION
 
   By default, only the versions of packages that both projects depend on change. Packages that only one of them has are
   listed, and left as they are. Use --add-missing and --remove-extra for a full match. A version can go down as well as
-  up; the output marks each one that goes down.
+  up; the output marks each one that goes down. Use --upgrade-only to leave those as they are.
 
   These are never changed, added, or removed: packages this project builds itself, and packages listed under
   plugins.simply.dependencies.ignore in sfdx-project.json.
@@ -3091,6 +3092,10 @@ EXAMPLES
   Use the versions that a project in a neighboring folder uses:
 
     $ sf simply package dependencies sync --source ../release-project
+
+  Take only newer versions, and never move one down:
+
+    $ sf simply package dependencies sync --source ../release-project --upgrade-only
 
   Use the versions from a GitHub repository, at a tag:
 
@@ -3134,6 +3139,12 @@ FLAG DESCRIPTIONS
   --source-ref=<value>  Branch, tag, or full commit SHA to read from the source repository.
 
     The default is the repository's default branch. Only for a git URL.
+
+  --upgrade-only  Change a version only when the source's is newer.
+
+    A version that isn't certain to be newer is left as it is and listed as "Not an upgrade". That includes moving from
+    the latest build to a numbered build of the same version, and an ID that no alias gives a version for. This doesn't
+    affect --add-missing or --remove-extra.
 ```
 
 _See code: [@simplysf/simply-package](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/dependencies/sync.js)_

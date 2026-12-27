@@ -61,6 +61,11 @@ export default class PackageDependenciesSync extends SfCommand<DependencySyncRes
       char: 'p',
       multiple: true,
     }),
+    'upgrade-only': Flags.boolean({
+      summary: messages.getMessage('flags.upgrade-only.summary'),
+      description: messages.getMessage('flags.upgrade-only.description'),
+      default: false,
+    }),
     'add-missing': Flags.boolean({
       summary: messages.getMessage('flags.add-missing.summary'),
       description: messages.getMessage('flags.add-missing.description'),
@@ -88,6 +93,7 @@ export default class PackageDependenciesSync extends SfCommand<DependencySyncRes
       sourcePath: flags['source-path'],
       sourcePackage: flags['source-package'],
       packages: flags.package,
+      upgradeOnly: flags['upgrade-only'],
       addMissing: flags['add-missing'],
       removeExtra: flags['remove-extra'],
       dryRun: flags['dry-run'],

@@ -95,6 +95,15 @@ describe('simply package dependencies sync', () => {
     expect(dependencies(1)).toStrictEqual(['lib@1.0.0-1']);
   });
 
+  it('keeps a newer version with --upgrade-only', async () => {
+    writeProject('app', { one: ['lib@2.5.0-1'], two: ['lib@1.0.0-1'] });
+    const result = await PackageDependenciesSync.run([...source, '--upgrade-only']);
+
+    expect(result.rows.slice(0, 2).map((row) => row.status)).toStrictEqual(['Not an upgrade', 'Updated']);
+    expect(dependencies(0)).toStrictEqual(['lib@2.5.0-1']);
+    expect(dependencies(1)).toStrictEqual(['lib@2.0.0-1']);
+  });
+
   it('writes nothing with --dry-run', async () => {
     const result = await PackageDependenciesSync.run([...source, '--dry-run']);
 

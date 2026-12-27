@@ -6,7 +6,7 @@ Match a Salesforce project's package dependencies to another project's.
 
 Reads the sfdx-project.json of another project, the source, and gives this project the same package versions. The source can be a local folder or a git repository on any host, such as GitHub or GitLab. The source is never changed, and no org or Dev Hub is needed.
 
-By default, only the versions of packages that both projects depend on change. Packages that only one of them has are listed, and left as they are. Use --add-missing and --remove-extra for a full match. A version can go down as well as up; the output marks each one that goes down.
+By default, only the versions of packages that both projects depend on change. Packages that only one of them has are listed, and left as they are. Use --add-missing and --remove-extra for a full match. A version can go down as well as up; the output marks each one that goes down. Use --upgrade-only to leave those as they are.
 
 These are never changed, added, or removed: packages this project builds itself, and packages listed under plugins.simply.dependencies.ignore in sfdx-project.json.
 
@@ -51,6 +51,14 @@ Name of a package in this project to change. Can be specified multiple times.
 # flags.package.description
 
 The default is every package directory in this project.
+
+# flags.upgrade-only.summary
+
+Change a version only when the source's is newer.
+
+# flags.upgrade-only.description
+
+A version that isn't certain to be newer is left as it is and listed as "Not an upgrade". That includes moving from the latest build to a numbered build of the same version, and an ID that no alias gives a version for. This doesn't affect --add-missing or --remove-extra.
 
 # flags.add-missing.summary
 
@@ -97,6 +105,10 @@ Nothing to change in sfdx-project.json.
 - Use the versions that a project in a neighboring folder uses:
 
   <%= config.bin %> <%= command.id %> --source ../release-project
+
+- Take only newer versions, and never move one down:
+
+  <%= config.bin %> <%= command.id %> --source ../release-project --upgrade-only
 
 - Use the versions from a GitHub repository, at a tag:
 

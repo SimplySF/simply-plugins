@@ -39,7 +39,7 @@ supplies messages and the table.
 ```
 sf simply package dependencies sync --source <folder or git URL>
     [--source-ref <ref>] [--source-path <dir>] [--source-package <name>]
-    [--package <name>...] [--add-missing] [--remove-extra] [--dry-run] [--json]
+    [--package <name>...] [--upgrade-only] [--add-missing] [--remove-extra] [--dry-run] [--json]
 ```
 
 ```
@@ -61,6 +61,7 @@ sf simply package dependencies sync --source git@gitlab.acme.com:salesforce/rele
 | `--source-path`    | the root              | Folder inside the source that holds its `sfdx-project.json`, for monorepos. Relative, with no `..`. |
 | `--source-package` | every directory       | Read dependencies only from the source package directory with this `package` name.                  |
 | `--package`, `-p`  | every directory       | Change only the package directory with this `package` name in the current project. Can be repeated. |
+| `--upgrade-only`   | off                   | Change a version only when the source's is newer.                                                   |
 | `--add-missing`    | off                   | Also add packages that only the source depends on.                                                  |
 | `--remove-extra`   | off                   | Also remove packages that the source doesn't depend on.                                             |
 | `--dry-run`        | off                   | Print the plan and write nothing.                                                                   |
@@ -115,6 +116,10 @@ For each selected package directory in the current project:
 - **Both projects have the package, with different versions.** The entry takes the source's version,
   whether that's a pinned alias or a `versionNumber` such as `1.8.0.LATEST`, including `branch`. The
   version can go down as well as up, and the output marks it when it goes down.
+- **With `--upgrade-only`, the source's version isn't newer.** The entry is left alone, as `Not an
+upgrade`. The point of the flag is that nothing moves down, so a version that isn't certain to be
+  newer counts too: `1.8.0.LATEST` to `1.8.0-4`, or an ID that no alias gives a version for. A numbered
+  build to `LATEST` of the same version is an upgrade.
 - **Only the current project has it.** It's left alone and reported, or removed with `--remove-extra`.
 - **Only the source has it.** It's reported, or added with `--add-missing`. The new entry goes right
   after the entry that comes before it in the source, because Salesforce installs dependencies in
@@ -160,7 +165,7 @@ nebula-logger                                 4.14.0-1       Not in this project
 ```
 
 Statuses are `Updated`, `Added`, `Removed`, `In sync`, `Not in source`, `Not in this project`,
-`Ignored`, and `Own package`. With `--dry-run` the first three read `Would update`, `Would add`, and
+`Not an upgrade`, `Ignored`, and `Own package`. With `--dry-run` the first three read `Would update`, `Would add`, and
 `Would remove`. `--json` returns the same rows, plus the source and, for a git URL, the commit SHA
 that was read, and `written`, which says whether the file changed.
 
@@ -190,6 +195,10 @@ one file from either host. But a provider requires a token even for a public rep
 told the platform and host for self-managed instances, and covers only those two hosts. `git` reuses
 credentials the developer already has. This is the same choice 0058 made for `clone`. The cost is that
 CI jobs must have `git` credentials for the source repository, which a job token can supply.
+
+**Upgrade-only as the default.** The source is meant to be the agreed set, and a project that's ahead
+of it is as out of line as one that's behind. The output marks each version that goes down, and
+`--upgrade-only` is there for projects that may run ahead.
 
 **`owner/repo` shorthand.** It looks the same as a relative folder, and doesn't say whether it means
 GitHub or GitLab. A URL is unambiguous.
