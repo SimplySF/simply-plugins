@@ -64,7 +64,7 @@
     "@oclif/core": "^4.11.2",
     "@salesforce/core": "^8.30.0",
     "@salesforce/sf-plugins-core": "^12.2.16",
-    "@simplysf/simply-core": "^1.17.0"
+    "@simplysf/simply-core": "^1.17.3"
   },
   "devDependencies": {
     "@jsforce/jsforce-node": "^3.13.4",

@@ -471,8 +471,8 @@ importers:
         specifier: ^12.2.16
         version: 12.2.28(@types/node@26.6.12)
       '@simplysf/simply-core':
-        specifier: ^1.17.0
-        version: 1.17.0
+        specifier: ^1.17.3
+        version: 1.17.3
     devDependencies:
       '@jsforce/jsforce-node':
         specifier: ^3.13.4
@@ -3218,6 +3218,10 @@ packages:
 
   '@simplysf/simply-core@1.17.0':
     resolution: {integrity: sha512-eBECU37ZpHz3nt48GMI+nbMxVBkE8gPQV8Km2Ix+Ndp9jrga+gf0Y/w7drUIkPb2zhzRm0bTr2ZLxgWG/bHUww==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-core@1.17.3':
+    resolution: {integrity: sha512-Ry0X9vu5AR7TDWbsV/a2KlQ6nLJ1V7GQbIc2b71r6TMNo8Sttad2SgICEQsyqh3p1gQNheMVGP0X2Ef2J7phtQ==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-data-core@2.1.0':
@@ -11502,6 +11506,18 @@ snapshots:
       zod: 4.6.7
 
   '@simplysf/simply-core@1.17.0':
+    dependencies:
+      '@jsforce/jsforce-node': 3.13.4
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@simplysf/simply-gitlab-core': 0.15.0
+      csv-parse: 7.0.3
+      csv-stringify: 6.9.0
+      fast-xml-parser: 5.12.1
+      undici: 8.14.1
+      zod: 4.6.7
+
+  '@simplysf/simply-core@1.17.3':
     dependencies:
       '@jsforce/jsforce-node': 3.13.4
       '@salesforce/core': 8.32.6

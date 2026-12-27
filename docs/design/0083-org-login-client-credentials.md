@@ -84,8 +84,7 @@ Neither changes a signature.
 
 ## Implementation plan
 
-1. `simply-core`: the two fixes, with tests. Release it, then raise the `simply-core` range in `simply-org` to that
-   version. Until then the command works, but an earlier JWT login for the same user isn't fully replaced.
+1. `simply-core`: the two fixes, with tests. Released in 1.17.3, which `simply-org` requires.
 2. `simply-plugins`: scaffold `packages/simply-org`, then the command, messages and tests.
 3. Bundle it in `packages/simply`; regenerate both READMEs and `command-snapshot.json`.
 4. Docs site: `OTHER_PLUGIN_DIRS`, the sidebar entry, the plugin lists, and a mention in the `simply-cicd` login guides.
