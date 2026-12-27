@@ -2685,7 +2685,7 @@ FLAG DESCRIPTIONS
     look up My Domain in Setup.
 ```
 
-_See code: [@simplysf/simply-org](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-org@1.0.0/packages/simply-org/lib/commands/simply/org/login/client-credentials.js)_
+_See code: [@simplysf/simply-org](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-org@1.1.0/packages/simply-org/lib/commands/simply/org/login/client-credentials.js)_
 
 ## `sf simply package component list`
 

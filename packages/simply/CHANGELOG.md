@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.2.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.1.0...@simplysf/simply@8.2.0) (2026-12-27)
+
+### Features
+
+- **simply-org:** add org login client-credentials ([#229](https://github.com/SimplySF/simply-plugins/issues/229)) ([9736a47](https://github.com/SimplySF/simply-plugins/commit/9736a47be32e34bc98d962d14740e78d799bdf5b))
+
 ## [8.1.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.0.5...@simplysf/simply@8.1.0) (2026-12-27)
 
 ### Features
