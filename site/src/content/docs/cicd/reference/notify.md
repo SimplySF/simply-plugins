@@ -97,7 +97,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.1.3/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
+_See code: [lib/commands/simply/cicd/notify/build.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/build.js)_
 
 ## `sf simply cicd notify happy-soup`
 
@@ -188,7 +188,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.1.3/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
+_See code: [lib/commands/simply/cicd/notify/happy-soup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/happy-soup.js)_
 
 ## `sf simply cicd notify project`
 
@@ -286,7 +286,7 @@ FLAG DESCRIPTIONS
     jira.example.com/jira, is used as given. References are shown without links if no host can be resolved.
 ```
 
-_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.1.3/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
+_See code: [lib/commands/simply/cicd/notify/project.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/project.js)_
 
 ## `sf simply cicd notify teams`
 
@@ -318,4 +318,4 @@ EXAMPLES
   $ sf simply cicd notify teams --payload '{"text":"Deployment complete"}' --webhook-url https://outlook.office.com/webhook/... --enabled
 ```
 
-_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@1.1.3/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_
+_See code: [lib/commands/simply/cicd/notify/teams.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-cicd@0.34.5/packages/simply-cicd/lib/commands/simply/cicd/notify/teams.js)_

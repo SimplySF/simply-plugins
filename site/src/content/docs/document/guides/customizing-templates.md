@@ -259,7 +259,7 @@ The same data covers the security model: sharing settings on each object, permis
 
 - **Escaping.** `{{value}}` is HTML-escaped and `{{{value}}}` isn't. Use double braces for HTML and Confluence, triple braces for Markdown and plain text.
 - **`"false"` is true.** Flags such as `required`, `externalId`, and `unique` are the strings `"true"` and `"false"`, and `{{#if}}` treats any non-empty string as true. `{{#if required}}` only tells you the field has a value. Render the value to show it.
-- **No comparisons.** Only the Handlebars built-in helpers (`if`, `unless`, `each`, `with`, `lookup`, `log`) are available, plus `loud` for `generate` and the `changeTable` partial for `diff`. A template can't register helpers of its own, so it can't, for example, show only `Deleted` changes. Choose sections by metadata type instead.
+- **No comparisons.** Only the Handlebars built-in helpers (`if`, `unless`, `each`, `with`, `lookup`, `log`) are available, plus `loud` and `lineBreaks` for `generate` and the `changeTable` partial for `diff`. A template can't register helpers of its own, so it can't, for example, show only `Deleted` changes. Choose sections by metadata type instead.
 - **Optional fields.** Most fields are optional. Use `{{#if}}` or `{{else}}` to show something sensible when one is missing, and always before `loud`.
 - **Whitespace.** A Handlebars block tag on a line of its own leaves no blank line behind, which keeps Markdown tables intact. Keep `{{#each}}` and `{{/each}}` on their own lines inside a table, as the examples do.
 

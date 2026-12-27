@@ -40,7 +40,7 @@ describe('simply document erd', () => {
   const run = (source: string, output: string, extra: string[] = []) =>
     DocumentErd.run(['--directory', source, '--output-file', output, ...extra]);
 
-  it('requires both directory and output-file', async () => {
+  it('requires a source and output-file', async () => {
     await expect(DocumentErd.run(['--output-file', outputFile])).rejects.toThrow('directory');
     await expect(DocumentErd.run(['--directory', directory])).rejects.toThrow('output-file');
   });
@@ -55,6 +55,7 @@ describe('simply document erd', () => {
       externalObjects: [],
       unrelatedObjects: [],
       skippedFields: [],
+      source: { type: 'directory', directory },
     });
     expect(fs.readFileSync(outputFile, 'utf8')).toContain('No objects found');
   });
@@ -71,6 +72,7 @@ describe('simply document erd', () => {
       externalObjects: ['Account', 'User'],
       unrelatedObjects: ['Audit_Log__c'],
       skippedFields: [],
+      source: { type: 'directory', directory: fixture },
     });
     const markdown = fs.readFileSync(outputFile, 'utf8');
     expect(markdown).toContain('Invoice__c ||--o{ Invoice_Line__c : "Invoice__c"');

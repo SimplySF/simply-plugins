@@ -18,7 +18,14 @@ import fs from 'node:fs/promises';
 import { Messages } from '@salesforce/core';
 import { SfCommand, Flags } from '@salesforce/sf-plugins-core';
 import { buildEntityRelationshipDiagramMarkdown, buildEntityRelationshipModel } from '@simplysf/simply-document-core';
-import { scanProjectWithSpinner } from '../../../common/scanProject.js';
+import {
+  describeSource,
+  type DocumentSourceResult,
+  orgTitle,
+  resolveSource,
+  scanSource,
+  sourceFlags,
+} from '../../../common/documentSource.js';
 import { resolveHubs, resolveTitle } from '../../../common/erdOptions.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
@@ -33,14 +40,12 @@ export type DocumentErdResult = {
   externalObjects: string[];
   unrelatedObjects: string[];
   skippedFields: string[];
+  source: DocumentSourceResult;
 };
 
 const DEFAULT_HUBS = ['User'];
 
-/** Only these metadata types feed the ERD; everything else is skipped before parsing. */
-const ERD_METADATA_TYPES = ['CustomObject', 'CustomField'];
-
-/** Generate Mermaid ER diagrams from project metadata. */
+/** Generate Mermaid ER diagrams from a project's or an org's metadata. */
 export default class DocumentErd extends SfCommand<DocumentErdResult> {
   public static readonly summary = messages.getMessage('summary');
   public static readonly description = messages.getMessage('description');
@@ -48,12 +53,7 @@ export default class DocumentErd extends SfCommand<DocumentErdResult> {
 
   public static readonly flags = {
     ...SfCommand.baseFlags,
-    directory: Flags.directory({
-      summary: messages.getMessage('flags.directory.summary'),
-      char: 'd',
-      exists: true,
-      required: true,
-    }),
+    ...sourceFlags,
     'output-file': Flags.file({ summary: messages.getMessage('flags.output-file.summary'), required: true }),
     'max-objects': Flags.integer({ summary: messages.getMessage('flags.max-objects.summary'), default: 40, min: 2 }),
     hub: Flags.string({ summary: messages.getMessage('flags.hub.summary'), multiple: true, default: DEFAULT_HUBS }),
@@ -61,8 +61,10 @@ export default class DocumentErd extends SfCommand<DocumentErdResult> {
   };
 
   public async run(): Promise<DocumentErdResult> {
-    const { flags } = await this.parse(DocumentErd);
-    const data = await scanProjectWithSpinner(this, flags.directory, { types: ERD_METADATA_TYPES });
+    const { flags, metadata } = await this.parse(DocumentErd);
+    const source = resolveSource(flags, metadata.flags['target-org']?.setFromDefault === true);
+    // Only objects and their fields feed the ERD; everything else is skipped before parsing.
+    const data = await scanSource(this, source, ['CustomObject'], new Set(['CustomField']));
     const objects = [...data.standardObjects, ...data.customObjects];
 
     const { hubs, unknown } = resolveHubs(
@@ -78,7 +80,11 @@ export default class DocumentErd extends SfCommand<DocumentErdResult> {
     const { markdown, model, diagrams, unrelatedObjects } = buildEntityRelationshipDiagramMarkdown(objects, {
       maxObjects: flags['max-objects'],
       hubs,
-      title: await resolveTitle(flags.directory, flags.title),
+      title:
+        source.type === 'org'
+          ? await orgTitle(source.org, flags.title)
+          : await resolveTitle(source.directory, flags.title),
+      source: source.type === 'org' ? 'org' : 'project',
     });
     await fs.writeFile(flags['output-file'], markdown, 'utf-8');
     const summaries = diagrams.map((diagram) => ({
@@ -129,6 +135,7 @@ export default class DocumentErd extends SfCommand<DocumentErdResult> {
       externalObjects: model.entities.filter((entity) => entity.external).map((entity) => entity.name),
       unrelatedObjects,
       skippedFields: model.skippedFields,
+      source: describeSource(source),
     };
   }
 }
