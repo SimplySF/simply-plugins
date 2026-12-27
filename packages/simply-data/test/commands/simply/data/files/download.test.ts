@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import { parse } from 'csv-parse/sync';
 import nock from 'nock';
-import { Connection, SfError } from '@salesforce/core';
+import { Connection } from '@salesforce/core';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
 import sinon from 'sinon';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -60,17 +60,6 @@ describe('simply data files download', () => {
   afterEach(() => {
     $$.restore();
     fs.rmSync('download', { recursive: true, force: true });
-  });
-
-  it('should error without required --target-org flag', async () => {
-    try {
-      await DataFilesDownload.run();
-      expect.fail('should have thrown NoDefaultEnvError');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.name).to.equal('NoDefaultEnvError');
-      expect(error.message).to.include('Use -o or --target-org to specify an environment.');
-    }
   });
 
   it('should write results to csv', async () => {

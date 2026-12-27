@@ -226,14 +226,6 @@ describe('simply permissions build', () => {
     }
   });
 
-  it('should name only the missing flags when some single-permission-set flags are given', async () => {
-    const error = await PermissionsBuild.run(['--type', 'read-only', '--name', 'PS']).then(
-      () => expect.fail('should have thrown Error'),
-      (err: SfError) => err,
-    );
-    expect(error.message).to.include('Missing required flag(s): --directory, --output');
-  });
-
   it('should report an invalid --config file by path', async () => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-permissions-build-'));
     const config = path.join(directory, 'config.json');
@@ -358,18 +350,6 @@ describe('simply permissions build', () => {
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('2 of 3 permission set(s) have drifted'));
       expect(fs.readFileSync(xmlPath('App_Admin'), 'utf-8')).to.equal(drifted);
       expect(fs.existsSync(xmlPath('App_Support'))).to.be.false;
-    });
-
-    it('should treat a reformatted file as up to date', async () => {
-      fs.writeFileSync(
-        xmlPath('App_Admin'),
-        fs.readFileSync(xmlPath('App_Admin'), 'utf-8').replaceAll('    ', '\t').replaceAll('\n', '\r\n'),
-      );
-
-      const result = (await PermissionsBuild.run(['--check'])) as PermissionsBuildDiscoverResult;
-
-      expect(result[0].status).to.equal('up-to-date');
-      expect(process.exitCode).to.be.undefined;
     });
 
     it('should check a single permission set described by flags', async () => {

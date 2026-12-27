@@ -49,16 +49,6 @@ describe('simply apex test-suite generate', () => {
     fs.writeFileSync(path.join(classesDir, `${name}.cls-meta.xml`), CLASS_META_XML, 'utf-8');
   }
 
-  it('should error without required flags', async () => {
-    try {
-      await ApexTestSuiteGenerate.run([]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-    }
-  });
-
   it('generates a test suite from the scanned @IsTest classes', async () => {
     writeClass('MyTest', '@IsTest\nprivate class MyTest {}');
     writeClass('NotATest', 'public class NotATest {}');

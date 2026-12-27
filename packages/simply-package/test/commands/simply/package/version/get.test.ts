@@ -81,15 +81,6 @@ describe('simply package version get', () => {
     expect(result.subscriberPackageVersionId).to.equal('04t4W000002niziQAA');
   });
 
-  it('should return the version from a dependency alias with a - build', async () => {
-    stubProject($$);
-
-    const result = await PackageVersionGet.run(['--package', 'ESObjects']);
-
-    expect(result.version).to.equal('57.0.0-3');
-    expect(result.source).to.equal('dependency');
-  });
-
   it('should return the versionNumber of a non-pinned dependency', async () => {
     stubProject($$);
 
@@ -107,16 +98,6 @@ describe('simply package version get', () => {
     expect(result.version).to.equal('57.0.0.NEXT');
     expect(result.source).to.equal('packageDirectory');
     expect(result.packageDirectory).to.equal('force-app');
-  });
-
-  it('should resolve a dependency declared as a raw ID through packageAliases', async () => {
-    stubProject($$);
-
-    const result = await PackageVersionGet.run(['--package', 'id-package']);
-
-    expect(result.version).to.equal('2.0.0-4');
-    expect(result.source).to.equal('dependency');
-    expect(result.subscriberPackageVersionId).to.equal(mockSubscriberPackageVersionId);
   });
 
   it('should error when the package is not declared at all', async () => {

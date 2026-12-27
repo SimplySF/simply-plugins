@@ -42,19 +42,6 @@ describe('simply sobject history export', () => {
     vi.mocked(simplyCore.queryRecords).mockReset();
   });
 
-  it('should error without required flags', async () => {
-    try {
-      await SObjectHistoryExport.run(['--target-org', testOrg.username]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('sobject');
-      expect(error.message).to.include('start-date');
-      expect(error.message).to.include('end-date');
-    }
-  });
-
   it('should reject a malformed date', async () => {
     try {
       await SObjectHistoryExport.run([

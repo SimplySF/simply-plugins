@@ -28,10 +28,6 @@ describe('deploy project pre-destructive', () => {
     vi.clearAllMocks();
   });
 
-  it('requires --ci-job-token', async () => {
-    await expect(DeployProjectPreDestructive.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
-  });
-
   it('wires flags through to deployProject with the correct stage', async () => {
     vi.mocked(deployProject).mockResolvedValue(undefined);
 

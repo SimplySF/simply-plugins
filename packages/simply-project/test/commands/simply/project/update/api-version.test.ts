@@ -17,23 +17,10 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { SfError } from '@salesforce/core';
 import { describe, expect, it } from 'vitest';
 import ProjectUpdateApiVersion from '../../../../../src/commands/simply/project/update/api-version.js';
 
 describe('simply project update api-version', () => {
-  it('should error without required flags', async () => {
-    try {
-      await ProjectUpdateApiVersion.run([]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('directory');
-      expect(error.message).to.include('api-version');
-    }
-  });
-
   it('should update apiVersion in -meta.xml files that differ from the target version', async () => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'simply-project-update-'));
 

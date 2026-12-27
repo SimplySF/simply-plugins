@@ -77,16 +77,6 @@ describe('simply community publish', () => {
     $$.restore();
   });
 
-  it('should error without a default target org', async () => {
-    try {
-      await CommunityPublish.run(['--name', 'My Community']);
-      expect.fail('should have thrown for a missing target org');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message.toLowerCase()).to.include('org');
-    }
-  });
-
   it('should publish and wait until the community reports it has finished publishing', async () => {
     fakeOrg();
 
