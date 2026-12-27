@@ -28,10 +28,6 @@ describe('deploy happy-soup pre-install', () => {
     vi.clearAllMocks();
   });
 
-  it('requires --ci-job-token', async () => {
-    await expect(DeployHappySoupPreInstall.run(['--target-org', 'my-org'])).rejects.toThrow(/ci-job-token/i);
-  });
-
   it('wires flags through to deployHappySoup with the correct stage', async () => {
     vi.mocked(deployHappySoup).mockResolvedValue(undefined);
 

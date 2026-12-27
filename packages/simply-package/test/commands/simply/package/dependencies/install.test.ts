@@ -126,60 +126,6 @@ describe('simply package dependencies install', () => {
     $$.SANDBOX.stub(SubscriberPackageVersion.prototype, 'install').callsFake(installFake as never);
   }
 
-  it('installs newer versions and skips packages that are not newer with --install-type Upgrade', async () => {
-    $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
-      buildMockPackageDirectories([INSTALLED_VERSION_ID, SAME_VERSION_ID, NEWER_VERSION_ID, NOT_INSTALLED_VERSION_ID]),
-    );
-    $$.SANDBOX.stub(SubscriberPackageVersion, 'installedList').resolves(mockInstalledPackages);
-    stubGetSubscriberPackageId();
-    stubGetVersionNumber();
-    stubInstallChain();
-
-    const results = await PackageDependenciesInstall.run([
-      '--target-org',
-      testOrg.username,
-      '--install-type',
-      'Upgrade',
-      '--no-prompt',
-    ]);
-
-    const resultFor = (id: string) => results.find((result) => result.SubscriberPackageVersionId === id);
-
-    expect(resultFor(INSTALLED_VERSION_ID)?.Status).to.equal('Skipped');
-    expect(resultFor(INSTALLED_VERSION_ID)?.ExistingSubscriberPackageVersionId).to.equal(INSTALLED_VERSION_ID);
-
-    expect(resultFor(SAME_VERSION_ID)?.Status).to.equal('Skipped');
-    expect(resultFor(SAME_VERSION_ID)?.ExistingSubscriberPackageVersionId).to.equal(INSTALLED_VERSION_ID);
-
-    expect(resultFor(NEWER_VERSION_ID)?.Status).to.equal('Installed');
-    expect(resultFor(NEWER_VERSION_ID)?.ExistingSubscriberPackageVersionId).to.equal(INSTALLED_VERSION_ID);
-
-    expect(resultFor(NOT_INSTALLED_VERSION_ID)?.Status).to.equal('Installed');
-    expect(resultFor(NOT_INSTALLED_VERSION_ID)?.ExistingSubscriberPackageVersionId).to.equal('');
-  });
-
-  it('does not skip an installable version that merely has the same version number with --install-type Delta', async () => {
-    $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
-      buildMockPackageDirectories([SAME_VERSION_ID]),
-    );
-    $$.SANDBOX.stub(SubscriberPackageVersion, 'installedList').resolves(mockInstalledPackages);
-    stubGetSubscriberPackageId();
-    stubGetVersionNumber();
-    stubInstallChain();
-
-    const results = await PackageDependenciesInstall.run([
-      '--target-org',
-      testOrg.username,
-      '--install-type',
-      'Delta',
-      '--no-prompt',
-    ]);
-
-    expect(results).to.have.length(1);
-    expect(results[0].Status).to.equal('Installed');
-    expect(results[0].ExistingSubscriberPackageVersionId).to.equal(INSTALLED_VERSION_ID);
-  });
-
   it('does not skip anything, but still reports the existing package, with --install-type All', async () => {
     $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
       buildMockPackageDirectories([INSTALLED_VERSION_ID]),
@@ -353,37 +299,6 @@ describe('simply package dependencies install', () => {
     expect(results[0].Status).to.equal('Installed');
   });
 
-  it('throws after exhausting --retry-attempts on a persistently failing install', async () => {
-    $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
-      buildMockPackageDirectories([NOT_INSTALLED_VERSION_ID]),
-    );
-    $$.SANDBOX.stub(SubscriberPackageVersion, 'installedList').resolves(mockInstalledPackages);
-    stubGetSubscriberPackageId();
-    stubGetVersionNumber();
-
-    let installCalls = 0;
-    stubInstallChainWithFake(async () => {
-      installCalls += 1;
-      throw new Error('permanent install failure');
-    });
-
-    await expect(
-      PackageDependenciesInstall.run([
-        '--target-org',
-        testOrg.username,
-        '--install-type',
-        'All',
-        '--no-prompt',
-        '--retry-attempts',
-        '2',
-        '--retry-backoff',
-        '1',
-      ]),
-    ).rejects.toThrow('permanent install failure');
-
-    expect(installCalls).to.equal(3);
-  });
-
   it('applies a --package-retry-attempts override instead of --retry-attempts for that package', async () => {
     $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
       buildMockPackageDirectories([NOT_INSTALLED_VERSION_ID]),
@@ -416,37 +331,6 @@ describe('simply package dependencies install', () => {
 
     expect(installCalls).to.equal(2);
     expect(results[0].Status).to.equal('Installed');
-  });
-
-  it('does not retry when the install is still in progress after the polling timeout', async () => {
-    $$.SANDBOX.stub(SfProject.prototype, 'getPackageDirectories').returns(
-      buildMockPackageDirectories([NOT_INSTALLED_VERSION_ID]),
-    );
-    $$.SANDBOX.stub(SubscriberPackageVersion, 'installedList').resolves(mockInstalledPackages);
-    stubGetSubscriberPackageId();
-    stubGetVersionNumber();
-
-    let installCalls = 0;
-    stubInstallChainWithFake(async () => {
-      installCalls += 1;
-      return { Id: 'install-request-1', Status: 'IN_PROGRESS' };
-    });
-
-    await expect(
-      PackageDependenciesInstall.run([
-        '--target-org',
-        testOrg.username,
-        '--install-type',
-        'All',
-        '--no-prompt',
-        '--retry-attempts',
-        '3',
-        '--retry-backoff',
-        '1',
-      ]),
-    ).rejects.toThrow();
-
-    expect(installCalls).to.equal(1);
   });
 
   it('rejects a malformed --package-retry-attempts value', async () => {

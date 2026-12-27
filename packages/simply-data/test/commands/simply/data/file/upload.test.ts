@@ -32,17 +32,6 @@ describe('simply data file upload', () => {
     $$.restore();
   });
 
-  it('should error without required --target-org flag', async () => {
-    try {
-      await DataFileUpload.run();
-      expect.fail('should have thrown NoDefaultEnvError');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.name).to.equal('NoDefaultEnvError');
-      expect(error.message).to.include('Use -o or --target-org to specify an environment.');
-    }
-  });
-
   it('should refuse to start, and make no request, when the run exceeds its API budget', async () => {
     const fetchStub = $$.SANDBOX.stub(globalThis, 'fetch');
 

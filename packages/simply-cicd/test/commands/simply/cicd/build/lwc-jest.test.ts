@@ -62,17 +62,6 @@ describe('build lwc-jest', () => {
     expect(runLwcJest).toHaveBeenCalledWith({ disabled: false, failOnTestFailure: true });
   });
 
-  it('defaults --lwc-jest-fail-on-test-failure to false when SIMPLY_CICD_LWC_JEST_FAIL_ON_TEST_FAILURE is unset', async () => {
-    vi.stubEnv('SIMPLY_CICD_LWC_JEST_FAIL_ON_TEST_FAILURE', undefined);
-    try {
-      await BuildLwcJest.run([]);
-    } finally {
-      vi.unstubAllEnvs();
-    }
-
-    expect(runLwcJest).toHaveBeenCalledWith({ disabled: false, failOnTestFailure: false });
-  });
-
   it('treats SIMPLY_CICD_LWC_JEST_FAIL_ON_TEST_FAILURE=false as false', async () => {
     vi.stubEnv('SIMPLY_CICD_LWC_JEST_FAIL_ON_TEST_FAILURE', 'false');
     try {

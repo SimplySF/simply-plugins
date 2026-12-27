@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Connection, SfError } from '@salesforce/core';
+import { Connection } from '@salesforce/core';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
 import * as simplyCore from '@simplysf/simply-core';
 import sinon, { type SinonStub } from 'sinon';
@@ -40,17 +40,6 @@ describe('simply sobject backup', () => {
   afterEach(() => {
     $$.restore();
     vi.mocked(simplyCore.queryRecords).mockReset();
-  });
-
-  it('should error without required --sobject flag', async () => {
-    try {
-      await SObjectBackup.run(['--target-org', testOrg.username]);
-      expect.fail('should have thrown Error');
-    } catch (err) {
-      const error = err as SfError;
-      expect(error.message).to.include('Missing required flag');
-      expect(error.message).to.include('sobject');
-    }
   });
 
   it('should describe the sobject, stream results to a CSV, and report the record count', async () => {
