@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-document@1.0.4...@simplysf/simply-document@1.1.0) (2026-12-27)
+
+### Features
+
+- **simply-document:** generate documentation from an org ([#227](https://github.com/SimplySF/simply-plugins/issues/227)) ([6367a15](https://github.com/SimplySF/simply-plugins/commit/6367a15b2c1598d951cc8130b760d62d052f32b5))
+
 ## [1.0.4](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-document@1.0.3...@simplysf/simply-document@1.0.4) (2026-12-27)
 
 **Note:** Version bump only for package @simplysf/simply-document
