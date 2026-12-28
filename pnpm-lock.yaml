@@ -511,8 +511,8 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-package-core':
-        specifier: ^1.0.1
-        version: 1.0.1(supports-color@8.1.1)
+        specifier: ^1.2.0
+        version: 1.2.0(supports-color@8.1.1)
       '@simplysf/simply-plugin-kit':
         specifier: workspace:^1.4.3
         version: link:../simply-plugin-kit
@@ -3246,6 +3246,10 @@ packages:
 
   '@simplysf/simply-package-core@1.1.1':
     resolution: {integrity: sha512-7nIUAW3+WRZgFnr+G2GSpj+Q5bTQGxHgh3l0NYQJ+aNjzKGFkJpwfU26UjCv0C39eUaHFDBZV6yQQ+ubAhM6Bg==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-package-core@1.2.0':
+    resolution: {integrity: sha512-BQQ73qMSxqvZadOOCvJdEroAOmUOoQaHrFUp3Wsd7UKhmInnnQ2w2HHC1GitULjVF5R8o0SFj2Dkb7i8L9hjiw==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-permissions-core@1.0.1':
@@ -11446,7 +11450,7 @@ snapshots:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.17.0
+      '@simplysf/simply-core': 1.17.3
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -11563,7 +11567,17 @@ snapshots:
       '@salesforce/core': 8.32.6
       '@salesforce/kit': 3.2.6
       '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.17.0
+      '@simplysf/simply-core': 1.17.3
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - supports-color
+
+  '@simplysf/simply-package-core@1.2.0(supports-color@8.1.1)':
+    dependencies:
+      '@salesforce/core': 8.32.6
+      '@salesforce/kit': 3.2.6
+      '@salesforce/packaging': 4.27.8(supports-color@8.1.1)
+      '@simplysf/simply-core': 1.17.3
       zod: 4.6.7
     transitivePeerDependencies:
       - supports-color
@@ -11582,7 +11596,7 @@ snapshots:
   '@simplysf/simply-permissions-core@1.0.6(supports-color@8.1.1)':
     dependencies:
       '@salesforce/source-deploy-retrieve': 12.37.2(supports-color@8.1.1)
-      '@simplysf/simply-core': 1.17.0
+      '@simplysf/simply-core': 1.17.3
       '@simplysf/simply-report': 1.0.11
       fast-xml-parser: 5.12.1
       xmlbuilder2: 4.1.0

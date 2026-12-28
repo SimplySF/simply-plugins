@@ -58,7 +58,7 @@ FLAG DESCRIPTIONS
     installed in the org.
 ```
 
-_See code: [lib/commands/simply/package/component/list.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/list.js)_
+_See code: [lib/commands/simply/package/component/list.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/component/list.js)_
 
 ## `sf simply package component remove`
 
@@ -158,7 +158,7 @@ FLAG DESCRIPTIONS
     page then checks them all. Lower it if Setup starts refusing requests; 1 removes one component at a time.
 ```
 
-_See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/component/remove.js)_
+_See code: [lib/commands/simply/package/component/remove.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/component/remove.js)_
 
 ## `sf simply package dependencies clone`
 
@@ -248,7 +248,7 @@ FLAG DESCRIPTIONS
     can't check out an arbitrary commit.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
+_See code: [lib/commands/simply/package/dependencies/clone.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/dependencies/clone.js)_
 
 ## `sf simply package dependencies install`
 
@@ -382,7 +382,7 @@ FLAG DESCRIPTIONS
     Packages not listed here use --retry-attempts.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
+_See code: [lib/commands/simply/package/dependencies/install.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/dependencies/install.js)_
 
 ## `sf simply package dependencies manage`
 
@@ -441,7 +441,110 @@ FLAG DESCRIPTIONS
     version without interactive prompts. Mutually exclusive with --update-to-latest.
 ```
 
-_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
+_See code: [lib/commands/simply/package/dependencies/manage.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/dependencies/manage.js)_
+
+## `sf simply package dependencies sync`
+
+Match a Salesforce project's package dependencies to another project's.
+
+```
+USAGE
+  $ sf simply package dependencies sync -s <value> [--json] [--flags-dir <value>] [--source-ref <value>] [--source-path <value>]
+    [--source-package <value>] [-p <value>...] [--upgrade-only] [--add-missing] [--remove-extra] [--dry-run]
+
+FLAGS
+  -p, --package=<value>...      Name of a package in this project to change. Can be specified multiple times.
+  -s, --source=<value>          (required) Project to match: a local folder or a git URL.
+      --add-missing             Also add packages that only the source depends on.
+      --dry-run                 Show what would change, without writing sfdx-project.json.
+      --remove-extra            Also remove packages that the source doesn't depend on.
+      --source-package=<value>  Name of the one package in the source to read dependencies from.
+      --source-path=<value>     Folder inside the source that holds its sfdx-project.json.
+      --source-ref=<value>      Branch, tag, or full commit SHA to read from the source repository.
+      --upgrade-only            Change a version only when the source's is newer.
+
+GLOBAL FLAGS
+  --flags-dir=<value>  Import flag values from a directory.
+  --json               Format output as json.
+
+DESCRIPTION
+  Match a Salesforce project's package dependencies to another project's.
+
+  Reads the sfdx-project.json of another project, the source, and gives this project the same package versions. The
+  source can be a local folder or a git repository on any host, such as GitHub or GitLab. The source is never changed,
+  and no org or Dev Hub is needed.
+
+  By default, only the versions of packages that both projects depend on change. Packages that only one of them has are
+  listed, and left as they are. Use --add-missing and --remove-extra for a full match. A version can go down as well as
+  up; the output marks each one that goes down. Use --upgrade-only to leave those as they are.
+
+  These are never changed, added, or removed: packages this project builds itself, and packages listed under
+  plugins.simply.dependencies.ignore in sfdx-project.json.
+
+  The packageAliases that the new versions need are copied from the source, and version aliases that nothing uses any
+  more are removed. If the two projects conflict, for example because the source uses one package at two versions, the
+  command lists every conflict and changes nothing.
+
+EXAMPLES
+  Use the versions that a project in a neighboring folder uses:
+
+    $ sf simply package dependencies sync --source ../release-project
+
+  Take only newer versions, and never move one down:
+
+    $ sf simply package dependencies sync --source ../release-project --upgrade-only
+
+  Use the versions from a GitHub repository, at a tag:
+
+    $ sf simply package dependencies sync --source https://github.com/acme/release-project.git --source-ref v2.4.0
+
+  Preview a full match with a project on a self-managed GitLab server:
+
+    $ sf simply package dependencies sync --source git@gitlab.acme.com:salesforce/release-project.git --add-missing \
+      --remove-extra --dry-run
+
+  Change only one package in this project, using one package in the source:
+
+    $ sf simply package dependencies sync --source ../release-project --source-package release-app --package my-app
+
+FLAG DESCRIPTIONS
+  -p, --package=<value>...  Name of a package in this project to change. Can be specified multiple times.
+
+    The default is every package directory in this project.
+
+  -s, --source=<value>  Project to match: a local folder or a git URL.
+
+    A value with a URL scheme, or in the "git@host:group/repo" form, is a git URL. Anything else is a folder, relative
+    to the current directory, and is read as it is on disk. For a git URL, the command runs your own git, with the SSH
+    key or credential helper you already use, and downloads only the project file. A URL that contains credentials is
+    rejected.
+
+  --add-missing  Also add packages that only the source depends on.
+
+    Each one is added in the position the source's order gives it, because Salesforce installs dependencies in listed
+    order. When this project has more than one package, use --package to say which to add to.
+
+  --source-package=<value>  Name of the one package in the source to read dependencies from.
+
+    The default is every package directory in the source. Use this when the source's packages use different versions of
+    the same dependency.
+
+  --source-path=<value>  Folder inside the source that holds its sfdx-project.json.
+
+    For a repository that holds several projects. The default is the source's root.
+
+  --source-ref=<value>  Branch, tag, or full commit SHA to read from the source repository.
+
+    The default is the repository's default branch. Only for a git URL.
+
+  --upgrade-only  Change a version only when the source's is newer.
+
+    A version that isn't certain to be newer is left as it is and listed as "Not an upgrade". That includes moving from
+    the latest build to a numbered build of the same version, and an ID that no alias gives a version for. This doesn't
+    affect --add-missing or --remove-extra.
+```
+
+_See code: [lib/commands/simply/package/dependencies/sync.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/dependencies/sync.js)_
 
 ## `sf simply package version cleanup`
 
@@ -498,7 +601,7 @@ FLAG DESCRIPTIONS
     that does not match any of the given selectors is deleted. Mutually exclusive with --selector.
 ```
 
-_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
+_See code: [lib/commands/simply/package/version/cleanup.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/version/cleanup.js)_
 
 ## `sf simply package version get`
 
@@ -558,4 +661,4 @@ FLAG DESCRIPTIONS
     "test-package@0.1.0+2", pass "test-package".
 ```
 
-_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.2.6/packages/simply-package/lib/commands/simply/package/version/get.js)_
+_See code: [lib/commands/simply/package/version/get.js](https://github.com/SimplySF/simply-plugins/blob/@simplysf/simply-package@4.6.2/packages/simply-package/lib/commands/simply/package/version/get.js)_
