@@ -132,7 +132,7 @@ importers:
         specifier: workspace:^1.1.0
         version: link:../simply-org
       '@simplysf/simply-package':
-        specifier: workspace:^4.6.2
+        specifier: workspace:^4.7.0
         version: link:../simply-package
       '@simplysf/simply-permissions':
         specifier: workspace:^5.2.3

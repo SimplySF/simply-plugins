@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.7.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-package@4.6.2...@simplysf/simply-package@4.7.0) (2026-12-28)
+
+### Features
+
+- **simply-package:** add package dependencies sync ([#231](https://github.com/SimplySF/simply-plugins/issues/231)) ([1a58289](https://github.com/SimplySF/simply-plugins/commit/1a582894362b64c6b8e0504032a9587cd4bd9125))
+
 ## [4.6.2](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply-package@4.6.1...@simplysf/simply-package@4.6.2) (2026-12-27)
 
 **Note:** Version bump only for package @simplysf/simply-package

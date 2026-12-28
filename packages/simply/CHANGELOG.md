@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [8.3.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.2.0...@simplysf/simply@8.3.0) (2026-12-28)
+
+### Features
+
+- **simply-package:** add package dependencies sync ([#231](https://github.com/SimplySF/simply-plugins/issues/231)) ([1a58289](https://github.com/SimplySF/simply-plugins/commit/1a582894362b64c6b8e0504032a9587cd4bd9125))
+
 ## [8.2.0](https://github.com/SimplySF/simply-plugins/compare/@simplysf/simply@8.1.0...@simplysf/simply@8.2.0) (2026-12-27)
 
 ### Features
