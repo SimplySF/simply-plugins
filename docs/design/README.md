@@ -121,7 +121,7 @@ refactors that keep the public surface identical (though a short doc is welcome 
 | [0081](0081-cicd-pre-install-post-install.md)                        | `pre-install` stage and post-install scripts for `simply cicd deploy`                 | Implemented                                         |
 | [0082](0082-document-org-source.md)                                  | `--target-org` for `simply document generate` and `erd`                               | Implemented; pending manual org check               |
 | [0083](0083-org-login-client-credentials.md)                         | `simply org login client-credentials`                                                 | Implemented; pending manual org check               |
-| [0084](0084-package-dependencies-sync.md)                            | `simply package dependencies sync`: match another project's package dependencies      | In progress                                         |
+| [0084](0084-package-dependencies-sync.md)                            | `simply package dependencies sync`: match another project's package dependencies      | Implemented; pending manual GitLab check            |
 
 ## Template
 

@@ -1,6 +1,6 @@
 # 0084 — `simply package dependencies sync`
 
-**Status:** In progress
+**Status:** Implemented (PR #231; library in SimplySF/simply-plugins-core#390); pending manual GitLab check
 **Package:** `packages/simply-package` (CLI); `packages/simply-package-core` (library, in
 `simply-plugins-core`)
 **Date:** 2026-12-27
