@@ -656,8 +656,8 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
       '@simplysf/simply-schema-core':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^1.0.3
+        version: 1.0.3
       csv-parse:
         specifier: ^7.0.3
         version: 7.0.3
@@ -3272,8 +3272,12 @@ packages:
     resolution: {integrity: sha512-GmsXRiscaUcjfcR/uVVlzL+DyfL7MLlxXEW54pPoMU9jOIYeoCwcPSFaJfLpFLVCHjVoO4E13PhQA2dM8fkV+A==}
     engines: {node: '>=22.0.0'}
 
-  '@simplysf/simply-schema-core@1.0.1':
-    resolution: {integrity: sha512-rl7/DmEUsvUmG3NNJU8knv5GodfQ5Jrxba9mllZ9oi0IdNHNTt4mOr++UsAP1rK1koVCOOBdhXXa1bcJFj3BrA==}
+  '@simplysf/simply-report@1.0.12':
+    resolution: {integrity: sha512-v/QKAApCEff61dUWhiNe6SNPSbESQML55jXGbWtD3oIvkudna/GSWTG7nSTPQR2jAkhX/XWxAOFc+64mFE1I4g==}
+    engines: {node: '>=22.0.0'}
+
+  '@simplysf/simply-schema-core@1.0.3':
+    resolution: {integrity: sha512-4BnSclpXspFwxyDszYy2FYlEjdX3ve4VDdR/6q6AZw+8dp6/wh3siMHAuxcQOPke4cGsD3gheCDwXK+ySX++Eg==}
     engines: {node: '>=22.0.0'}
 
   '@simplysf/simply-settings-core@1.0.1':
@@ -11618,9 +11622,13 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
 
-  '@simplysf/simply-schema-core@1.0.1':
+  '@simplysf/simply-report@1.0.12':
     dependencies:
-      '@simplysf/simply-report': 1.0.10
+      handlebars: 4.7.10
+
+  '@simplysf/simply-schema-core@1.0.3':
+    dependencies:
+      '@simplysf/simply-report': 1.0.12
       exceljs: 4.4.0
 
   '@simplysf/simply-settings-core@1.0.1(supports-color@8.1.1)':
